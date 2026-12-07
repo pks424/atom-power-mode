@@ -3,6 +3,7 @@
 ## 1.3.1
 
 - After a setting change, ask to quit and restart VS Code instead of reloading the window — a window reload did not always pick up the re-injected script. (Same prompt as after a VS Code update.)
+- Stop asking to reload webviews on every start when the Claude Code UI Enhancer (chat-colors) extension is installed: both extensions used to move their block to the end of webview/index.js in turn. An identical block is now left where it is.
 
 ## 1.3.0
 

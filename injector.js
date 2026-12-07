@@ -130,8 +130,12 @@ function syncClaude(file, js) {
     if (!file || !fs.existsSync(file)) return false;
     return withLock(file, function () {
         const original = fs.readFileSync(file, 'utf8');
+        const block = js === null ? null : CC_LEAD + CC_START + '\n' + js.trim() + '\n' + CC_END + CC_TAIL;
+        // 같은 블록이 이미 있으면 위치가 끝이 아니어도 그대로 둔다.
+        // chat-colors 확장도 시작할 때마다 자기 블록을 끝으로 옮기므로, 끝으로 다시 옮기면 서로 번갈아 고쳐 쓰고 매번 다시 로드 안내가 뜬다.
+        if (block !== null && original.indexOf(block) >= 0 && original.indexOf(CC_START) === original.lastIndexOf(CC_START)) return false;
         const base = stripClaude(original);
-        const next = js === null ? base : base + CC_LEAD + CC_START + '\n' + js.trim() + '\n' + CC_END + CC_TAIL;
+        const next = js === null ? base : base + block;
         if (next === original) return false;
         const tmp = file + '.' + process.pid + '.apm.tmp';
         fs.writeFileSync(tmp, next, 'utf8');
