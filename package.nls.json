@@ -15,5 +15,8 @@
     "config.combo.timeout": "Seconds until the combo resets. 0 = never.",
     "config.combo.activationThreshold": "Only show particles/shake at or above this combo count (0 = always).",
     "config.combo.exclamations": "Show an exclamation (Super!, Radical! ...) every 10 combos.",
-    "config.claudeCode.enabled": "Also show effects in the Claude Code chat input (patches the Claude Code extension webview, rainbow colors)."
+    "config.claudeCode.enabled": "Also show effects in the Claude Code chat input (patches the Claude Code extension webview, rainbow colors).",
+    "config.colorMode": "Particle color in the code editor. Other inputs (command palette, search, Claude Code) always use rainbow colors.",
+    "config.colorMode.syntax": "Syntax color of the typed token",
+    "config.colorMode.rainbow": "Rainbow colors"
 }

@@ -15,5 +15,8 @@
     "config.combo.timeout": "콤보 리셋까지의 시간(초). 0이면 리셋 안 함",
     "config.combo.activationThreshold": "이 콤보 수 이상일 때만 파티클/흔들림 발동 (0 = 항상)",
     "config.combo.exclamations": "콤보 10단위마다 감탄사(Super!, Radical! ...) 표시",
-    "config.claudeCode.enabled": "Claude Code 대화 입력창에도 효과 표시 (Claude Code 확장 웹뷰를 패치, 무지개 색)"
+    "config.claudeCode.enabled": "Claude Code 대화 입력창에도 효과 표시 (Claude Code 확장 웹뷰를 패치, 무지개 색)",
+    "config.colorMode": "코드 편집기 파티클 색. 그 밖의 입력칸(명령 팔레트·검색·Claude Code)은 항상 무지개",
+    "config.colorMode.syntax": "친 글자의 문법 색",
+    "config.colorMode.rainbow": "무지개"
 }

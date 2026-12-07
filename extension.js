@@ -16,6 +16,7 @@ function buildConfig() {
         particleSize: c.get('particleSize'),
         gravity: c.get('gravity'),
         maxParticles: c.get('maxParticles'),
+        colorMode: c.get('colorMode'),
         shake: {
             enabled: c.get('shake.enabled'),
             intensity: c.get('shake.intensity'),
