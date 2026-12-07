@@ -3,6 +3,7 @@ const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
 const injector = require('./injector');
+const restart = require('./restart');
 
 // 한국어 UI면 한글, 그 외는 영어
 function t(ko, en) {
@@ -95,21 +96,9 @@ function applyClaude(ctx, enabled) {
 }
 
 // workbench.html이 바뀌면 product.json 체크섬도 바뀌는데, VS Code는 product.json을 프로세스 시작 때만 읽는다.
-// 창 다시 로드로는 옛 체크섬으로 검사해 "설치 손상" 경고가 뜨므로 완전 종료 후 재실행을 안내한다.
+// 창 다시 로드로는 옛 체크섬으로 검사해 "설치 손상" 경고가 뜨므로 재시작을 안내한다(버튼은 restart.js 로 종료 후 자동 재실행).
 // 스크립트만 바뀐 경우(설정 변경)도 창 다시 로드로는 새 스크립트가 반영되지 않는 경우가 있어(1.3.0 실사용 확인) 재시작을 안내한다.
 function promptAfterChange(enabled, changed) {
-    if (changed === 'html') {
-        const msg = enabled
-            ? t('Power Mode를 적용하려면 VS Code를 완전히 종료한 뒤 다시 실행하세요. (창 다시 로드만 하면 "설치 손상" 경고가 한 번 뜹니다)',
-                'Quit VS Code and start it again to apply Power Mode. (A window reload alone shows the "installation appears to be corrupt" warning once.)')
-            : t('Power Mode를 해제하려면 VS Code를 완전히 종료한 뒤 다시 실행하세요.',
-                'Quit VS Code and start it again to remove Power Mode.');
-        const quit = t('VS Code 종료', 'Quit VS Code');
-        vscode.window.showInformationMessage(msg, quit).then(function (v) {
-            if (v === quit) vscode.commands.executeCommand('workbench.action.quit');
-        });
-        return;
-    }
     if (changed === 'claude') {
         // 본체는 그대로라 Claude Code 패널(웹뷰)만 다시 불러오면 된다
         const reloadWebviews = t('웹뷰 다시 로드', 'Reload Webviews');
@@ -119,11 +108,24 @@ function promptAfterChange(enabled, changed) {
             });
         return;
     }
-    const quit = t('VS Code 종료', 'Quit VS Code');
-    vscode.window.showInformationMessage(t('설정을 적용하려면 VS Code를 완전히 종료한 뒤 다시 실행하세요.', 'Quit VS Code and start it again to apply the settings.'), quit)
-        .then(function (v) {
-            if (v === quit) vscode.commands.executeCommand('workbench.action.quit');
-        });
+    let msg;
+    if (changed === 'html') {
+        msg = enabled
+            ? t('Power Mode를 적용하려면 VS Code를 재시작하세요. (창 다시 로드만 하면 "설치 손상" 경고가 한 번 뜹니다)',
+                'Restart VS Code to apply Power Mode. (A window reload alone shows the "installation appears to be corrupt" warning once.)')
+            : t('Power Mode를 해제하려면 VS Code를 재시작하세요.', 'Restart VS Code to remove Power Mode.');
+    } else {
+        msg = t('설정을 적용하려면 VS Code를 재시작하세요.', 'Restart VS Code to apply the settings.');
+    }
+    const restartLabel = t('VS Code 재시작', 'Restart VS Code');
+    vscode.window.showInformationMessage(msg, restartLabel).then(function (v) {
+        if (v !== restartLabel) return;
+        // 재시작 대기 프로세스를 못 띄우면 종료만 하고 직접 다시 실행하도록 안내
+        if (!restart.restartVSCode()) {
+            vscode.window.showWarningMessage(t('자동 재시작을 준비하지 못했습니다. VS Code를 종료한 뒤 직접 다시 실행하세요.',
+                'Could not prepare an automatic restart. Quit VS Code and start it again.'));
+        }
+    });
 }
 
 function setEnabled(value) {

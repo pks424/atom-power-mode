@@ -51,7 +51,7 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 | `claudeCode.enabled` | `true` | Also show effects in the Claude Code chat input (rainbow colors) |
 | `colorMode` | `rainbow` | Code editor particle color: `rainbow` or `syntax` (color of the typed token). Other inputs are always rainbow |
 
-Changing a setting re-injects automatically and asks you to restart VS Code (a window reload does not always pick up the new script).
+Changing a setting re-injects automatically and asks you to restart VS Code (a window reload does not always pick up the new script). The **Restart VS Code** button quits and starts VS Code again for you.
 
 ## Credits
 
