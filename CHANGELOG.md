@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- After a setting change, ask to quit and restart VS Code instead of reloading the window — a window reload did not always pick up the re-injected script. (Same prompt as after a VS Code update.)
+
 ## 1.3.0
 
 - Effects now also work in workbench text inputs: the command palette, search and find boxes (rainbow particles at the caret, input shake, combo).
