@@ -156,7 +156,7 @@
                     "type": "string",
                     "enum": ["syntax", "rainbow"],
                     "enumDescriptions": ["%config.colorMode.syntax%", "%config.colorMode.rainbow%"],
-                    "default": "syntax",
+                    "default": "rainbow",
                     "order": 13,
                     "description": "%config.colorMode%"
                 }

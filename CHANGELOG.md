@@ -3,7 +3,8 @@
 ## 1.3.0
 
 - Effects now also work in workbench text inputs: the command palette, search and find boxes (rainbow particles at the caret, input shake, combo).
-- New setting `atomPowerMode.colorMode`: `syntax` (default, color of the typed token) or `rainbow` for the code editor.
+- New setting `atomPowerMode.colorMode`: `rainbow` (default) or `syntax` (color of the typed token) for the code editor.
+- Rainbow bursts now spread over the whole color wheel in every keystroke.
 - Claude Code input: particles now start at the caret when it sits at an element boundary (previously the start of the box).
 
 ## 1.2.0

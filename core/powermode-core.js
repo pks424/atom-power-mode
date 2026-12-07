@@ -1,6 +1,6 @@
 // Atom "activate-power-mode" port for VSCode workbench.
 // Injected by the atom-power-mode extension. Config comes from window.__APM_CONFIG.
-// 코드 편집기는 문법 색(colorMode=rainbow 면 무지개), 명령 팔레트·검색 같은 일반 입력칸은 무지개로 튄다.
+// 기본은 모든 곳이 무지개, colorMode=syntax 면 코드 편집기만 친 글자의 문법 색으로 튄다.
 // window.__APM_HOST === 'claude' 이면 Claude Code 웹뷰(입력창·세션 검색)용으로 동작한다.
 (function () {
     'use strict';
@@ -13,7 +13,7 @@
         particleSize: num(userCfg.particleSize, 3.5),
         gravity: num(userCfg.gravity, 0.12),
         maxParticles: num(userCfg.maxParticles, 500),
-        colorMode: userCfg.colorMode === 'rainbow' ? 'rainbow' : 'syntax',
+        colorMode: userCfg.colorMode === 'syntax' ? 'syntax' : 'rainbow',
         shake: {
             enabled: bool(userCfg.shake && userCfg.shake.enabled, true),
             intensity: num(userCfg.shake && userCfg.shake.intensity, 3),
@@ -228,11 +228,11 @@
 
     // ---------- 무지개 색 ----------
     var rainbowHue = 0;
-    // 누를 때마다 색상환을 조금씩 돌리고, 한 번 튈 때 파티클마다 60도 안에서 색을 흩뿌린다
+    // 한 번 튈 때 파티클마다 색상환 전체(360도)에서 색을 고른다. 시작점은 누를 때마다 조금씩 돌린다
     function nextRainbow() {
         rainbowHue = (rainbowHue + 17) % 360;
         var base = rainbowHue;
-        return function () { return 'hsl(' + Math.floor(base + Math.random() * 60) % 360 + ',90%,62%)'; };
+        return function () { return 'hsl(' + Math.floor(base + Math.random() * 360) % 360 + ',90%,62%)'; };
     }
 
     // ---------- 일반 입력칸(input / textarea / contenteditable) 캐럿 좌표 ----------
@@ -294,7 +294,7 @@
     // ---------- 입력 대상별 동작 ----------
     var isClaude = window.__APM_HOST === 'claude';
 
-    // 코드 편집기(monaco): 문법 색(colorMode=rainbow 면 무지개)
+    // 코드 편집기(monaco): 무지개(colorMode=syntax 면 문법 색)
     var editorHost = {
         match: function (t) {
             if (isClaude || !t.classList) return null;
