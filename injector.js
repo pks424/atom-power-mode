@@ -85,6 +85,61 @@ function sync(appRoot, js) {
     return changed;
 }
 
+// ---------- Claude Code 웹뷰(webview/index.js) ----------
+// Claude Code 패널은 출처가 다른 웹뷰라 workbench 주입이 닿지 않는다.
+// 웹뷰가 nonce 로 불러오는 webview/index.js 끝에 표식 블록을 덧붙이고, 해제 시 그 블록만 정확히 떼어 원본 바이트로 되돌린다.
+const CC_START = '/* !! ATOM-POWER-MODE-CLAUDE-START !! */';
+const CC_END = '/* !! ATOM-POWER-MODE-CLAUDE-END !! */';
+const CC_LEAD = '\n;\n';
+const CC_TAIL = '\n';
+
+function claudeIndexPath(extensionPath) {
+    return path.join(extensionPath, 'webview', 'index.js');
+}
+
+function stripClaude(src) {
+    const s = src.indexOf(CC_START);
+    if (s < 0) return src;
+    const e = src.indexOf(CC_END, s);
+    if (e < 0 || src.indexOf(CC_START, s + 1) >= 0) throw new Error('Claude Code index.js: atom-power-mode markers are broken');
+    const from = src.slice(s - CC_LEAD.length, s) === CC_LEAD ? s - CC_LEAD.length : s;
+    let to = e + CC_END.length;
+    if (src.startsWith(CC_TAIL, to)) to += CC_TAIL.length;
+    return src.slice(0, from) + src.slice(to);
+}
+
+// 같은 파일을 고치는 claude-code-chat-colors 확장과 같은 잠금 폴더를 써서, 동시에 써서 한쪽 변경이 사라지는 일을 막는다.
+function withLock(file, fn) {
+    const lock = file + '.claude-chat-colors.lock';
+    const deadline = Date.now() + 3000;
+    const pause = new Int32Array(new SharedArrayBuffer(4));
+    for (;;) {
+        try { fs.mkdirSync(lock); break; } catch (e) {
+            if (e.code !== 'EEXIST') throw e;
+            // 비정상 종료로 남은 잠금(10초 넘음)은 치운다
+            try { if (Date.now() - fs.statSync(lock).mtimeMs > 10000) { fs.rmdirSync(lock); continue; } } catch (_) { /* 다른 쪽이 방금 풀었음 */ }
+            if (Date.now() >= deadline) throw new Error('Claude Code index.js is locked by another window');
+            Atomics.wait(pause, 0, 0, 35);
+        }
+    }
+    try { return fn(); } finally { try { fs.rmdirSync(lock); } catch (_) { /* 원래 오류를 가리지 않음 */ } }
+}
+
+// js: 덧붙일 스크립트, null 이면 제거. 반환: 파일이 바뀌었는지
+function syncClaude(file, js) {
+    if (!file || !fs.existsSync(file)) return false;
+    return withLock(file, function () {
+        const original = fs.readFileSync(file, 'utf8');
+        const base = stripClaude(original);
+        const next = js === null ? base : base + CC_LEAD + CC_START + '\n' + js.trim() + '\n' + CC_END + CC_TAIL;
+        if (next === original) return false;
+        const tmp = file + '.' + process.pid + '.apm.tmp';
+        fs.writeFileSync(tmp, next, 'utf8');
+        fs.renameSync(tmp, file);
+        return true;
+    });
+}
+
 // uninstall 훅에는 vscode API가 없어 appRoot를 알 수 없으므로, 주입 시 확장 폴더 밖(~/.vscode)에 기록해 둔다.
 function statePath(extensionPath) {
     return path.join(extensionPath, '..', '..', 'atom-power-mode.json');
@@ -93,5 +148,6 @@ function statePath(extensionPath) {
 module.exports = {
     START: START, END: END, JS_NAME: JS_NAME,
     workbenchPath: workbenchPath, stripBlock: stripBlock, injectBlock: injectBlock,
-    syncChecksum: syncChecksum, sync: sync, statePath: statePath
+    syncChecksum: syncChecksum, sync: sync, statePath: statePath,
+    claudeIndexPath: claudeIndexPath, stripClaude: stripClaude, syncClaude: syncClaude
 };

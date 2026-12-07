@@ -1,5 +1,6 @@
 // Atom "activate-power-mode" port for VSCode workbench.
 // Injected by the atom-power-mode extension. Config comes from window.__APM_CONFIG.
+// window.__APM_HOST === 'claude' 이면 Claude Code 웹뷰 입력창용으로 동작한다(무지개 색, 입력창만 흔들림).
 (function () {
     'use strict';
     if (window.__atomPowerMode) return;
@@ -51,6 +52,7 @@
         canvas.height = window.innerHeight;
     }
 
+    // color: 색 문자열 또는 파티클마다 색을 돌려주는 함수
     function spawn(x, y, color) {
         var base = cfg.particleCount;
         var count = Math.max(1, Math.round(base * (0.5 + Math.random())));
@@ -62,7 +64,7 @@
                 vy: -(1.2 + Math.random() * 2.6),
                 size: cfg.particleSize * (0.6 + Math.random() * 0.8),
                 alpha: 1,
-                color: color
+                color: typeof color === 'function' ? color() : color
             });
         }
         if (!rafId) rafId = requestAnimationFrame(tick);
@@ -92,7 +94,7 @@
     var shakeTimer = null;
     function shake(editorNode) {
         if (!cfg.shake.enabled || cfg.shake.intensity <= 0) return;
-        var target = editorNode.closest('.editor-group-container') || editorNode;
+        var target = host.shakeTarget(editorNode);
         var start = performance.now();
         if (shakeTimer) cancelAnimationFrame(shakeTimer);
         (function step(now) {
@@ -121,7 +123,7 @@
     }
 
     function ensureComboEl(editorNode) {
-        var group = editorNode.closest('.editor-group-container') || document.body;
+        var group = host.comboParent(editorNode);
         if (!comboWrap) {
             comboWrap = document.createElement('div');
             comboWrap.id = 'atom-power-mode-combo';
@@ -145,6 +147,7 @@
             comboWrap.appendChild(barWrap);
         }
         if (comboWrap.parentNode !== group) group.appendChild(comboWrap);
+        comboWrap.style.position = group === document.body ? 'fixed' : 'absolute';
     }
 
     function bumpCombo(editorNode, rect) {
@@ -221,27 +224,104 @@
         return rect;
     }
 
+    // ---------- Claude Code 입력창(contenteditable / textarea) ----------
+    var rainbowHue = 0;
+    function rainbow() {
+        var base = rainbowHue;
+        return function () { return 'hsl(' + Math.floor(base + Math.random() * 60) % 360 + ',90%,62%)'; };
+    }
+
+    // 입력 요소 왼쪽 위 첫 줄 위치(캐럿을 못 구할 때 대신 씀)
+    function boxRect(node) {
+        var e = node.getBoundingClientRect(), cs = getComputedStyle(node);
+        return {
+            left: e.left + (parseFloat(cs.paddingLeft) || 0),
+            top: e.top + (parseFloat(cs.paddingTop) || 0),
+            width: 0,
+            height: parseFloat(cs.lineHeight) || 18
+        };
+    }
+
+    // 한 줄 input: 캐럿 앞 글자 폭을 같은 글꼴로 재서 캐럿 x 를 구한다(가로 스크롤 반영, 입력창 폭 안으로 자름)
+    var measureCtx = null;
+    function inputCaretRect(node) {
+        var r = boxRect(node), e = node.getBoundingClientRect(), cs = getComputedStyle(node);
+        var pos = node.selectionEnd;
+        if (typeof pos !== 'number') return r;
+        if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+        measureCtx.font = cs.font;
+        var x = r.left + measureCtx.measureText(node.value.slice(0, pos)).width - node.scrollLeft;
+        r.left = Math.min(Math.max(x, e.left), e.right);
+        r.top = e.top + (e.height - r.height) / 2;
+        return r;
+    }
+
+    function caretRect(node) {
+        if (node.tagName === 'INPUT') return inputCaretRect(node);
+        if (node.tagName === 'TEXTAREA') return boxRect(node); // textarea 는 캐럿 좌표 API 가 없어 입력창 위치로 대신
+        var sel = window.getSelection();
+        if (sel && sel.rangeCount && node.contains(sel.focusNode)) {
+            var r = sel.getRangeAt(0).cloneRange();
+            r.collapse(false);
+            var rects = r.getClientRects();
+            var rect = rects.length ? rects[rects.length - 1] : r.getBoundingClientRect();
+            if (rect && (rect.width || rect.height)) return rect;
+            // 줄 끝·빈 텍스트 등에서 접힌 범위가 0 크기면 바로 앞 글자의 오른쪽 끝을 쓴다
+            var c = r.startContainer, o = r.startOffset;
+            if (c.nodeType === 3 && o > 0) {
+                r.setStart(c, o - 1);
+                var b = r.getBoundingClientRect();
+                if (b.height) return { left: b.right, top: b.top, width: 0, height: b.height };
+            }
+        }
+        return boxRect(node);
+    }
+
+    var editorHost = {
+        match: function (t) {
+            if (!t.classList || !(t.classList.contains('inputarea') || t.classList.contains('native-edit-context'))) return null;
+            return t.closest('.monaco-editor');
+        },
+        caret: cursorRect,
+        color: colorAt,
+        shakeTarget: function (n) { return n.closest('.editor-group-container') || n; },
+        comboParent: function (n) { return n.closest('.editor-group-container') || document.body; }
+    };
+
+    var claudeHost = {
+        // 대화 입력창(contenteditable)·textarea·텍스트 input(세션 검색창 등). 체크박스 같은 다른 input 은 제외
+        match: function (t) {
+            if (t.isContentEditable || t.tagName === 'TEXTAREA') return t;
+            if (t.tagName === 'INPUT' && /^(text|search|)$/.test(t.type || '')) return t;
+            return null;
+        },
+        caret: caretRect,
+        color: function () { rainbowHue = (rainbowHue + 17) % 360; return rainbow(); },
+        shakeTarget: function (n) { return n.closest('[class*="inputContainer"]') || n.parentElement || n; },
+        comboParent: function () { return document.body; }
+    };
+
+    var host = window.__APM_HOST === 'claude' ? claudeHost : editorHost;
+
     function burst(editorNode) {
-        var rect = cursorRect(editorNode);
+        var rect = host.caret(editorNode);
         if (!rect) return;
         ensureCanvas();
-        spawn(rect.left + rect.width / 2, rect.top + rect.height * 0.7, colorAt(rect));
+        spawn(rect.left + rect.width / 2, rect.top + rect.height * 0.7, host.color(rect));
     }
 
     document.addEventListener('keydown', function (e) {
         var t = e.target;
-        // monaco 입력 요소만: 구버전 textarea.inputarea 또는 EditContext div.native-edit-context
-        if (!t || !t.classList ||
-            !(t.classList.contains('inputarea') || t.classList.contains('native-edit-context'))) return;
+        // 편집기: monaco 입력 요소(textarea.inputarea / div.native-edit-context), Claude: 입력창
+        var editorNode = t && host.match(t);
+        if (!editorNode) return;
         if (e.ctrlKey || e.metaKey || e.altKey) return; // 단축키 제외
         if (e.key.length !== 1 && e.key !== 'Enter' && e.key !== 'Backspace'
             && e.key !== 'Delete' && e.key !== 'Tab' && e.key !== 'Process') return; // Process = IME(한글)
-        var editorNode = t.closest('.monaco-editor');
-        if (!editorNode) return;
         // 커서가 이동한 뒤 좌표를 잡도록 다음 프레임에 처리
         requestAnimationFrame(function () {
             try {
-                var rect = cursorRect(editorNode);
+                var rect = host.caret(editorNode);
                 bumpCombo(editorNode, rect);
                 if (combo >= cfg.combo.activationThreshold) {
                     burst(editorNode);

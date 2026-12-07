@@ -12,6 +12,7 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 - **Physics particles** burst from the cursor on every keystroke, colored with the **syntax color of the token you just typed**
 - **Screen shake** while typing
 - **Atom-style combo counter** with exclamations (Super!, Radical! ...)
+- **Claude Code chat input too**: rainbow particles, input shake and combo in the Claude Code panel (prompt box and session search)
 
 > **⚠ How it works — please read before installing.**
 > VS Code extensions cannot draw over the editor, so this extension adds one `<script>` line to VS Code's own `workbench.html`
@@ -19,6 +20,7 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 >
 > - Changes are reverted by **Atom Power Mode: Disable**, and automatically when you **uninstall** the extension (on the next VS Code restart).
 > - A VS Code update replaces both files; the extension re-applies itself on the next start and asks you to reload.
+> - **Claude Code panel**: the panel is a separate webview the workbench script cannot reach, so the extension appends a marked block to the Claude Code extension's `webview/index.js`. It is removed byte-for-byte by **Disable**, by turning off `atomPowerMode.claudeCode.enabled`, and on uninstall. After a Claude Code update it is re-applied and you are asked to reload webviews. A future Claude Code version may stop this from working; the editor effects are not affected.
 > - If VS Code is installed system-wide (e.g. `C:\Program Files`), run VS Code as administrator once and then run **Atom Power Mode: Re-apply Injection**.
 
 ## Commands
@@ -45,6 +47,7 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 | `combo.timeout` | `10` | Seconds until the combo resets (0 = never) |
 | `combo.activationThreshold` | `0` | Only show effects at or above this combo |
 | `combo.exclamations` | `true` | Show an exclamation every 10 combos |
+| `claudeCode.enabled` | `true` | Also show effects in the Claude Code chat input (rainbow colors) |
 
 Changing a setting re-injects automatically and asks you to reload the window.
 
@@ -64,6 +67,7 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 
 - **Atom Power Mode: 비활성화** 명령이나 **확장 삭제**(다음 VS Code 재시작 시) 때 원래대로 되돌립니다.
 - VS Code 업데이트 후에는 다음 시작 때 자동으로 다시 적용하고 리로드를 안내합니다.
+- **Claude Code 패널**: 패널은 별도 웹뷰라 위 주입이 닿지 않아, Claude Code 확장의 `webview/index.js` 끝에 표식 블록을 덧붙입니다(입력창·세션 검색창에 무지개 파티클·흔들림·콤보). 비활성화, `atomPowerMode.claudeCode.enabled` 끄기, 확장 삭제 때 원래대로 되돌리고, Claude Code 업데이트 후에는 다시 붙인 뒤 웹뷰 다시 로드를 안내합니다. 이후 Claude Code 버전에 따라 이 기능만 동작하지 않을 수 있습니다.
 - 시스템 전체 설치본(`C:\Program Files` 등)은 VS Code를 관리자 권한으로 한 번 실행한 뒤 **Atom Power Mode: 다시 주입**을 실행하세요.
 
 설정은 VS Code 설정 화면에서 `Atom Power Mode`로 검색하면 한국어 설명과 함께 볼 수 있습니다.

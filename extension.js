@@ -30,15 +30,22 @@ function buildConfig() {
     };
 }
 
-function buildJs(ctx) {
+function buildJs(ctx, claude) {
     const core = fs.readFileSync(path.join(ctx.extensionPath, 'core', 'powermode-core.js'), 'utf8');
-    return 'window.__APM_CONFIG = ' + JSON.stringify(buildConfig()) + ';\n' + core;
+    return (claude ? 'window.__APM_HOST = "claude";\n' : '') +
+        'window.__APM_CONFIG = ' + JSON.stringify(buildConfig()) + ';\n' + core;
 }
 
-// uninstall 훅이 정리할 수 있도록 appRoot를 기록한다.
+// 현재 켜져 있는 Claude Code 확장의 webview/index.js 경로(없으면 null)
+function claudeIndex() {
+    const ext = vscode.extensions.getExtension('anthropic.claude-code');
+    return ext ? injector.claudeIndexPath(ext.extensionPath) : null;
+}
+
+// uninstall 훅이 정리할 수 있도록 appRoot와 Claude Code index.js 경로를 기록한다.
 function saveState(ctx) {
     const file = injector.statePath(ctx.extensionPath);
-    const json = JSON.stringify({ appRoot: vscode.env.appRoot });
+    const json = JSON.stringify({ appRoot: vscode.env.appRoot, claudeIndex: claudeIndex() });
     try {
         if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== json) fs.writeFileSync(file, json, 'utf8');
     } catch (err) {
@@ -67,10 +74,23 @@ function apply(ctx, opts) {
         }
         return false;
     }
+    const claudeChanged = applyClaude(ctx, enabled);
     if (enabled) saveState(ctx);
+    if (!changed) changed = claudeChanged ? 'claude' : false;
     if (!changed) return false;
     if (!opts.silent) promptAfterChange(enabled, changed);
     return changed;
+}
+
+// Claude Code 입력창(웹뷰)에 붙이기/떼기. 실패해도 편집기 쪽 동작은 막지 않는다.
+function applyClaude(ctx, enabled) {
+    const on = enabled && vscode.workspace.getConfiguration('atomPowerMode').get('claudeCode.enabled');
+    try {
+        return injector.syncClaude(claudeIndex(), on ? buildJs(ctx, true) : null);
+    } catch (err) {
+        vscode.window.showWarningMessage(t('Atom Power Mode: Claude Code 입력창 적용 실패: ', 'Atom Power Mode: failed to patch Claude Code input: ') + err.message);
+        return false;
+    }
 }
 
 // workbench.html이 바뀌면 product.json 체크섬도 바뀌는데, VS Code는 product.json을 프로세스 시작 때만 읽는다.
@@ -87,6 +107,15 @@ function promptAfterChange(enabled, changed) {
         vscode.window.showInformationMessage(msg, quit).then(function (v) {
             if (v === quit) vscode.commands.executeCommand('workbench.action.quit');
         });
+        return;
+    }
+    if (changed === 'claude') {
+        // 본체는 그대로라 Claude Code 패널(웹뷰)만 다시 불러오면 된다
+        const reloadWebviews = t('웹뷰 다시 로드', 'Reload Webviews');
+        vscode.window.showInformationMessage(t('Claude Code 입력창에 적용하려면 웹뷰를 다시 로드하세요.', 'Reload webviews to apply to the Claude Code input.'), reloadWebviews)
+            .then(function (v) {
+                if (v === reloadWebviews) vscode.commands.executeCommand('workbench.action.webview.reloadWebviewAction');
+            });
         return;
     }
     const reload = t('지금 리로드', 'Reload Now');
@@ -114,7 +143,9 @@ function activate(ctx) {
         }),
         vscode.workspace.onDidChangeConfiguration(function (e) {
             if (e.affectsConfiguration('atomPowerMode')) apply(ctx);
-        })
+        }),
+        // Claude Code 업데이트로 새 버전 폴더가 생기면 다시 붙인다
+        vscode.extensions.onDidChange(function () { apply(ctx); })
     );
     // 시작 시 동기화: VS Code 업데이트로 주입이 날아갔거나 설정과 어긋나면 복구
     const changed = apply(ctx, { silent: true });

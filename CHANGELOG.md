@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Power Mode now also works in the Claude Code chat panel: the prompt box and text inputs such as session search get rainbow particles at the caret, input shake and the combo counter.
+- The Claude Code webview is patched by appending a marked block to its `webview/index.js`; it is removed byte-for-byte on Disable, when `atomPowerMode.claudeCode.enabled` is turned off, and on uninstall, and re-applied after Claude Code updates.
+- New setting `atomPowerMode.claudeCode.enabled` (default `true`).
+
 ## 1.1.2
 
 - After the injection changes `workbench.html` (enable, disable, re-apply after a VS Code update), ask to quit and restart VS Code instead of reloading the window — a reload keeps the old checksums in memory and shows the "corrupt installation" warning once.
