@@ -181,6 +181,12 @@
                     "default": "square",
                     "order": 14,
                     "description": "%config.particleShape%"
+                },
+                "atomPowerMode.keyEffects": {
+                    "type": "boolean",
+                    "default": true,
+                    "order": 15,
+                    "description": "%config.keyEffects%"
                 }
             }
         }

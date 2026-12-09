@@ -30,5 +30,6 @@
     "config.particleShape.square": "사각형 점",
     "config.particleShape.star": "별 (★)",
     "config.particleShape.heart": "하트 (♥)",
-    "config.particleShape.char": "친 글자 그대로"
+    "config.particleShape.char": "친 글자 그대로",
+    "config.keyEffects": "키별 특수 효과: Enter 는 폭죽, Backspace 는 캐럿으로 빨려 드는 파티클, 코드 편집기에서 Ctrl+S 는 SAVED! 도장"
 }

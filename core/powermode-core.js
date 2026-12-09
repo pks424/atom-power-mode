@@ -14,6 +14,7 @@
         gravity: num(userCfg.gravity, 0.12),
         maxParticles: num(userCfg.maxParticles, 500),
         colorMode: userCfg.colorMode === 'syntax' ? 'syntax' : 'rainbow',
+        keyEffects: bool(userCfg.keyEffects, true),
         particleShape: /^(square|star|heart|char)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
         shake: {
             enabled: bool(userCfg.shake && userCfg.shake.enabled, true),
@@ -66,13 +67,14 @@
     }
 
     // color: 색 문자열 또는 파티클마다 색을 돌려주는 함수, ch: 친 글자(없으면 null)
-    function spawn(x, y, color, ch) {
+    // mode: 'firework'(Enter, 위로 크게 터짐) · 'implode'(Backspace, 캐럿으로 빨려 듦) · 없으면 보통
+    function spawn(x, y, color, ch, mode) {
         var glyph = glyphFor(ch);
-        var base = cfg.particleCount;
+        var base = cfg.particleCount * (mode === 'firework' ? 3 : 1);
         var count = Math.max(1, Math.round(base * (0.5 + Math.random())));
         for (var i = 0; i < count; i++) {
             if (particles.length >= cfg.maxParticles) particles.shift();
-            particles.push({
+            var p = {
                 x: x, y: y,
                 vx: (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 2.2),
                 vy: -(1.2 + Math.random() * 2.6),
@@ -80,7 +82,20 @@
                 alpha: 1,
                 glyph: glyph,
                 color: typeof color === 'function' ? color() : color
-            });
+            };
+            if (mode === 'firework') {
+                p.vx = (Math.random() - 0.5) * 8;
+                p.vy = -(4 + Math.random() * 5);
+            } else if (mode === 'implode') {
+                // 캐럿 둘레 원 위에서 출발해 18프레임 만에 캐럿에 닿는다(중력 없음)
+                var a = Math.random() * Math.PI * 2, r = 40 + Math.random() * 40;
+                p.x = x + Math.cos(a) * r;
+                p.y = y + Math.sin(a) * r;
+                p.vx = (x - p.x) / 18;
+                p.vy = (y - p.y) / 18;
+                p.noGravity = true;
+            }
+            particles.push(p);
         }
         if (!rafId) rafId = requestAnimationFrame(tick);
     }
@@ -91,7 +106,7 @@
         ctx.textBaseline = 'middle';
         for (var i = particles.length - 1; i >= 0; i--) {
             var p = particles[i];
-            p.vy += cfg.gravity;
+            if (!p.noGravity) p.vy += cfg.gravity;
             p.x += p.vx;
             p.y += p.vy;
             p.alpha *= ALPHA_DECAY;
@@ -396,11 +411,33 @@
 
     var host = editorHost; // 지금 입력 중인 대상의 동작(shake·combo 가 참조)
 
-    function burst(editorNode, ch) {
+    function burst(editorNode, ch, mode) {
         var rect = host.caret(editorNode);
         if (!rect) return;
         ensureCanvas();
-        spawn(rect.left + rect.width / 2, rect.top + rect.height * 0.7, host.color(rect), ch);
+        spawn(rect.left + rect.width / 2, rect.top + rect.height * 0.7, host.color(rect), ch, mode);
+    }
+
+    // Ctrl+S: 편집기 가운데에 "SAVED!" 도장. 저장 자체는 막지 않는다(preventDefault 없음)
+    function stamp(editorNode) {
+        var box = (editorNode.closest('.editor-group-container') || editorNode).getBoundingClientRect();
+        var el = document.createElement('div');
+        el.textContent = 'SAVED!';
+        el.style.cssText = 'position:fixed;left:' + (box.left + box.width / 2) + 'px;top:' + (box.top + box.height / 2) + 'px;' +
+            'z-index:2147483647;pointer-events:none;font:900 48px Consolas,"Segoe UI",monospace;letter-spacing:4px;' +
+            'color:#ff4d4d;border:5px solid #ff4d4d;border-radius:10px;padding:4px 18px;' +
+            'text-shadow:0 0 10px #ff4d4d;box-shadow:0 0 14px #ff4d4d;';
+        document.body.appendChild(el);
+        el.animate(
+            [
+                { transform: 'translate(-50%,-50%) rotate(-12deg) scale(3)', opacity: 0 },
+                { transform: 'translate(-50%,-50%) rotate(-12deg) scale(0.95)', opacity: 1, offset: 0.15 },
+                { transform: 'translate(-50%,-50%) rotate(-12deg) scale(1)', opacity: 1, offset: 0.75 },
+                { transform: 'translate(-50%,-50%) rotate(-12deg) scale(1)', opacity: 0 }
+            ],
+            { duration: 1100, easing: 'ease-out' }
+        ).onfinish = function () { el.remove(); };
+        shake(editorNode);
     }
 
     // 한글 등 IME 입력은 keydown 에 글자가 없으니(Process) 조합 중인 마지막 글자를 기억해 둔다
@@ -415,10 +452,16 @@
         var h = editorHost, editorNode = h.match(t);
         if (!editorNode) { h = inputHost; editorNode = h.match(t); }
         if (!editorNode) return;
+        if (cfg.keyEffects && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 's' || e.key === 'S') && h === editorHost) {
+            host = h;
+            stamp(editorNode);
+            return;
+        }
         if (e.ctrlKey || e.metaKey || e.altKey) return; // 단축키 제외
         if (e.key.length !== 1 && e.key !== 'Enter' && e.key !== 'Backspace'
             && e.key !== 'Delete' && e.key !== 'Tab' && e.key !== 'Process') return; // Process = IME(한글)
         var ch = e.key.length === 1 ? e.key : null;
+        var mode = !cfg.keyEffects ? null : e.key === 'Enter' ? 'firework' : e.key === 'Backspace' ? 'implode' : null;
         // 커서가 이동한 뒤 좌표를 잡도록 다음 프레임에 처리
         requestAnimationFrame(function () {
             try {
@@ -427,7 +470,7 @@
                 var rect = host.caret(editorNode);
                 bumpCombo(editorNode, rect);
                 if (combo >= cfg.combo.activationThreshold) {
-                    burst(editorNode, ch);
+                    burst(editorNode, ch, mode);
                     shake(editorNode);
                 }
             } catch (err) { /* ignore */ }
