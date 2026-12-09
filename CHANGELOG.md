@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- Combo milestones: at 50, 100, 200, 500 and every 1000 combos the screen edges flash and a big "N COMBO!" with an exclamation pops up. Setting `atomPowerMode.combo.milestones` (default on).
+- New setting `atomPowerMode.particleShape`: `square` (default), `star`, `heart` or `char` (the typed character; for IME input, the last composed character).
+- New setting `atomPowerMode.keyEffects` (default on): Enter shoots a firework, Backspace sucks particles into the caret, Ctrl+S stamps SAVED! in the code editor (the save itself is not affected).
+
 ## 1.4.0
 
 - New setting `atomPowerMode.combo.exclamationLanguage`: combo exclamations in `en` (default), `ko`, `ja`, `zh` or `mixed` (all four at random). CJK fonts added to the exclamation font list.

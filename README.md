@@ -14,6 +14,10 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 - **Atom-style combo counter** with exclamations (Super!, Radical! ...)
 - **Other inputs too**: the command palette, search and find boxes, and the Claude Code panel (prompt box and session search) get rainbow particles at the caret, input shake and the combo
 - **`colorMode`**: rainbow everywhere (default), or syntax colors of the typed token in the code editor
+- **Combo milestones**: at 50, 100, 200, 500 and every 1000 combos the screen edges flash and a big "N COMBO!" pops up
+- **Exclamations in your language**: English, Korean, Japanese, Chinese or all mixed
+- **Particle shapes**: squares, stars, hearts or the character you typed
+- **Per-key effects**: Enter shoots a firework, Backspace sucks particles in, Ctrl+S stamps SAVED!
 
 > **⚠ How it works — please read before installing.**
 > VS Code extensions cannot draw over the editor, so this extension adds one `<script>` line to VS Code's own `workbench.html`
@@ -48,8 +52,12 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 | `combo.timeout` | `10` | Seconds until the combo resets (0 = never) |
 | `combo.activationThreshold` | `0` | Only show effects at or above this combo |
 | `combo.exclamations` | `true` | Show an exclamation every 10 combos |
+| `combo.exclamationLanguage` | `en` | Exclamation language: `en`, `ko`, `ja`, `zh` or `mixed` |
+| `combo.milestones` | `true` | Screen-edge flash and a big combo count at 50, 100, 200, 500 and every 1000 combos |
 | `claudeCode.enabled` | `true` | Also show effects in the Claude Code chat input (rainbow colors) |
 | `colorMode` | `rainbow` | Code editor particle color: `rainbow` or `syntax` (color of the typed token). Other inputs are always rainbow |
+| `particleShape` | `square` | `square`, `star`, `heart` or `char` (the typed character) |
+| `keyEffects` | `true` | Enter firework, Backspace implosion, Ctrl+S SAVED! stamp (code editor) |
 
 Changing a setting re-injects automatically and asks you to restart VS Code (a window reload does not always pick up the new script). The **Restart VS Code** button quits and starts VS Code again for you.
 
