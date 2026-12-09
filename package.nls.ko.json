@@ -25,5 +25,10 @@
     "config.claudeCode.enabled": "Claude Code 대화 입력창에도 효과 표시 (Claude Code 확장 웹뷰를 패치, 무지개 색)",
     "config.colorMode": "코드 편집기 파티클 색. 그 밖의 입력칸(명령 팔레트·검색·Claude Code)은 항상 무지개",
     "config.colorMode.syntax": "친 글자의 문법 색",
-    "config.colorMode.rainbow": "무지개"
+    "config.colorMode.rainbow": "무지개",
+    "config.particleShape": "파티클 모양",
+    "config.particleShape.square": "사각형 점",
+    "config.particleShape.star": "별 (★)",
+    "config.particleShape.heart": "하트 (♥)",
+    "config.particleShape.char": "친 글자 그대로"
 }

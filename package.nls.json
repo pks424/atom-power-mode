@@ -25,5 +25,10 @@
     "config.claudeCode.enabled": "Also show effects in the Claude Code chat input (patches the Claude Code extension webview, rainbow colors).",
     "config.colorMode": "Particle color in the code editor. Other inputs (command palette, search, Claude Code) always use rainbow colors.",
     "config.colorMode.syntax": "Syntax color of the typed token",
-    "config.colorMode.rainbow": "Rainbow colors"
+    "config.colorMode.rainbow": "Rainbow colors",
+    "config.particleShape": "Particle shape.",
+    "config.particleShape.square": "Square dots",
+    "config.particleShape.star": "Stars (★)",
+    "config.particleShape.heart": "Hearts (♥)",
+    "config.particleShape.char": "The character you typed"
 }

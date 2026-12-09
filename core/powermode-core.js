@@ -14,6 +14,7 @@
         gravity: num(userCfg.gravity, 0.12),
         maxParticles: num(userCfg.maxParticles, 500),
         colorMode: userCfg.colorMode === 'syntax' ? 'syntax' : 'rainbow',
+        particleShape: /^(square|star|heart|char)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
         shake: {
             enabled: bool(userCfg.shake && userCfg.shake.enabled, true),
             intensity: num(userCfg.shake && userCfg.shake.intensity, 3),
@@ -56,8 +57,17 @@
         canvas.height = window.innerHeight;
     }
 
-    // color: 색 문자열 또는 파티클마다 색을 돌려주는 함수
-    function spawn(x, y, color) {
+    // 파티클 모양: square 는 사각형, 나머지는 글자(★·♥·친 글자)로 그린다
+    function glyphFor(ch) {
+        if (cfg.particleShape === 'star') return '★';
+        if (cfg.particleShape === 'heart') return '♥';
+        if (cfg.particleShape === 'char' && ch && ch.trim()) return ch;
+        return null; // 사각형
+    }
+
+    // color: 색 문자열 또는 파티클마다 색을 돌려주는 함수, ch: 친 글자(없으면 null)
+    function spawn(x, y, color, ch) {
+        var glyph = glyphFor(ch);
         var base = cfg.particleCount;
         var count = Math.max(1, Math.round(base * (0.5 + Math.random())));
         for (var i = 0; i < count; i++) {
@@ -68,6 +78,7 @@
                 vy: -(1.2 + Math.random() * 2.6),
                 size: cfg.particleSize * (0.6 + Math.random() * 0.8),
                 alpha: 1,
+                glyph: glyph,
                 color: typeof color === 'function' ? color() : color
             });
         }
@@ -76,6 +87,8 @@
 
     function tick() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         for (var i = particles.length - 1; i >= 0; i--) {
             var p = particles[i];
             p.vy += cfg.gravity;
@@ -88,7 +101,12 @@
             }
             ctx.globalAlpha = p.alpha;
             ctx.fillStyle = p.color;
-            ctx.fillRect(Math.round(p.x - p.size / 2), Math.round(p.y - p.size / 2), p.size, p.size);
+            if (p.glyph) {
+                ctx.font = 'bold ' + Math.round(p.size * 4) + 'px "Segoe UI Symbol","Malgun Gothic",sans-serif';
+                ctx.fillText(p.glyph, p.x, p.y);
+            } else {
+                ctx.fillRect(Math.round(p.x - p.size / 2), Math.round(p.y - p.size / 2), p.size, p.size);
+            }
         }
         ctx.globalAlpha = 1;
         rafId = particles.length ? requestAnimationFrame(tick) : null;
@@ -378,12 +396,18 @@
 
     var host = editorHost; // 지금 입력 중인 대상의 동작(shake·combo 가 참조)
 
-    function burst(editorNode) {
+    function burst(editorNode, ch) {
         var rect = host.caret(editorNode);
         if (!rect) return;
         ensureCanvas();
-        spawn(rect.left + rect.width / 2, rect.top + rect.height * 0.7, host.color(rect));
+        spawn(rect.left + rect.width / 2, rect.top + rect.height * 0.7, host.color(rect), ch);
     }
+
+    // 한글 등 IME 입력은 keydown 에 글자가 없으니(Process) 조합 중인 마지막 글자를 기억해 둔다
+    var lastComposed = null;
+    function rememberComposed(e) { if (e.data) lastComposed = e.data.slice(-1); }
+    document.addEventListener('compositionupdate', rememberComposed, true);
+    document.addEventListener('compositionend', rememberComposed, true);
 
     document.addEventListener('keydown', function (e) {
         var t = e.target;
@@ -394,14 +418,16 @@
         if (e.ctrlKey || e.metaKey || e.altKey) return; // 단축키 제외
         if (e.key.length !== 1 && e.key !== 'Enter' && e.key !== 'Backspace'
             && e.key !== 'Delete' && e.key !== 'Tab' && e.key !== 'Process') return; // Process = IME(한글)
+        var ch = e.key.length === 1 ? e.key : null;
         // 커서가 이동한 뒤 좌표를 잡도록 다음 프레임에 처리
         requestAnimationFrame(function () {
             try {
+                if (e.key === 'Process') ch = lastComposed;
                 host = h;
                 var rect = host.caret(editorNode);
                 bumpCombo(editorNode, rect);
                 if (combo >= cfg.combo.activationThreshold) {
-                    burst(editorNode);
+                    burst(editorNode, ch);
                     shake(editorNode);
                 }
             } catch (err) { /* ignore */ }

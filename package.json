@@ -173,6 +173,14 @@
                     "default": "rainbow",
                     "order": 13,
                     "description": "%config.colorMode%"
+                },
+                "atomPowerMode.particleShape": {
+                    "type": "string",
+                    "enum": ["square", "star", "heart", "char"],
+                    "enumDescriptions": ["%config.particleShape.square%", "%config.particleShape.star%", "%config.particleShape.heart%", "%config.particleShape.char%"],
+                    "default": "square",
+                    "order": 14,
+                    "description": "%config.particleShape%"
                 }
             }
         }
