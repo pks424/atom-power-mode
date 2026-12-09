@@ -4,7 +4,7 @@
     "command.disable": "Atom Power Mode: Disable",
     "command.reapply": "Atom Power Mode: Re-apply Injection",
     "config.enabled": "Enable Power Mode (injects into the workbench). Requires a window reload after changing.",
-    "config.particleCount": "Particles per keystroke (±50% random).",
+    "config.particleCount": "Particles per keystroke (±50% random). Picture particles always use 1 (3 on Enter).",
     "config.particleSize": "Base particle size (px).",
     "config.gravity": "Particle gravity.",
     "config.maxParticles": "Maximum particles alive at once (performance cap).",

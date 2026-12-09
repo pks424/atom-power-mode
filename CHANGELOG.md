@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.6.1
+
+- Picture particles are calmer: one picture per key (three on Enter) instead of a dozen, flying less sideways and barely spinning, so the picture stays recognizable. `particleCount` now applies only to the other shapes.
+
 ## 1.6.0
 
-- Your own picture as particles: set `atomPowerMode.particleShape` to `image` and `atomPowerMode.particleImage` to the full path of a PNG, JPG, GIF, WebP or SVG file (up to 1 MB). The pictures spin as they fly. If the file cannot be read, squares are used. Editing the picture file itself is picked up at the next VS Code start.
+- Your own picture as particles: set `atomPowerMode.particleShape` to `image` and `atomPowerMode.particleImage` to the full path of a PNG, JPG, GIF, WebP or SVG file (up to 1 MB). If the file cannot be read, squares are used. Editing the picture file itself is picked up at the next VS Code start.
 
 ## 1.5.0
 

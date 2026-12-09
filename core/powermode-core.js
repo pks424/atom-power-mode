@@ -78,8 +78,11 @@
     // mode: 'firework'(Enter, 위로 크게 터짐) · 'implode'(Backspace, 캐럿으로 빨려 듦) · 없으면 보통
     function spawn(x, y, color, ch, mode) {
         var glyph = glyphFor(ch);
+        var isImg = glyph === 'IMG';
         var base = cfg.particleCount * (mode === 'firework' ? 3 : 1);
-        var count = Math.max(1, Math.round(base * (0.5 + Math.random())));
+        // 그림은 크고 눈에 띄어서 여러 장이면 겹쳐 어지럽다: 키 하나에 1장, Enter 폭죽만 3장
+        var count = isImg ? (mode === 'firework' ? 3 : 1)
+            : Math.max(1, Math.round(base * (0.5 + Math.random())));
         for (var i = 0; i < count; i++) {
             if (particles.length >= cfg.maxParticles) particles.shift();
             var p = {
@@ -104,6 +107,12 @@
                 p.vx = (x - p.x) / 18;
                 p.vy = (y - p.y) / 18;
                 p.noGravity = true;
+            }
+            if (isImg) {
+                // 얼굴을 알아볼 수 있게 옆으로 덜 튀고 거의 돌지 않는다
+                if (mode !== 'implode') p.vx *= 0.5; // 빨려 들기는 캐럿에 정확히 모여야 해서 그대로
+                p.rot *= 0.5;
+                p.spin *= 0.25;
             }
             particles.push(p);
         }

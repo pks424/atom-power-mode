@@ -4,7 +4,7 @@
     "command.disable": "Atom Power Mode: 비활성화",
     "command.reapply": "Atom Power Mode: 다시 주입",
     "config.enabled": "파워모드 활성화 (워크벤치 주입). 변경 시 창 리로드 필요.",
-    "config.particleCount": "키 입력당 파티클 개수 (±50% 랜덤)",
+    "config.particleCount": "키 입력당 파티클 개수 (±50% 랜덤). 그림 모양은 1개(Enter 는 3개)로 고정",
     "config.particleSize": "파티클 기본 크기(px)",
     "config.gravity": "파티클 중력 가속도",
     "config.maxParticles": "동시 파티클 최대 수 (성능 상한)",

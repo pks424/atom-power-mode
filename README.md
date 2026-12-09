@@ -41,7 +41,7 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 | Setting | Default | Description |
 |---|---|---|
 | `enabled` | `true` | Power Mode on/off |
-| `particleCount` | `12` | Particles per keystroke (±50% random) |
+| `particleCount` | `12` | Particles per keystroke (±50% random; picture particles: 1, 3 on Enter) |
 | `particleSize` | `3.5` | Particle size (px) |
 | `gravity` | `0.12` | Gravity |
 | `maxParticles` | `500` | Max particles alive at once |
