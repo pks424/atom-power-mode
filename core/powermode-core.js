@@ -24,7 +24,8 @@
             timeout: num(userCfg.combo && userCfg.combo.timeout, 10),
             activationThreshold: num(userCfg.combo && userCfg.combo.activationThreshold, 0),
             exclamations: bool(userCfg.combo && userCfg.combo.exclamations, true),
-            exclamationLanguage: userCfg.combo && userCfg.combo.exclamationLanguage
+            exclamationLanguage: userCfg.combo && userCfg.combo.exclamationLanguage,
+            milestones: bool(userCfg.combo && userCfg.combo.milestones, true)
         }
     };
     function num(v, d) { return typeof v === 'number' && isFinite(v) ? v : d; }
@@ -186,9 +187,50 @@
                     { duration: cfg.combo.timeout * 1000, fill: 'forwards' });
             }
         }
-        if (cfg.combo.exclamations && combo % 10 === 0 && rect) {
+        if (cfg.combo.milestones && isMilestone(combo)) {
+            milestone(color); // 고비에서는 작은 감탄사 대신 큰 연출
+        } else if (cfg.combo.exclamations && combo % 10 === 0 && rect) {
             exclaim(rect, color);
         }
+    }
+
+    // ---------- 콤보 고비 연출: 50·100·200·500·1000, 그 뒤로 1000 단위 ----------
+    function isMilestone(n) {
+        return n === 50 || n === 100 || n === 200 || n === 500 || (n >= 1000 && n % 1000 === 0);
+    }
+
+    function milestone(color) {
+        // 화면 테두리 번쩍
+        var flash = document.createElement('div');
+        flash.style.cssText = 'position:fixed;inset:0;z-index:2147483646;pointer-events:none;' +
+            'box-shadow:inset 0 0 60px 12px ' + color + ';';
+        document.body.appendChild(flash);
+        flash.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease-out' })
+            .onfinish = function () { flash.remove(); };
+        // 화면 가운데 큰 글씨: "100 COMBO!" + 감탄사
+        var big = document.createElement('div');
+        big.style.cssText = 'position:fixed;left:50%;top:40%;z-index:2147483647;pointer-events:none;' +
+            'text-align:center;font-weight:900;font-style:italic;white-space:nowrap;' +
+            'font-family:Consolas,"Segoe UI","Malgun Gothic","Yu Gothic","Microsoft YaHei",monospace;' +
+            'color:' + color + ';text-shadow:0 0 18px ' + color + ',0 0 4px #000;';
+        var num = document.createElement('div');
+        num.style.fontSize = '64px';
+        num.textContent = combo + ' COMBO!';
+        var word = document.createElement('div');
+        word.style.fontSize = '32px';
+        word.textContent = cfg.combo.exclamations ? EXCLAMATIONS[Math.floor(Math.random() * EXCLAMATIONS.length)] : '';
+        big.appendChild(num);
+        big.appendChild(word);
+        document.body.appendChild(big);
+        big.animate(
+            [
+                { transform: 'translate(-50%,-50%) scale(0.3)', opacity: 0 },
+                { transform: 'translate(-50%,-50%) scale(1.15)', opacity: 1, offset: 0.2 },
+                { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: 0.7 },
+                { transform: 'translate(-50%,-60%) scale(1.05)', opacity: 0 }
+            ],
+            { duration: 1400, easing: 'ease-out' }
+        ).onfinish = function () { big.remove(); };
     }
 
     function resetCombo() {

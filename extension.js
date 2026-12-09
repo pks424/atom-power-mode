@@ -28,7 +28,8 @@ function buildConfig() {
             timeout: c.get('combo.timeout'),
             activationThreshold: c.get('combo.activationThreshold'),
             exclamations: c.get('combo.exclamations'),
-            exclamationLanguage: c.get('combo.exclamationLanguage')
+            exclamationLanguage: c.get('combo.exclamationLanguage'),
+            milestones: c.get('combo.milestones')
         }
     };
 }

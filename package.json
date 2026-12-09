@@ -154,6 +154,12 @@
                     "order": 11.5,
                     "description": "%config.combo.exclamationLanguage%"
                 },
+                "atomPowerMode.combo.milestones": {
+                    "type": "boolean",
+                    "default": true,
+                    "order": 11.6,
+                    "description": "%config.combo.milestones%"
+                },
                 "atomPowerMode.claudeCode.enabled": {
                     "type": "boolean",
                     "default": true,
