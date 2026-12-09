@@ -31,5 +31,7 @@
     "config.particleShape.star": "별 (★)",
     "config.particleShape.heart": "하트 (♥)",
     "config.particleShape.char": "친 글자 그대로",
-    "config.keyEffects": "키별 특수 효과: Enter 는 폭죽, Backspace 는 캐럿으로 빨려 드는 파티클, 코드 편집기에서 Ctrl+S 는 SAVED! 도장"
+    "config.keyEffects": "키별 특수 효과: Enter 는 폭죽, Backspace 는 캐럿으로 빨려 드는 파티클, 코드 편집기에서 Ctrl+S 는 SAVED! 도장",
+    "config.particleShape.image": "내 그림 (atomPowerMode.particleImage 에 경로 지정)",
+    "config.particleImage": "`particleShape` 가 `image` 일 때 튈 그림 파일의 전체 경로 (PNG·JPG·GIF·WebP·SVG, 1MB 이하, 배경이 투명한 PNG 권장). 예: `C:/Users/me/Pictures/frog.png`. 파일을 못 읽으면 사각형으로 튑니다."
 }

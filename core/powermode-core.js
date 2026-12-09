@@ -15,7 +15,7 @@
         maxParticles: num(userCfg.maxParticles, 500),
         colorMode: userCfg.colorMode === 'syntax' ? 'syntax' : 'rainbow',
         keyEffects: bool(userCfg.keyEffects, true),
-        particleShape: /^(square|star|heart|char)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
+        particleShape: /^(square|star|heart|char|image)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
         shake: {
             enabled: bool(userCfg.shake && userCfg.shake.enabled, true),
             intensity: num(userCfg.shake && userCfg.shake.intensity, 3),
@@ -58,8 +58,16 @@
         canvas.height = window.innerHeight;
     }
 
-    // 파티클 모양: square 는 사각형, 나머지는 글자(★·♥·친 글자)로 그린다
+    // particleShape=image: 사용자가 고른 그림(확장이 data URL 로 넘겨줌). 못 읽으면 사각형으로 튄다
+    var particleImg = null;
+    if (cfg.particleShape === 'image' && typeof userCfg.particleImage === 'string' && userCfg.particleImage) {
+        particleImg = new Image();
+        particleImg.src = userCfg.particleImage;
+    }
+
+    // 파티클 모양: square 는 사각형, image 는 그림, 나머지는 글자(★·♥·친 글자)로 그린다
     function glyphFor(ch) {
+        if (cfg.particleShape === 'image') return particleImg && particleImg.complete && particleImg.naturalWidth ? 'IMG' : null;
         if (cfg.particleShape === 'star') return '★';
         if (cfg.particleShape === 'heart') return '♥';
         if (cfg.particleShape === 'char' && ch && ch.trim()) return ch;
@@ -81,6 +89,8 @@
                 size: cfg.particleSize * (0.6 + Math.random() * 0.8),
                 alpha: 1,
                 glyph: glyph,
+                rot: (Math.random() - 0.5) * 0.6,
+                spin: (Math.random() - 0.5) * 0.12,
                 color: typeof color === 'function' ? color() : color
             };
             if (mode === 'firework') {
@@ -116,7 +126,17 @@
             }
             ctx.globalAlpha = p.alpha;
             ctx.fillStyle = p.color;
-            if (p.glyph) {
+            if (p.glyph === 'IMG') {
+                // 긴 변을 파티클 크기의 8배에 맞추고 비율은 유지, 빙글빙글 돈다
+                var w = p.size * 8, k = w / Math.max(particleImg.naturalWidth, particleImg.naturalHeight);
+                p.rot += p.spin;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.drawImage(particleImg, -particleImg.naturalWidth * k / 2, -particleImg.naturalHeight * k / 2,
+                    particleImg.naturalWidth * k, particleImg.naturalHeight * k);
+                ctx.restore();
+            } else if (p.glyph) {
                 ctx.font = 'bold ' + Math.round(p.size * 4) + 'px "Segoe UI Symbol","Malgun Gothic",sans-serif';
                 ctx.fillText(p.glyph, p.x, p.y);
             } else {

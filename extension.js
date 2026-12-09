@@ -10,6 +10,22 @@ function t(ko, en) {
     return vscode.env.language.indexOf('ko') === 0 ? ko : en;
 }
 
+// particleShape=image 용 그림 파일을 data URL 로 읽는다(워크벤치·Claude Code 웹뷰 CSP 모두 img-src data: 허용).
+// 경로가 비었거나, 못 읽거나, 1MB 를 넘거나, 그림 형식이 아니면 null → 사각형으로 튄다
+const IMAGE_TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+const IMAGE_MAX_BYTES = 1024 * 1024;
+function imageDataUrl(file) {
+    if (!file) return null;
+    const mime = IMAGE_TYPES[path.extname(file).toLowerCase()];
+    if (!mime) return null;
+    try {
+        if (fs.statSync(file).size > IMAGE_MAX_BYTES) return null;
+        return 'data:' + mime + ';base64,' + fs.readFileSync(file).toString('base64');
+    } catch (e) {
+        return null;
+    }
+}
+
 function buildConfig() {
     const c = vscode.workspace.getConfiguration('atomPowerMode');
     return {
@@ -19,6 +35,7 @@ function buildConfig() {
         maxParticles: c.get('maxParticles'),
         colorMode: c.get('colorMode'),
         particleShape: c.get('particleShape'),
+        particleImage: c.get('particleShape') === 'image' ? imageDataUrl(c.get('particleImage')) : null,
         keyEffects: c.get('keyEffects'),
         shake: {
             enabled: c.get('shake.enabled'),

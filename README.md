@@ -16,7 +16,7 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 - **`colorMode`**: rainbow everywhere (default), or syntax colors of the typed token in the code editor
 - **Combo milestones**: at 50, 100, 200, 500 and every 1000 combos the screen edges flash and a big "N COMBO!" pops up
 - **Exclamations in your language**: English, Korean, Japanese, Chinese or all mixed
-- **Particle shapes**: squares, stars, hearts or the character you typed
+- **Particle shapes**: squares, stars, hearts, the character you typed, or **your own picture** (a frog, your cat ...)
 - **Per-key effects**: Enter shoots a firework, Backspace sucks particles in, Ctrl+S stamps SAVED!
 
 > **⚠ How it works — please read before installing.**
@@ -56,7 +56,8 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 | `combo.milestones` | `true` | Screen-edge flash and a big combo count at 50, 100, 200, 500 and every 1000 combos |
 | `claudeCode.enabled` | `true` | Also show effects in the Claude Code chat input (rainbow colors) |
 | `colorMode` | `rainbow` | Code editor particle color: `rainbow` or `syntax` (color of the typed token). Other inputs are always rainbow |
-| `particleShape` | `square` | `square`, `star`, `heart` or `char` (the typed character) |
+| `particleShape` | `square` | `square`, `star`, `heart`, `char` (the typed character) or `image` (your picture) |
+| `particleImage` | `""` | Full path of the picture for `particleShape: image` (PNG/JPG/GIF/WebP/SVG, up to 1 MB; transparent PNG recommended). Falls back to squares if it cannot be read |
 | `keyEffects` | `true` | Enter firework, Backspace implosion, Ctrl+S SAVED! stamp (code editor) |
 
 Changing a setting re-injects automatically and asks you to restart VS Code (a window reload does not always pick up the new script). The **Restart VS Code** button quits and starts VS Code again for you.

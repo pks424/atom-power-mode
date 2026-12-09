@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- Your own picture as particles: set `atomPowerMode.particleShape` to `image` and `atomPowerMode.particleImage` to the full path of a PNG, JPG, GIF, WebP or SVG file (up to 1 MB). The pictures spin as they fly. If the file cannot be read, squares are used. Editing the picture file itself is picked up at the next VS Code start.
+
 ## 1.5.0
 
 - Combo milestones: at 50, 100, 200, 500 and every 1000 combos the screen edges flash and a big "N COMBO!" with an exclamation pops up. Setting `atomPowerMode.combo.milestones` (default on).
