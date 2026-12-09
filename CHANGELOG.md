@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2
+
+- Marketplace page: Korean section and the short description now cover the new features, and a how-to for picture particles was added. No code changes.
+
 ## 1.6.1
 
 - Picture particles are calmer: one picture per key (three on Enter) instead of a dozen, flying less sideways and barely spinning, so the picture stays recognizable. `particleCount` now applies only to the other shapes.

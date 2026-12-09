@@ -28,6 +28,15 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 > - **Claude Code panel**: the panel is a separate webview the workbench script cannot reach, so the extension appends a marked block to the Claude Code extension's `webview/index.js`. It is removed byte-for-byte by **Disable**, by turning off `atomPowerMode.claudeCode.enabled`, and on uninstall. After a Claude Code update it is re-applied and you are asked to reload webviews. A future Claude Code version may stop this from working; the editor effects are not affected.
 > - If VS Code is installed system-wide (e.g. `C:\Program Files`), run VS Code as administrator once and then run **Atom Power Mode: Re-apply Injection**.
 
+## Your own picture as particles
+
+Prepare a transparent PNG (up to 1 MB), point the settings at it and restart VS Code. One picture floats up per key (three on Enter).
+
+```json
+"atomPowerMode.particleShape": "image",
+"atomPowerMode.particleImage": "C:/Users/me/Pictures/frog.png"
+```
+
 ## Commands
 
 | Command | Description |
@@ -70,7 +79,7 @@ Inspired by [activate-power-mode](https://github.com/JoelBesada/activate-power-m
 
 ## 한국어
 
-Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워크벤치에 캔버스를 직접 띄워 **신택스 색상 물리 파티클 + 화면 흔들림 + 콤보 카운터**를 보여줍니다.
+Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워크벤치에 캔버스를 직접 띄워 **물리 파티클 + 화면 흔들림 + 콤보 카운터**를 보여주고, 콤보 고비 연출·감탄사 언어·파티클 모양(내 그림 포함)·키별 효과를 더했습니다.
 
 **설치**: [VS Code 마켓플레이스](https://marketplace.visualstudio.com/items?itemName=pks424.atom-power-mode) 또는 확장 탭에서 `Atom Power Mode` 검색
 
@@ -80,6 +89,20 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 - VS Code 업데이트 후에는 다음 시작 때 자동으로 다시 적용하고 VS Code 재시작을 안내합니다. 설정을 바꿨을 때도 재시작을 안내합니다(창 다시 로드로는 새 스크립트가 반영되지 않는 경우가 있음).
 - **Claude Code 패널**: 패널은 별도 웹뷰라 위 주입이 닿지 않아, Claude Code 확장의 `webview/index.js` 끝에 표식 블록을 덧붙입니다(입력창·세션 검색창에 무지개 파티클·흔들림·콤보). 비활성화, `atomPowerMode.claudeCode.enabled` 끄기, 확장 삭제 때 원래대로 되돌리고, Claude Code 업데이트 후에는 다시 붙인 뒤 웹뷰 다시 로드를 안내합니다. 이후 Claude Code 버전에 따라 이 기능만 동작하지 않을 수 있습니다.
 - 시스템 전체 설치본(`C:\Program Files` 등)은 VS Code를 관리자 권한으로 한 번 실행한 뒤 **Atom Power Mode: 다시 주입**을 실행하세요.
+
+**재미 요소**
+
+- **콤보 고비 연출**: 50·100·200·500·1000 콤보마다 화면 테두리가 번쩍이고 가운데에 큰 "N COMBO!"가 뜹니다(`combo.milestones`).
+- **감탄사 언어**: 영어·한국어(인터넷 말투: 대박!·미쳤다!·폼 미쳤다!·가즈아! …)·일본어·중국어·섞어서 중 고릅니다(`combo.exclamationLanguage`).
+- **파티클 모양**: 사각형·별·하트·친 글자, 또는 **내 그림**(개구리, 우리 집 고양이 …)으로 바꿉니다(`particleShape`).
+- **키별 효과**: Enter는 폭죽, Backspace는 커서로 빨려 들기, Ctrl+S는 편집기에 SAVED! 도장(`keyEffects`).
+
+**내 그림으로 파티클 만들기**: 배경이 투명한 PNG(1MB 이하)를 준비해 설정에 넣고 VS Code를 재시작합니다. 그림은 키 하나에 1장(Enter는 3장)씩 떠오릅니다.
+
+```json
+"atomPowerMode.particleShape": "image",
+"atomPowerMode.particleImage": "C:/Users/me/Pictures/frog.png"
+```
 
 명령 팔레트·검색·찾기 같은 입력칸과 Claude Code 패널에서도 무지개 파티클이 나옵니다. 코드 편집기도 기본은 무지개이고, `atomPowerMode.colorMode`를 `syntax`로 바꾸면 친 글자의 문법 색으로 튑니다.
 
