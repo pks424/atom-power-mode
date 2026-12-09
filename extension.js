@@ -27,7 +27,8 @@ function buildConfig() {
             enabled: c.get('combo.enabled'),
             timeout: c.get('combo.timeout'),
             activationThreshold: c.get('combo.activationThreshold'),
-            exclamations: c.get('combo.exclamations')
+            exclamations: c.get('combo.exclamations'),
+            exclamationLanguage: c.get('combo.exclamationLanguage')
         }
     };
 }

@@ -23,7 +23,8 @@
             enabled: bool(userCfg.combo && userCfg.combo.enabled, true),
             timeout: num(userCfg.combo && userCfg.combo.timeout, 10),
             activationThreshold: num(userCfg.combo && userCfg.combo.activationThreshold, 0),
-            exclamations: bool(userCfg.combo && userCfg.combo.exclamations, true)
+            exclamations: bool(userCfg.combo && userCfg.combo.exclamations, true),
+            exclamationLanguage: userCfg.combo && userCfg.combo.exclamationLanguage
         }
     };
     function num(v, d) { return typeof v === 'number' && isFinite(v) ? v : d; }
@@ -116,7 +117,16 @@
     var combo = 0;
     var comboResetTimer = null;
     var comboWrap = null, comboNumEl = null, comboBarEl = null;
-    var EXCLAMATIONS = ['Super!', 'Radical!', 'Fantastic!', 'Great!', 'OMG!', 'Whoa!', 'Amazing!', 'Excellent!', 'Unreal!', 'Outstanding!'];
+    // 콤보 감탄사: combo.exclamationLanguage 로 고르고, mixed 는 네 언어를 모두 섞는다
+    var EXCLAMATION_SETS = {
+        en: ['Super!', 'Radical!', 'Fantastic!', 'Great!', 'OMG!', 'Whoa!', 'Amazing!', 'Excellent!', 'Unreal!', 'Outstanding!'],
+        ko: ['대박!', '미쳤다!', '개쩐다!', '지렸다!', '레전드!', '폼 미쳤다!', '가즈아!', '실화냐?!', 'ㄷㄷㄷ!', '찢었다!'],
+        ja: ['すごい!', 'やばい!', '最高!', '神!', 'キタ━!', '完璧!', '天才!', 'エモい!', 'マジか!', '無双!'],
+        zh: ['太强了!', '666!', '牛!', '绝了!', '无敌!', '厉害!', '完美!', '起飞!', 'YYDS!', '燃起来了!']
+    };
+    var EXCLAMATIONS = cfg.combo.exclamationLanguage === 'mixed'
+        ? [].concat(EXCLAMATION_SETS.en, EXCLAMATION_SETS.ko, EXCLAMATION_SETS.ja, EXCLAMATION_SETS.zh)
+        : (EXCLAMATION_SETS[cfg.combo.exclamationLanguage] || EXCLAMATION_SETS.en);
 
     function comboColor() {
         // 콤보가 쌓일수록 파랑(200) → 빨강(0)으로 달아오름
@@ -193,7 +203,7 @@
         el.style.cssText =
             'position:fixed;left:' + (rect.left + 12) + 'px;top:' + (rect.top - 8) + 'px;' +
             'z-index:2147483647;pointer-events:none;font-weight:900;font-size:20px;' +
-            'font-family:Consolas,\'Segoe UI\',monospace;font-style:italic;' +
+            'font-family:Consolas,\'Segoe UI\',\'Malgun Gothic\',\'Yu Gothic\',\'Microsoft YaHei\',monospace;font-style:italic;' +
             'color:' + color + ';text-shadow:0 0 8px ' + color + ';';
         document.body.appendChild(el);
         el.animate(

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- New setting `atomPowerMode.combo.exclamationLanguage`: combo exclamations in `en` (default), `ko`, `ja`, `zh` or `mixed` (all four at random). CJK fonts added to the exclamation font list.
+
 ## 1.3.1
 
 - After a setting change, ask to restart VS Code instead of reloading the window — a window reload did not always pick up the re-injected script. (Same prompt as after a VS Code update.)
