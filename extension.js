@@ -84,7 +84,42 @@ function buildConfig() {
 function buildJs(ctx, claude) {
     const core = fs.readFileSync(path.join(ctx.extensionPath, 'core', 'powermode-core.js'), 'utf8');
     return (claude ? 'window.__APM_HOST = "claude";\n' : '') +
-        'window.__APM_CONFIG = ' + JSON.stringify(buildConfig()) + ';\n' + core;
+        'window.__APM_CONFIG = ' + JSON.stringify(buildConfig()) + ';\n' +
+        'window.__APM_EXCLAMATIONS = ' + JSON.stringify(EXCLAMATIONS) + ';\n' + core;
+}
+
+// ---------- 감탄사 고르기 명령: 언어 → 말투 순서로, 고른 언어의 실제 문구를 예시로 보여 준다 ----------
+const EXCLAMATIONS = require('./core/exclamations.json');
+const EX_LANGS = ['ko', 'en', 'ja', 'zh'];
+function exSample(style, lang, n) {
+    if (lang === 'mixed') return EX_LANGS.map(function (l) { return EXCLAMATIONS[style][l][0]; }).join(' · ');
+    return EXCLAMATIONS[style][lang].slice(0, n).join(' · ');
+}
+async function chooseExclamations() {
+    const c = vscode.workspace.getConfiguration('atomPowerMode');
+    const now = ' ' + t('(지금)', '(current)');
+    const langs = [
+        { id: 'ko', label: '한국어' }, { id: 'en', label: 'English' }, { id: 'ja', label: '日本語' },
+        { id: 'zh', label: '中文' }, { id: 'mixed', label: t('섞어서', 'Mixed') }
+    ].map(function (o) {
+        // 언어 단계: 말투 셋의 첫 문구를 하나씩 보여 준다(섞어서는 네 언어 인싸 문구)
+        o.description = (o.id === 'mixed' ? exSample('hype', 'mixed') : ['polite', 'hype', 'hip'].map(function (s) { return EXCLAMATIONS[s][o.id][0]; }).join(' · '))
+            + (o.id === c.get('combo.exclamationLanguage') ? now : '');
+        return o;
+    });
+    const lang = await vscode.window.showQuickPick(langs, { title: t('감탄사 언어 고르기', 'Choose exclamation language') });
+    if (!lang) return;
+    const styles = [
+        { id: 'polite', label: t('점잖은', 'Polite') }, { id: 'hype', label: t('인싸', 'Hype') }, { id: 'hip', label: t('힙한', 'Hip') }
+    ].map(function (o) {
+        o.description = exSample(o.id, lang.id, 3) + (o.id === c.get('combo.exclamationStyle') ? now : '');
+        return o;
+    });
+    const style = await vscode.window.showQuickPick(styles, { title: t('말투 고르기', 'Choose tone') + ' (' + lang.label + ')' });
+    if (!style) return;
+    // 두 값을 바꾸면 설정 변경이 두 번 오지만, 아래 onDidChangeConfiguration 의 지연 처리로 한 번만 적용된다
+    await c.update('combo.exclamationLanguage', lang.id, vscode.ConfigurationTarget.Global);
+    await c.update('combo.exclamationStyle', style.id, vscode.ConfigurationTarget.Global);
 }
 
 // 현재 켜져 있는 Claude Code 확장의 webview/index.js 경로(없으면 null)
@@ -182,6 +217,7 @@ function setEnabled(value) {
         .update('enabled', value, vscode.ConfigurationTarget.Global);
 }
 
+let applyTimer = null;
 function activate(ctx) {
     ctx.subscriptions.push(
         vscode.commands.registerCommand('atomPowerMode.enable', function () {
@@ -193,8 +229,12 @@ function activate(ctx) {
         vscode.commands.registerCommand('atomPowerMode.reapply', function () {
             if (!apply(ctx)) vscode.window.showInformationMessage(t('Atom Power Mode: 이미 최신 상태입니다.', 'Atom Power Mode: already up to date.'));
         }),
+        vscode.commands.registerCommand('atomPowerMode.chooseExclamations', chooseExclamations),
+        // 설정 여러 개가 연달아 바뀌면(감탄사 고르기 등) 재시작 안내가 겹치지 않게 잠깐 모았다가 한 번만 적용
         vscode.workspace.onDidChangeConfiguration(function (e) {
-            if (e.affectsConfiguration('atomPowerMode')) apply(ctx);
+            if (!e.affectsConfiguration('atomPowerMode')) return;
+            clearTimeout(applyTimer);
+            applyTimer = setTimeout(function () { apply(ctx); }, 300);
         }),
         // Claude Code 업데이트로 새 버전 폴더가 생기면 다시 붙인다
         vscode.extensions.onDidChange(function () { apply(ctx); })

@@ -56,6 +56,10 @@
             {
                 "command": "atomPowerMode.reapply",
                 "title": "%command.reapply%"
+            },
+            {
+                "command": "atomPowerMode.chooseExclamations",
+                "title": "%command.chooseExclamations%"
             }
         ],
         "configuration": {

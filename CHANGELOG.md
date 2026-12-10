@@ -3,6 +3,8 @@
 ## 1.8.0
 
 - New setting `atomPowerMode.combo.exclamationStyle`: exclamations in a `polite` (Well done.), `hype` (Super!, default, as before) or `hip` (No cap!) tone, in each of the four languages. With `mixed`, the four languages of the chosen tone are mixed.
+- New command **Atom Power Mode: Choose Exclamations**: pick the language, then the tone, with real exclamations shown as a preview.
+- Several settings changed at once (as the command does) now give one restart prompt instead of one per setting.
 
 ## 1.7.0
 
