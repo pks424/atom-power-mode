@@ -58,16 +58,25 @@
         canvas.height = window.innerHeight;
     }
 
-    // particleShape=image: 사용자가 고른 그림(확장이 data URL 로 넘겨줌). 못 읽으면 사각형으로 튄다
-    var particleImg = null;
-    if (cfg.particleShape === 'image' && typeof userCfg.particleImage === 'string' && userCfg.particleImage) {
-        particleImg = new Image();
-        particleImg.src = userCfg.particleImage;
+    // particleShape=image: 사용자가 고른 그림들(확장이 data URL 배열로 넘겨줌, 예전 형식인 문자열 하나도 받음).
+    // 파티클마다 다 읽힌 그림 중 하나를 무작위로 고르고, 하나도 못 읽으면 사각형으로 튄다
+    var particleImgs = [];
+    if (cfg.particleShape === 'image') {
+        [].concat(userCfg.particleImage || []).forEach(function (src) {
+            if (typeof src !== 'string' || !src) return;
+            var img = new Image();
+            img.src = src;
+            particleImgs.push(img);
+        });
+    }
+    function randomImg() {
+        var ready = particleImgs.filter(function (img) { return img.complete && img.naturalWidth; });
+        return ready.length ? ready[Math.floor(Math.random() * ready.length)] : null;
     }
 
     // 파티클 모양: square 는 사각형, image 는 그림, 나머지는 글자(★·♥·친 글자)로 그린다
     function glyphFor(ch) {
-        if (cfg.particleShape === 'image') return particleImg && particleImg.complete && particleImg.naturalWidth ? 'IMG' : null;
+        if (cfg.particleShape === 'image') return randomImg() ? 'IMG' : null;
         if (cfg.particleShape === 'star') return '★';
         if (cfg.particleShape === 'heart') return '♥';
         if (cfg.particleShape === 'char' && ch && ch.trim()) return ch;
@@ -109,6 +118,7 @@
                 p.noGravity = true;
             }
             if (isImg) {
+                p.img = randomImg();
                 // 얼굴을 알아볼 수 있게 옆으로 덜 튀고 거의 돌지 않는다
                 if (mode !== 'implode') p.vx *= 0.5; // 빨려 들기는 캐럿에 정확히 모여야 해서 그대로
                 p.rot *= 0.5;
@@ -137,13 +147,13 @@
             ctx.fillStyle = p.color;
             if (p.glyph === 'IMG') {
                 // 긴 변을 파티클 크기의 8배에 맞추고 비율은 유지, 빙글빙글 돈다
-                var w = p.size * 8, k = w / Math.max(particleImg.naturalWidth, particleImg.naturalHeight);
+                var img = p.img, w = p.size * 8, k = w / Math.max(img.naturalWidth, img.naturalHeight);
                 p.rot += p.spin;
                 ctx.save();
                 ctx.translate(p.x, p.y);
                 ctx.rotate(p.rot);
-                ctx.drawImage(particleImg, -particleImg.naturalWidth * k / 2, -particleImg.naturalHeight * k / 2,
-                    particleImg.naturalWidth * k, particleImg.naturalHeight * k);
+                ctx.drawImage(img, -img.naturalWidth * k / 2, -img.naturalHeight * k / 2,
+                    img.naturalWidth * k, img.naturalHeight * k);
                 ctx.restore();
             } else if (p.glyph) {
                 ctx.font = 'bold ' + Math.round(p.size * 4) + 'px "Segoe UI Symbol","Malgun Gothic",sans-serif';

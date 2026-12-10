@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+
+- `atomPowerMode.particleImage` also takes a folder: each particle picks one of the pictures in it at random (up to 20 pictures, 4 MB in all, read in name order). A single file works as before. Pictures added to the folder later are picked up at the next VS Code start or with "Re-apply Injection".
+
 ## 1.6.3
 
 - Always runs on the local side (`extensionKind: ui`): in a WSL, SSH or Dev Container window it used to be installed on the remote side, where it cannot patch your local VS Code, so the effects did not appear.

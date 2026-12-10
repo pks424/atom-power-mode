@@ -33,5 +33,5 @@
     "config.particleShape.char": "The character you typed",
     "config.keyEffects": "Special effects per key: Enter shoots a firework, Backspace sucks particles into the caret, Ctrl+S stamps SAVED! in the code editor.",
     "config.particleShape.image": "Your own picture (set atomPowerMode.particleImage)",
-    "config.particleImage": "Full path of the picture used when `particleShape` is `image` (PNG, JPG, GIF, WebP or SVG, up to 1 MB; a transparent PNG looks best). Example: `C:/Users/me/Pictures/frog.png`. If the file cannot be read, squares are used."
+    "config.particleImage": "Full path of the picture, or of a folder of pictures, used when `particleShape` is `image` (PNG, JPG, GIF, WebP or SVG, up to 1 MB each; a transparent PNG looks best). With a folder, each particle picks one of its pictures at random (up to 20 pictures, 4 MB in all). Example: `C:/Users/me/Pictures/frog.png` or `C:/Users/me/Pictures/power`. If nothing can be read, squares are used."
 }

@@ -26,6 +26,33 @@ function imageDataUrl(file) {
     }
 }
 
+// particleImage 가 폴더면 안의 그림 파일을 이름순으로 최대 20장, data URL 합계 4MB 까지 읽는다(주입 스크립트가 너무 커지지 않게).
+// 파일이면 그 그림 하나. 읽은 그림이 없으면 null
+const IMAGE_DIR_MAX_FILES = 20;
+const IMAGE_DIR_MAX_CHARS = 4 * 1024 * 1024;
+function imageDataUrls(target) {
+    if (!target) return null;
+    let files;
+    try {
+        files = fs.statSync(target).isDirectory()
+            ? fs.readdirSync(target).sort().map(function (name) { return path.join(target, name); })
+            : [target];
+    } catch (e) {
+        return null;
+    }
+    const urls = [];
+    let total = 0;
+    for (const file of files) {
+        if (urls.length >= IMAGE_DIR_MAX_FILES) break;
+        const url = imageDataUrl(file);
+        if (!url) continue;
+        if (total + url.length > IMAGE_DIR_MAX_CHARS) break;
+        total += url.length;
+        urls.push(url);
+    }
+    return urls.length ? urls : null;
+}
+
 function buildConfig() {
     const c = vscode.workspace.getConfiguration('atomPowerMode');
     return {
@@ -35,7 +62,7 @@ function buildConfig() {
         maxParticles: c.get('maxParticles'),
         colorMode: c.get('colorMode'),
         particleShape: c.get('particleShape'),
-        particleImage: c.get('particleShape') === 'image' ? imageDataUrl(c.get('particleImage')) : null,
+        particleImage: c.get('particleShape') === 'image' ? imageDataUrls(c.get('particleImage')) : null,
         keyEffects: c.get('keyEffects'),
         shake: {
             enabled: c.get('shake.enabled'),

@@ -37,6 +37,12 @@ Prepare a transparent PNG (up to 1 MB), point the settings at it and restart VS 
 "atomPowerMode.particleImage": "C:/Users/me/Pictures/frog.png"
 ```
 
+Point it at a folder instead and each particle picks one of the pictures in it at random (up to 20 pictures, 4 MB in all, read in name order). Pictures added to the folder later are picked up at the next VS Code start or with "Atom Power Mode: Re-apply Injection".
+
+```json
+"atomPowerMode.particleImage": "C:/Users/me/Pictures/power"
+```
+
 ## Commands
 
 | Command | Description |
@@ -66,7 +72,7 @@ Prepare a transparent PNG (up to 1 MB), point the settings at it and restart VS 
 | `claudeCode.enabled` | `true` | Also show effects in the Claude Code chat input (rainbow colors) |
 | `colorMode` | `rainbow` | Code editor particle color: `rainbow` or `syntax` (color of the typed token). Other inputs are always rainbow |
 | `particleShape` | `square` | `square`, `star`, `heart`, `char` (the typed character) or `image` (your picture) |
-| `particleImage` | `""` | Full path of the picture for `particleShape: image` (PNG/JPG/GIF/WebP/SVG, up to 1 MB; transparent PNG recommended). Falls back to squares if it cannot be read |
+| `particleImage` | `""` | Full path of the picture, or of a folder of pictures picked at random, for `particleShape: image` (PNG/JPG/GIF/WebP/SVG, up to 1 MB each, folder up to 20 pictures; transparent PNG recommended). Falls back to squares if nothing can be read |
 | `keyEffects` | `true` | Enter firework, Backspace implosion, Ctrl+S SAVED! stamp (code editor) |
 
 Changing a setting re-injects automatically and asks you to restart VS Code (a window reload does not always pick up the new script). The **Restart VS Code** button quits and starts VS Code again for you.
@@ -104,6 +110,12 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 ```json
 "atomPowerMode.particleShape": "image",
 "atomPowerMode.particleImage": "C:/Users/me/Pictures/frog.png"
+```
+
+파일 대신 폴더를 넣으면 파티클마다 폴더 안 그림 중 하나가 무작위로 튑니다(이름순으로 최대 20장, 합계 4MB). 나중에 폴더에 넣은 그림은 VS Code를 다시 시작하거나 "Atom Power Mode: Re-apply Injection"을 실행하면 반영됩니다.
+
+```json
+"atomPowerMode.particleImage": "C:/Users/me/Pictures/power"
 ```
 
 명령 팔레트·검색·찾기 같은 입력칸과 Claude Code 패널에서도 무지개 파티클이 나옵니다. 코드 편집기도 기본은 무지개이고, `atomPowerMode.colorMode`를 `syntax`로 바꾸면 친 글자의 문법 색으로 튑니다.
