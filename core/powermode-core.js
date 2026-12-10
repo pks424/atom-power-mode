@@ -28,7 +28,7 @@
             exclamations: bool(userCfg.combo && userCfg.combo.exclamations, true),
             exclamationLanguage: userCfg.combo && userCfg.combo.exclamationLanguage,
             exclamationStyle: userCfg.combo && userCfg.combo.exclamationStyle,
-            milestones: bool(userCfg.combo && userCfg.combo.milestones, true)
+            milestoneEffect: /^(full|subtle|off)$/.test(userCfg.combo && userCfg.combo.milestoneEffect) ? userCfg.combo.milestoneEffect : 'subtle'
         }
     };
     function num(v, d) { return typeof v === 'number' && isFinite(v) ? v : d; }
@@ -257,8 +257,9 @@
                     { duration: cfg.combo.timeout * 1000, fill: 'forwards' });
             }
         }
-        if (cfg.combo.milestones && isMilestone(combo)) {
-            milestone(color); // 고비에서는 작은 감탄사 대신 큰 연출
+        if (cfg.combo.milestoneEffect !== 'off' && isMilestone(combo)) {
+            // 고비에서는 작은 감탄사 대신 고비 연출: full 은 화면 가운데 크게, subtle 은 콤보 숫자 아래 작게
+            if (cfg.combo.milestoneEffect === 'full') milestone(color); else milestoneSubtle(color);
         } else if (cfg.combo.exclamations && combo % 10 === 0 && rect) {
             exclaim(rect, color);
         }
@@ -301,6 +302,34 @@
             ],
             { duration: 1400, easing: 'ease-out' }
         ).onfinish = function () { big.remove(); };
+    }
+
+    // 작은 고비 연출: 번쩍임 없이 콤보 숫자 바로 아래에 "N COMBO!"와 감탄사를 0.8초 띄워 코드를 가리지 않는다
+    function milestoneSubtle(color) {
+        var r = comboWrap.getBoundingClientRect();
+        var el = document.createElement('div');
+        el.style.cssText = 'position:fixed;top:' + (r.bottom + 8) + 'px;right:' + (window.innerWidth - r.right) + 'px;' +
+            'z-index:2147483647;pointer-events:none;text-align:right;font-weight:900;font-style:italic;white-space:nowrap;' +
+            'font-family:Consolas,"Segoe UI","Malgun Gothic","Yu Gothic","Microsoft YaHei",monospace;' +
+            'color:' + color + ';text-shadow:0 0 8px ' + color + ';';
+        var num = document.createElement('div');
+        num.style.fontSize = '24px';
+        num.textContent = combo + ' COMBO!';
+        var word = document.createElement('div');
+        word.style.fontSize = '14px';
+        word.textContent = cfg.combo.exclamations ? EXCLAMATIONS[Math.floor(Math.random() * EXCLAMATIONS.length)] : '';
+        el.appendChild(num);
+        el.appendChild(word);
+        document.body.appendChild(el);
+        el.animate(
+            [
+                { transform: 'translateX(20px)', opacity: 0 },
+                { transform: 'translateX(0)', opacity: 1, offset: 0.2 },
+                { transform: 'translateX(0)', opacity: 1, offset: 0.75 },
+                { transform: 'translateY(-10px)', opacity: 0 }
+            ],
+            { duration: 800, easing: 'ease-out' }
+        ).onfinish = function () { el.remove(); };
     }
 
     function resetCombo() {

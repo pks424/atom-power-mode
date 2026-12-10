@@ -4,6 +4,7 @@
 
 - New setting `atomPowerMode.combo.exclamationStyle`: exclamations in a `polite` (Well done.), `hype` (Super!, default, as before) or `hip` (No cap!) tone, in each of the four languages. With `mixed`, the four languages of the chosen tone are mixed.
 - New command **Atom Power Mode: Choose Exclamations**: pick the language, then the tone, with real exclamations shown as a preview.
+- New setting `atomPowerMode.combo.milestoneEffect`: `subtle` (new default: a small "N COMBO!" under the combo counter, no flash, does not cover the code), `full` (the previous big effect) or `off`. It replaces `combo.milestones`; if you had turned that off, the effect stays off until you set `milestoneEffect`.
 - Several settings changed at once (as the command does) now give one restart prompt instead of one per setting.
 
 ## 1.7.0

@@ -169,11 +169,20 @@
                     "order": 11.55,
                     "description": "%config.combo.exclamationStyle%"
                 },
+                "atomPowerMode.combo.milestoneEffect": {
+                    "type": "string",
+                    "enum": ["full", "subtle", "off"],
+                    "enumDescriptions": ["%config.combo.milestoneEffect.full%", "%config.combo.milestoneEffect.subtle%", "%config.combo.milestoneEffect.off%"],
+                    "default": "subtle",
+                    "order": 11.6,
+                    "description": "%config.combo.milestoneEffect%"
+                },
                 "atomPowerMode.combo.milestones": {
                     "type": "boolean",
                     "default": true,
-                    "order": 11.6,
-                    "description": "%config.combo.milestones%"
+                    "order": 11.7,
+                    "description": "%config.combo.milestones%",
+                    "deprecationMessage": "%config.combo.milestones.deprecated%"
                 },
                 "atomPowerMode.claudeCode.enabled": {
                     "type": "boolean",

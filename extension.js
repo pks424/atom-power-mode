@@ -53,6 +53,14 @@ function imageDataUrls(target) {
     return urls.length ? urls : null;
 }
 
+// 고비 연출: 새 설정(combo.milestoneEffect)을 직접 정했으면 그 값, 아니면 예전 설정 combo.milestones=false 를 끔으로 존중, 그 외는 기본값(subtle)
+function milestoneEffect(c) {
+    const i = c.inspect('combo.milestoneEffect') || {};
+    const set = i.workspaceFolderValue !== undefined || i.workspaceValue !== undefined || i.globalValue !== undefined;
+    if (!set && c.get('combo.milestones') === false) return 'off';
+    return c.get('combo.milestoneEffect');
+}
+
 function buildConfig() {
     const c = vscode.workspace.getConfiguration('atomPowerMode');
     return {
@@ -76,7 +84,7 @@ function buildConfig() {
             exclamations: c.get('combo.exclamations'),
             exclamationLanguage: c.get('combo.exclamationLanguage'),
             exclamationStyle: c.get('combo.exclamationStyle'),
-            milestones: c.get('combo.milestones')
+            milestoneEffect: milestoneEffect(c)
         }
     };
 }

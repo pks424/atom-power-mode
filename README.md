@@ -14,7 +14,7 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 - **Atom-style combo counter** with exclamations (Super!, Radical! ...)
 - **Other inputs too**: the command palette, search and find boxes, and the Claude Code panel (prompt box and session search) get rainbow particles at the caret, input shake and the combo
 - **`colorMode`**: rainbow everywhere (default), or syntax colors of the typed token in the code editor
-- **Combo milestones**: at 50, 100, 200, 500 and every 1000 combos the screen edges flash and a big "N COMBO!" pops up
+- **Combo milestones**: at 50, 100, 200, 500 and every 1000 combos a "N COMBO!" pops up: small under the counter (default) or big in the middle with a screen-edge flash
 - **Exclamations in your language**: English, Korean, Japanese, Chinese or all mixed
 - **Particle shapes**: squares, stars, hearts, the character you typed, or **your own picture** (a frog, your cat ...)
 - **Per-key effects**: Enter shoots a firework, Backspace sucks particles in, Ctrl+S stamps SAVED!
@@ -70,7 +70,7 @@ Point it at a folder instead and each particle picks one of the pictures in it a
 | `combo.exclamations` | `true` | Show an exclamation every 10 combos |
 | `combo.exclamationLanguage` | `en` | Exclamation language: `en`, `ko`, `ja`, `zh` or `mixed` |
 | `combo.exclamationStyle` | `hype` | Exclamation tone: `polite` (Well done.), `hype` (Super!) or `hip` (No cap!). **Atom Power Mode: Choose Exclamations** picks language and tone with a preview |
-| `combo.milestones` | `true` | Screen-edge flash and a big combo count at 50, 100, 200, 500 and every 1000 combos |
+| `combo.milestoneEffect` | `subtle` | Effect at 50, 100, 200, 500 and every 1000 combos: `full` (screen-edge flash and a big count in the middle), `subtle` (small count under the counter) or `off` |
 | `claudeCode.enabled` | `true` | Also show effects in the Claude Code chat input (rainbow colors) |
 | `colorMode` | `rainbow` | Code editor particle color: `rainbow` or `syntax` (color of the typed token). Other inputs are always rainbow |
 | `particleShape` | `square` | `square`, `star`, `heart`, `char` (the typed character) or `image` (your picture) |
@@ -102,7 +102,7 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 
 **재미 요소**
 
-- **콤보 고비 연출**: 50·100·200·500·1000 콤보마다 화면 테두리가 번쩍이고 가운데에 큰 "N COMBO!"가 뜹니다(`combo.milestones`).
+- **콤보 고비 연출**: 50·100·200·500·1000 콤보마다 "N COMBO!"가 뜹니다. 작게(기본, 콤보 숫자 아래)·크게(화면 테두리 번쩍 + 가운데 큰 글씨)·끔 중 고릅니다(`combo.milestoneEffect`).
 - **감탄사 언어**: 영어·한국어·일본어·중국어·섞어서 중 고릅니다(`combo.exclamationLanguage`).
 - **감탄사 말투**: 점잖은(훌륭합니다·순조롭네요 …)·인싸(대박!·폼 미쳤다!·가즈아! …)·힙한(오히려 좋아!·킹받네!·갓생 코딩! …) 중 고릅니다(`combo.exclamationStyle`). 명령 팔레트의 **Atom Power Mode: 감탄사 고르기**로 언어와 말투를 예시를 보며 고를 수 있습니다.
 - **파티클 모양**: 사각형·별·하트·친 글자, 또는 **내 그림**(개구리, 우리 집 고양이 …)으로 바꿉니다(`particleShape`).
