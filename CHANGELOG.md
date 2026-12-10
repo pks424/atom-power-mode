@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.0
+
+- Setting changes now apply with a window reload instead of a VS Code restart: the prompt has a **Reload Window** button, and both the editor and the Claude Code panel pick up the new settings. Settings are written to a separate `atom-power-mode.json` next to the injected script and read without cache on every load (a window reload reuses the cached script, so it could not see new settings before). Turning Power Mode on or off, and the first start after installing or updating the extension, still ask for a restart.
+
 ## 1.9.0
 
 - Pictures left out of `particleImage` (over 1 MB, past the 20th in a folder, or past 4 MB in all) are now named in a warning, shown once until the list changes. Before, they were dropped silently.

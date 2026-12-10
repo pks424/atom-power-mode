@@ -105,11 +105,27 @@ function buildConfig() {
     };
 }
 
+function readCore(ctx) {
+    return fs.readFileSync(path.join(ctx.extensionPath, 'core', 'powermode-core.js'), 'utf8');
+}
+
+// Claude Code 웹뷰용: 설정을 스크립트 안에 넣는다(웹뷰는 웹뷰 다시 로드로 새 스크립트를 읽는다)
 function buildJs(ctx, claude) {
-    const core = fs.readFileSync(path.join(ctx.extensionPath, 'core', 'powermode-core.js'), 'utf8');
     return (claude ? 'window.__APM_HOST = "claude";\n' : '') +
         'window.__APM_CONFIG = ' + JSON.stringify(buildConfig()) + ';\n' +
-        'window.__APM_EXCLAMATIONS = ' + JSON.stringify(EXCLAMATIONS) + ';\n' + core;
+        'window.__APM_EXCLAMATIONS = ' + JSON.stringify(EXCLAMATIONS) + ';\n' + readCore(ctx);
+}
+
+// 워크벤치용: 스크립트에는 설정을 넣지 않고, 옆의 설정 JSON 을 캐시 없이 읽은 뒤 코어를 실행한다.
+// 그래서 설정만 바뀌면 스크립트는 그대로이고 창 다시 로드로 반영된다. 설정을 못 읽으면 기본값으로 동작한다.
+const WORKBENCH_JS_TAIL = '\n};\n' +
+    'fetch("./' + injector.CONFIG_NAME + '", { cache: "no-store" })\n' +
+    '    .then(function (r) { return r.json(); })\n' +
+    '    .then(function (c) { window.__APM_CONFIG = c; }, function () { /* 기본값으로 */ })\n' +
+    '    .then(function () { window.__APM_START(); });\n';
+function buildWorkbench(ctx) {
+    const head = 'window.__APM_EXCLAMATIONS = ' + JSON.stringify(EXCLAMATIONS) + ';\nwindow.__APM_START = function () {\n';
+    return { js: head + readCore(ctx) + WORKBENCH_JS_TAIL, config: JSON.stringify(buildConfig()) };
 }
 
 // ---------- 감탄사 고르기 명령: 언어 → 말투 순서로, 고른 언어의 실제 문구를 예시로 보여 준다 ----------
@@ -169,7 +185,8 @@ function apply(ctx, opts) {
     const enabled = vscode.workspace.getConfiguration('atomPowerMode').get('enabled');
     let changed;
     try {
-        changed = injector.sync(vscode.env.appRoot, enabled ? buildJs(ctx) : null);
+        const wb = enabled ? buildWorkbench(ctx) : null;
+        changed = injector.sync(vscode.env.appRoot, wb ? wb.js : null, wb ? wb.config : null);
     } catch (err) {
         if (err.code === 'NOWORKBENCH') {
             vscode.window.showErrorMessage(t(
@@ -227,7 +244,8 @@ function applyClaude(ctx, enabled) {
 
 // workbench.html이 바뀌면 product.json 체크섬도 바뀌는데, VS Code는 product.json을 프로세스 시작 때만 읽는다.
 // 창 다시 로드로는 옛 체크섬으로 검사해 "설치 손상" 경고가 뜨므로 재시작을 안내한다(버튼은 restart.js 로 종료 후 자동 재실행).
-// 스크립트만 바뀐 경우(설정 변경)도 창 다시 로드로는 새 스크립트가 반영되지 않는 경우가 있어(1.3.0 실사용 확인) 재시작을 안내한다.
+// 스크립트가 바뀐 경우(확장 업데이트)도 창 다시 로드는 스크립트를 캐시에서 다시 써서 반영되지 않으므로(1.3.0 실사용, 1.10.0 시험 확인) 재시작을 안내한다.
+// 설정만 바뀐 경우('config')는 설정 JSON 을 캐시 없이 읽으므로 창 다시 로드면 된다(Claude Code 웹뷰도 함께 다시 로드된다).
 function promptAfterChange(enabled, changed) {
     if (changed === 'claude') {
         // 본체는 그대로라 Claude Code 패널(웹뷰)만 다시 불러오면 된다
@@ -235,6 +253,14 @@ function promptAfterChange(enabled, changed) {
         vscode.window.showInformationMessage(t('Claude Code 입력창에 적용하려면 웹뷰를 다시 로드하세요.', 'Reload webviews to apply to the Claude Code input.'), reloadWebviews)
             .then(function (v) {
                 if (v === reloadWebviews) vscode.commands.executeCommand('workbench.action.webview.reloadWebviewAction');
+            });
+        return;
+    }
+    if (changed === 'config') {
+        const reloadWindow = t('창 다시 로드', 'Reload Window');
+        vscode.window.showInformationMessage(t('설정을 적용하려면 창을 다시 로드하세요.', 'Reload the window to apply the settings.'), reloadWindow)
+            .then(function (v) {
+                if (v === reloadWindow) vscode.commands.executeCommand('workbench.action.reloadWindow');
             });
         return;
     }

@@ -18,6 +18,7 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 - **Exclamations in your language and tone**: English, Korean, Japanese, Chinese or all mixed, in a polite, hype or hip tone, picked with a preview by **Atom Power Mode: Choose Exclamations**
 - **Particle shapes**: squares, stars, hearts, the character you typed, or **your own pictures** (a frog, your cat ...): one file, or a folder picked at random
 - **Per-key effects**: Enter shoots a firework, Backspace sucks particles in, Ctrl+S stamps SAVED!
+- **Settings apply with a window reload**: change a setting, press **Reload Window** in the prompt, no VS Code restart
 
 > **⚠ How it works — please read before installing.**
 > VS Code extensions cannot draw over the editor, so this extension adds one `<script>` line to VS Code's own `workbench.html`
@@ -30,14 +31,14 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 
 ## Your own picture as particles
 
-Prepare a transparent PNG (up to 1 MB), point the settings at it and restart VS Code. One picture floats up per key (three on Enter).
+Prepare a transparent PNG (up to 1 MB), point the settings at it and reload the window when asked. One picture floats up per key (three on Enter).
 
 ```json
 "atomPowerMode.particleShape": "image",
 "atomPowerMode.particleImage": "C:/Users/me/Pictures/frog.png"
 ```
 
-Point it at a folder instead and each particle picks one of the pictures in it at random (up to 20 pictures, 4 MB in all, read in name order). Pictures added to the folder later are picked up at the next VS Code start or with "Atom Power Mode: Re-apply Injection". If a picture is left out because of these limits (over 1 MB, past the 20th, or past 4 MB in all), a warning names it once, so you know which one to shrink.
+Point it at a folder instead and each particle picks one of the pictures in it at random (up to 20 pictures, 4 MB in all, read in name order). Pictures added to the folder later are picked up with "Atom Power Mode: Re-apply Injection" and a window reload, or at the next VS Code start. If a picture is left out because of these limits (over 1 MB, past the 20th, or past 4 MB in all), a warning names it once, so you know which one to shrink.
 
 ```json
 "atomPowerMode.particleImage": "C:/Users/me/Pictures/power"
@@ -77,7 +78,7 @@ Point it at a folder instead and each particle picks one of the pictures in it a
 | `particleImage` | `""` | Full path of the picture, or of a folder of pictures picked at random, for `particleShape: image` (PNG/JPG/GIF/WebP/SVG, up to 1 MB each, folder up to 20 pictures; transparent PNG recommended). Falls back to squares if nothing can be read |
 | `keyEffects` | `true` | Enter firework, Backspace implosion, Ctrl+S SAVED! stamp (code editor) |
 
-Changing a setting re-injects automatically and asks you to restart VS Code (a window reload does not always pick up the new script). The **Restart VS Code** button quits and starts VS Code again for you.
+Changing a setting applies it automatically and asks you to reload the window: press **Reload Window** in the prompt (the editor and the Claude Code panel both pick it up). Settings are written to a separate `atom-power-mode.json` next to the script and read fresh on every load, while the script itself is cached until VS Code restarts. So turning Power Mode on or off, and the first start after installing or updating the extension, still ask you to restart VS Code; the **Restart VS Code** button quits and starts VS Code again for you.
 
 **Update not showing, or still the old effect after reinstalling?** Quit VS Code completely (close every window), start it again, then install the extension. VS Code removes an uninstalled extension only on the next start, so reinstalling before that brings the old version back.
 
@@ -96,7 +97,7 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 **동작 방식(설치 전 확인)**: VS Code 확장은 에디터 위에 그림을 그릴 수 없어서, VS Code 설치 폴더의 `workbench.html`에 스크립트 한 줄을 추가하고 `product.json`의 해당 체크섬을 맞춰 *"설치가 손상된 것 같습니다"* 경고가 뜨지 않게 합니다.
 
 - **Atom Power Mode: 비활성화** 명령이나 **확장 삭제**(다음 VS Code 재시작 시) 때 원래대로 되돌립니다.
-- VS Code 업데이트 후에는 다음 시작 때 자동으로 다시 적용하고 VS Code 재시작을 안내합니다. 설정을 바꿨을 때도 재시작을 안내합니다(창 다시 로드로는 새 스크립트가 반영되지 않는 경우가 있음).
+- VS Code 업데이트 후에는 다음 시작 때 자동으로 다시 적용하고 VS Code 재시작을 안내합니다. 설정을 바꿨을 때는 재시작 없이 **창 다시 로드**만 안내합니다(편집기와 Claude Code 패널 모두 반영). 설정은 스크립트 옆의 `atom-power-mode.json`에 따로 쓰고 매번 새로 읽기 때문입니다. 스크립트 자체는 VS Code를 재시작할 때까지 캐시에 남으므로, 켜기·끄기와 확장 설치·업데이트 직후에는 여전히 재시작을 안내합니다.
 - **Claude Code 패널**: 패널은 별도 웹뷰라 위 주입이 닿지 않아, Claude Code 확장의 `webview/index.js` 끝에 표식 블록을 덧붙입니다(입력창·세션 검색창에 무지개 파티클·흔들림·콤보). 비활성화, `atomPowerMode.claudeCode.enabled` 끄기, 확장 삭제 때 원래대로 되돌리고, Claude Code 업데이트 후에는 다시 붙인 뒤 웹뷰 다시 로드를 안내합니다. 이후 Claude Code 버전에 따라 이 기능만 동작하지 않을 수 있습니다.
 - 시스템 전체 설치본(`C:\Program Files` 등)은 VS Code를 관리자 권한으로 한 번 실행한 뒤 **Atom Power Mode: 다시 주입**을 실행하세요.
 
@@ -107,15 +108,16 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 - **감탄사 말투**: 점잖은(훌륭합니다·순조롭네요 …)·인싸(대박!·폼 미쳤다!·가즈아! …)·힙한(오히려 좋아!·킹받네!·갓생 코딩! …) 중 고릅니다(`combo.exclamationStyle`). 명령 팔레트의 **Atom Power Mode: 감탄사 고르기**로 언어와 말투를 예시를 보며 고를 수 있습니다.
 - **파티클 모양**: 사각형·별·하트·친 글자, 또는 **내 그림**(개구리, 우리 집 고양이 …)으로 바꿉니다(`particleShape`). 그림 파일 하나 대신 폴더를 넣으면 여러 그림이 무작위로 섞여 튑니다.
 - **키별 효과**: Enter는 폭죽, Backspace는 커서로 빨려 들기, Ctrl+S는 편집기에 SAVED! 도장(`keyEffects`).
+- **설정은 창 다시 로드로 반영**: 설정을 바꾸고 안내의 **창 다시 로드** 버튼만 누르면 됩니다(VS Code 재시작 불필요).
 
-**내 그림으로 파티클 만들기**: 배경이 투명한 PNG(1MB 이하)를 준비해 설정에 넣고 VS Code를 재시작합니다. 그림은 키 하나에 1장(Enter는 3장)씩 떠오릅니다.
+**내 그림으로 파티클 만들기**: 배경이 투명한 PNG(1MB 이하)를 준비해 설정에 넣고, 안내가 뜨면 창을 다시 로드합니다. 그림은 키 하나에 1장(Enter는 3장)씩 떠오릅니다.
 
 ```json
 "atomPowerMode.particleShape": "image",
 "atomPowerMode.particleImage": "C:/Users/me/Pictures/frog.png"
 ```
 
-파일 대신 폴더를 넣으면 파티클마다 폴더 안 그림 중 하나가 무작위로 튑니다(이름순으로 최대 20장, 합계 4MB). 나중에 폴더에 넣은 그림은 VS Code를 다시 시작하거나 "Atom Power Mode: Re-apply Injection"을 실행하면 반영됩니다. 이 한도(한 장 1MB, 20장, 합계 4MB)에 걸려 빠진 그림이 있으면 어떤 그림인지 경고로 한 번 알려 주니, 그 그림만 줄이면 됩니다.
+파일 대신 폴더를 넣으면 파티클마다 폴더 안 그림 중 하나가 무작위로 튑니다(이름순으로 최대 20장, 합계 4MB). 나중에 폴더에 넣은 그림은 "Atom Power Mode: Re-apply Injection"을 실행한 뒤 창을 다시 로드하거나, VS Code를 다시 시작하면 반영됩니다. 이 한도(한 장 1MB, 20장, 합계 4MB)에 걸려 빠진 그림이 있으면 어떤 그림인지 경고로 한 번 알려 주니, 그 그림만 줄이면 됩니다.
 
 ```json
 "atomPowerMode.particleImage": "C:/Users/me/Pictures/power"

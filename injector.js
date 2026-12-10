@@ -9,6 +9,9 @@ const END = '<!-- !! ATOM-POWER-MODE-END !! -->';
 // CSP(script-src 'self', unsafe-inline 없음)가 적용된 최신 workbench에서도 동작하도록
 // 인라인 스크립트가 아니라 workbench.html 옆에 놓는 외부 파일을 참조한다.
 const JS_NAME = 'atom-power-mode.js';
+// 설정은 스크립트와 따로 이 JSON 에 쓴다. 창 다시 로드는 스크립트를 캐시에서 다시 쓰지만(디스크 변경이 안 보임),
+// 스크립트가 fetch(cache: 'no-store') 로 읽는 JSON 은 매번 디스크에서 읽으므로 설정 변경이 다시 로드만으로 반영된다.
+const CONFIG_NAME = 'atom-power-mode.json';
 // 블록 한 줄 전체(앞 들여쓰기·뒤 개행 포함). 1.0.3 이하의 여러 줄 블록도 함께 매칭된다.
 const BLOCK_RE = /[\t ]*<!-- !! ATOM-POWER-MODE-START !! -->[\s\S]*?<!-- !! ATOM-POWER-MODE-END !! -->[\t ]*\r?\n?/;
 
@@ -56,17 +59,28 @@ function syncChecksum(appRoot, file) {
 }
 
 // 주입 상태를 원하는 상태로 동기화. 쓰기 실패 시 예외를 그대로 던진다.
-// js: 주입할 스크립트 내용, null이면 제거.
-// 반환: 'html'(workbench.html이 바뀜 → 체크섬도 바뀜) / 'js'(스크립트만 바뀜) / false(변경 없음)
-function sync(appRoot, js) {
+// js: 주입할 스크립트 내용, null이면 제거. config: 스크립트가 읽을 설정 JSON 문자열(js 가 null 이면 무시하고 지움).
+// 반환: 'html'(workbench.html이 바뀜 → 체크섬도 바뀜, 재시작) / 'js'(스크립트가 바뀜, 재시작) / 'config'(설정만 바뀜, 창 다시 로드) / false(변경 없음)
+function sync(appRoot, js, config) {
     const file = workbenchPath(appRoot);
     if (!file) throw Object.assign(new Error('workbench.html not found'), { code: 'NOWORKBENCH' });
     const jsFile = path.join(path.dirname(file), JS_NAME);
+    const configFile = path.join(path.dirname(file), CONFIG_NAME);
     const original = fs.readFileSync(file, 'utf8');
     let html = stripBlock(original);
     if (js !== null) html = injectBlock(html);
 
     let changed = false;
+    if (js !== null && config != null) {
+        const currentConfig = fs.existsSync(configFile) ? fs.readFileSync(configFile, 'utf8') : null;
+        if (currentConfig !== config) {
+            fs.writeFileSync(configFile, config, 'utf8');
+            changed = 'config';
+        }
+    } else if (fs.existsSync(configFile)) {
+        fs.unlinkSync(configFile);
+        changed = 'config';
+    }
     if (js !== null) {
         const currentJs = fs.existsSync(jsFile) ? fs.readFileSync(jsFile, 'utf8') : null;
         if (currentJs !== js) {
@@ -150,7 +164,7 @@ function statePath(extensionPath) {
 }
 
 module.exports = {
-    START: START, END: END, JS_NAME: JS_NAME,
+    START: START, END: END, JS_NAME: JS_NAME, CONFIG_NAME: CONFIG_NAME,
     workbenchPath: workbenchPath, stripBlock: stripBlock, injectBlock: injectBlock,
     syncChecksum: syncChecksum, sync: sync, statePath: statePath,
     claudeIndexPath: claudeIndexPath, stripClaude: stripClaude, syncClaude: syncClaude
