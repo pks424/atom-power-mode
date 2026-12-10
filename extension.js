@@ -75,6 +75,7 @@ function buildConfig() {
             activationThreshold: c.get('combo.activationThreshold'),
             exclamations: c.get('combo.exclamations'),
             exclamationLanguage: c.get('combo.exclamationLanguage'),
+            exclamationStyle: c.get('combo.exclamationStyle'),
             milestones: c.get('combo.milestones')
         }
     };

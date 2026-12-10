@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0
+
+- New setting `atomPowerMode.combo.exclamationStyle`: exclamations in a `polite` (Well done.), `hype` (Super!, default, as before) or `hip` (No cap!) tone, in each of the four languages. With `mixed`, the four languages of the chosen tone are mixed.
+
 ## 1.7.0
 
 - `atomPowerMode.particleImage` also takes a folder: each particle picks one of the pictures in it at random (up to 20 pictures, 4 MB in all, read in name order). A single file works as before. Pictures added to the folder later are picked up at the next VS Code start or with "Re-apply Injection".

@@ -27,6 +27,7 @@
             activationThreshold: num(userCfg.combo && userCfg.combo.activationThreshold, 0),
             exclamations: bool(userCfg.combo && userCfg.combo.exclamations, true),
             exclamationLanguage: userCfg.combo && userCfg.combo.exclamationLanguage,
+            exclamationStyle: userCfg.combo && userCfg.combo.exclamationStyle,
             milestones: bool(userCfg.combo && userCfg.combo.milestones, true)
         }
     };
@@ -190,16 +191,31 @@
     var combo = 0;
     var comboResetTimer = null;
     var comboWrap = null, comboNumEl = null, comboBarEl = null;
-    // 콤보 감탄사: combo.exclamationLanguage 로 고르고, mixed 는 네 언어를 모두 섞는다
+    // 콤보 감탄사: 말투(combo.exclamationStyle) × 언어(combo.exclamationLanguage) 로 고르고, mixed 는 그 말투의 네 언어를 섞는다
     var EXCLAMATION_SETS = {
-        en: ['Super!', 'Radical!', 'Fantastic!', 'Great!', 'OMG!', 'Whoa!', 'Amazing!', 'Excellent!', 'Unreal!', 'Outstanding!'],
-        ko: ['대박!', '미쳤다!', '개쩐다!', '지렸다!', '레전드!', '폼 미쳤다!', '가즈아!', '실화냐?!', 'ㄷㄷㄷ!', '찢었다!'],
-        ja: ['すごい!', 'やばい!', '最高!', '神!', 'キタ━!', '完璧!', '天才!', 'エモい!', 'マジか!', '無双!'],
-        zh: ['太强了!', '666!', '牛!', '绝了!', '无敌!', '厉害!', '完美!', '起飞!', 'YYDS!', '燃起来了!']
+        polite: {
+            en: ['Nice.', 'Well done.', 'Good work.', 'Steady.', 'Smooth.', 'Splendid.', 'Excellent work.', 'Very good.', 'Keep going.', 'Bravo.'],
+            ko: ['훌륭합니다', '좋습니다', '순조롭네요', '멋집니다', '잘하고 계세요', '아주 좋아요', '깔끔합니다', '계속 가 볼까요', '감탄했습니다', '브라보'],
+            ja: ['お見事', '順調です', '素晴らしい', 'いい調子', '上出来です', '流石です', 'その調子', '丁寧ですね', '感服しました', '見事な手際'],
+            zh: ['很好', '不错', '漂亮', '顺利', '精彩', '出色', '做得好', '继续加油', '佩服', '稳健']
+        },
+        hype: {
+            en: ['Super!', 'Radical!', 'Fantastic!', 'Great!', 'OMG!', 'Whoa!', 'Amazing!', 'Excellent!', 'Unreal!', 'Outstanding!'],
+            ko: ['대박!', '미쳤다!', '개쩐다!', '지렸다!', '레전드!', '폼 미쳤다!', '가즈아!', '실화냐?!', 'ㄷㄷㄷ!', '찢었다!'],
+            ja: ['すごい!', 'やばい!', '最高!', '神!', 'キタ━!', '完璧!', '天才!', 'エモい!', 'マジか!', '無双!'],
+            zh: ['太强了!', '666!', '牛!', '绝了!', '无敌!', '厉害!', '完美!', '起飞!', 'YYDS!', '燃起来了!']
+        },
+        hip: {
+            en: ['No cap!', 'Slay!', 'Let him cook!', 'Ate that!', 'Big W!', 'Goated!', 'Main character!', 'Bussin\'!', 'Sheesh!', 'It\'s giving!'],
+            ko: ['오히려 좋아!', '킹받네!', '이게 되네?', '갓생 코딩!', '완전 럭키비키!', '중꺾마!', '알잘딱깔센!', '도파민 터진다!', '느좋!', '코드 맛집!'],
+            ja: ['ガチ勢!', '優勝!', '沼る!', 'それな!', '草!', '神ってる!', 'バズり確定!', '尊い!', '爆速!', '推せる!'],
+            zh: ['绝绝子!', '遥遥领先!', '拿捏了!', '泰裤辣!', '杀疯了!', '封神!', '天花板!', '卷王!', '冲鸭!', '真香!']
+        }
     };
+    var STYLE_SET = EXCLAMATION_SETS[cfg.combo.exclamationStyle] || EXCLAMATION_SETS.hype;
     var EXCLAMATIONS = cfg.combo.exclamationLanguage === 'mixed'
-        ? [].concat(EXCLAMATION_SETS.en, EXCLAMATION_SETS.ko, EXCLAMATION_SETS.ja, EXCLAMATION_SETS.zh)
-        : (EXCLAMATION_SETS[cfg.combo.exclamationLanguage] || EXCLAMATION_SETS.en);
+        ? [].concat(STYLE_SET.en, STYLE_SET.ko, STYLE_SET.ja, STYLE_SET.zh)
+        : (STYLE_SET[cfg.combo.exclamationLanguage] || STYLE_SET.en);
 
     function comboColor() {
         // 콤보가 쌓일수록 파랑(200) → 빨강(0)으로 달아오름
