@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1
+
+- Marketplace summary and README feature list cover the 1.7.0 and 1.8.0 features (exclamation tones, Choose Exclamations, milestone effect levels, picture folders). No code change.
+
 ## 1.8.0
 
 - New setting `atomPowerMode.combo.exclamationStyle`: exclamations in a `polite` (Well done.), `hype` (Super!, default, as before) or `hip` (No cap!) tone, in each of the four languages. With `mixed`, the four languages of the chosen tone are mixed.

@@ -1,5 +1,5 @@
 {
-    "extension.description": "Atom activate-power-mode를 VS Code로: 캔버스 파티클 + 화면 흔들림 + 콤보 카운터. 콤보 고비 연출, 감탄사 언어 선택, 별·하트·글자·내 그림 파티클, Enter 폭죽·Ctrl+S 도장.",
+    "extension.description": "Atom activate-power-mode를 VS Code로: 캔버스 파티클 + 화면 흔들림 + 콤보 카운터. 콤보 고비 연출(작게·크게·끔), 감탄사 4개 언어 × 3가지 말투(점잖은·인싸·힙한), 별·하트·글자·내 그림 파티클(그림 폴더 무작위), Enter 폭죽·Ctrl+S 도장.",
     "command.enable": "Atom Power Mode: 활성화",
     "command.disable": "Atom Power Mode: 비활성화",
     "command.reapply": "Atom Power Mode: 다시 주입",

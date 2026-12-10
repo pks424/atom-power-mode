@@ -1,5 +1,5 @@
 {
-    "extension.description": "Atom activate-power-mode for VS Code: real canvas particles, screen shake and a combo counter. Combo milestones, exclamations in your language, star/heart/character or your own picture as particles, Enter firework and Ctrl+S stamp.",
+    "extension.description": "Atom activate-power-mode for VS Code: real canvas particles, screen shake and a combo counter. Combo milestones (subtle, full or off), exclamations in 4 languages and 3 tones (polite, hype, hip), star/heart/character or your own pictures as particles (one file or a whole folder at random), Enter firework and Ctrl+S stamp.",
     "command.enable": "Atom Power Mode: Enable",
     "command.disable": "Atom Power Mode: Disable",
     "command.reapply": "Atom Power Mode: Re-apply Injection",

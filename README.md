@@ -15,8 +15,8 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 - **Other inputs too**: the command palette, search and find boxes, and the Claude Code panel (prompt box and session search) get rainbow particles at the caret, input shake and the combo
 - **`colorMode`**: rainbow everywhere (default), or syntax colors of the typed token in the code editor
 - **Combo milestones**: at 50, 100, 200, 500 and every 1000 combos a "N COMBO!" pops up: small under the counter (default) or big in the middle with a screen-edge flash
-- **Exclamations in your language**: English, Korean, Japanese, Chinese or all mixed
-- **Particle shapes**: squares, stars, hearts, the character you typed, or **your own picture** (a frog, your cat ...)
+- **Exclamations in your language and tone**: English, Korean, Japanese, Chinese or all mixed, in a polite, hype or hip tone, picked with a preview by **Atom Power Mode: Choose Exclamations**
+- **Particle shapes**: squares, stars, hearts, the character you typed, or **your own pictures** (a frog, your cat ...): one file, or a folder picked at random
 - **Per-key effects**: Enter shoots a firework, Backspace sucks particles in, Ctrl+S stamps SAVED!
 
 > **⚠ How it works — please read before installing.**
@@ -89,7 +89,7 @@ Inspired by [activate-power-mode](https://github.com/JoelBesada/activate-power-m
 
 ## 한국어
 
-Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워크벤치에 캔버스를 직접 띄워 **물리 파티클 + 화면 흔들림 + 콤보 카운터**를 보여주고, 콤보 고비 연출·감탄사 언어·파티클 모양(내 그림 포함)·키별 효과를 더했습니다.
+Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워크벤치에 캔버스를 직접 띄워 **물리 파티클 + 화면 흔들림 + 콤보 카운터**를 보여주고, 콤보 고비 연출(작게·크게·끔)·감탄사 언어와 말투·파티클 모양(내 그림, 그림 폴더 포함)·키별 효과를 더했습니다.
 
 **설치**: [VS Code 마켓플레이스](https://marketplace.visualstudio.com/items?itemName=pks424.atom-power-mode) 또는 확장 탭에서 `Atom Power Mode` 검색
 
@@ -105,7 +105,7 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 - **콤보 고비 연출**: 50·100·200·500·1000 콤보마다 "N COMBO!"가 뜹니다. 작게(기본, 콤보 숫자 아래)·크게(화면 테두리 번쩍 + 가운데 큰 글씨)·끔 중 고릅니다(`combo.milestoneEffect`).
 - **감탄사 언어**: 영어·한국어·일본어·중국어·섞어서 중 고릅니다(`combo.exclamationLanguage`).
 - **감탄사 말투**: 점잖은(훌륭합니다·순조롭네요 …)·인싸(대박!·폼 미쳤다!·가즈아! …)·힙한(오히려 좋아!·킹받네!·갓생 코딩! …) 중 고릅니다(`combo.exclamationStyle`). 명령 팔레트의 **Atom Power Mode: 감탄사 고르기**로 언어와 말투를 예시를 보며 고를 수 있습니다.
-- **파티클 모양**: 사각형·별·하트·친 글자, 또는 **내 그림**(개구리, 우리 집 고양이 …)으로 바꿉니다(`particleShape`).
+- **파티클 모양**: 사각형·별·하트·친 글자, 또는 **내 그림**(개구리, 우리 집 고양이 …)으로 바꿉니다(`particleShape`). 그림 파일 하나 대신 폴더를 넣으면 여러 그림이 무작위로 섞여 튑니다.
 - **키별 효과**: Enter는 폭죽, Backspace는 커서로 빨려 들기, Ctrl+S는 편집기에 SAVED! 도장(`keyEffects`).
 
 **내 그림으로 파티클 만들기**: 배경이 투명한 PNG(1MB 이하)를 준비해 설정에 넣고 VS Code를 재시작합니다. 그림은 키 하나에 1장(Enter는 3장)씩 떠오릅니다.
