@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.3
+
+- Always runs on the local side (`extensionKind: ui`): in a WSL, SSH or Dev Container window it used to be installed on the remote side, where it cannot patch your local VS Code, so the effects did not appear.
+- README: what to do when an update does not show or reinstalling brings back the old version.
+
 ## 1.6.2
 
 - Marketplace page: Korean section and the short description now cover the new features, and a how-to for picture particles was added. No code changes.
