@@ -71,6 +71,8 @@ Prepare a transparent PNG (up to 1 MB), point the settings at it and restart VS 
 
 Changing a setting re-injects automatically and asks you to restart VS Code (a window reload does not always pick up the new script). The **Restart VS Code** button quits and starts VS Code again for you.
 
+**Update not showing, or still the old effect after reinstalling?** Quit VS Code completely (close every window), start it again, then install the extension. VS Code removes an uninstalled extension only on the next start, so reinstalling before that brings the old version back.
+
 ## Credits
 
 Inspired by [activate-power-mode](https://github.com/JoelBesada/activate-power-mode) by Joel Besada.
@@ -107,3 +109,5 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 명령 팔레트·검색·찾기 같은 입력칸과 Claude Code 패널에서도 무지개 파티클이 나옵니다. 코드 편집기도 기본은 무지개이고, `atomPowerMode.colorMode`를 `syntax`로 바꾸면 친 글자의 문법 색으로 튑니다.
 
 설정은 VS Code 설정 화면에서 `Atom Power Mode`로 검색하면 한국어 설명과 함께 볼 수 있습니다.
+
+**업데이트가 안 보이거나, 다시 설치해도 예전 효과 그대로일 때**: VS Code 창을 모두 닫아 완전히 끈 뒤 다시 켜고 설치하세요. VS Code는 삭제한 확장을 다음 시작 때 실제로 지우기 때문에, 그 전에 다시 설치하면 예전 버전이 되살아납니다.
