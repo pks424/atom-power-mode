@@ -14,12 +14,18 @@ function t(ko, en) {
 // 경로가 비었거나, 못 읽거나, 1MB 를 넘거나, 그림 형식이 아니면 null → 사각형으로 튄다
 const IMAGE_TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const IMAGE_MAX_BYTES = 1024 * 1024;
+// 크기·개수 한도로 건너뛴 그림 { file, why: 'size'|'count'|'total', mb } — buildConfig 마다 새로 모으고, apply 뒤 알림에 쓴다
+let skippedImages = [];
 function imageDataUrl(file) {
     if (!file) return null;
     const mime = IMAGE_TYPES[path.extname(file).toLowerCase()];
     if (!mime) return null;
     try {
-        if (fs.statSync(file).size > IMAGE_MAX_BYTES) return null;
+        const size = fs.statSync(file).size;
+        if (size > IMAGE_MAX_BYTES) {
+            skippedImages.push({ file: file, why: 'size', mb: (size / 1024 / 1024).toFixed(1) });
+            return null;
+        }
         return 'data:' + mime + ';base64,' + fs.readFileSync(file).toString('base64');
     } catch (e) {
         return null;
@@ -42,11 +48,20 @@ function imageDataUrls(target) {
     }
     const urls = [];
     let total = 0;
+    let stop = null; // 한도에 걸린 뒤 남은 그림 파일은 이유와 함께 건너뜀 목록에만 담는다
     for (const file of files) {
-        if (urls.length >= IMAGE_DIR_MAX_FILES) break;
+        if (!stop && urls.length >= IMAGE_DIR_MAX_FILES) stop = 'count';
+        if (stop) {
+            if (IMAGE_TYPES[path.extname(file).toLowerCase()]) skippedImages.push({ file: file, why: stop });
+            continue;
+        }
         const url = imageDataUrl(file);
         if (!url) continue;
-        if (total + url.length > IMAGE_DIR_MAX_CHARS) break;
+        if (total + url.length > IMAGE_DIR_MAX_CHARS) {
+            stop = 'total';
+            skippedImages.push({ file: file, why: stop });
+            continue;
+        }
         total += url.length;
         urls.push(url);
     }
@@ -63,6 +78,7 @@ function milestoneEffect(c) {
 
 function buildConfig() {
     const c = vscode.workspace.getConfiguration('atomPowerMode');
+    skippedImages = [];
     return {
         particleCount: c.get('particleCount'),
         particleSize: c.get('particleSize'),
@@ -169,11 +185,33 @@ function apply(ctx, opts) {
         return false;
     }
     const claudeChanged = applyClaude(ctx, enabled);
-    if (enabled) saveState(ctx);
+    if (enabled) {
+        saveState(ctx);
+        notifySkippedImages(ctx);
+    }
     if (!changed) changed = claudeChanged ? 'claude' : false;
     if (!changed) return false;
     if (!opts.silent) promptAfterChange(enabled, changed);
     return changed;
+}
+
+// 건너뛴 그림이 있으면 경고 한 번. 지난번에 알린 목록과 같으면 다시 띄우지 않는다(설정 변경·재시작마다 반복 방지)
+function notifySkippedImages(ctx) {
+    const key = skippedImages.map(function (s) { return path.basename(s.file) + ':' + s.why + ':' + (s.mb || ''); }).join('|');
+    if (key === ctx.globalState.get('skippedImages', '')) return;
+    ctx.globalState.update('skippedImages', key);
+    if (!key) return;
+    const why = {
+        size: function (s) { return s.mb + 'MB, ' + t('한 장당 1MB까지', 'max 1MB each'); },
+        count: function () { return t('폴더에서 20장까지', 'max 20 per folder'); },
+        total: function () { return t('합계 4MB까지', 'max 4MB in total'); }
+    };
+    const n = skippedImages.length;
+    const list = skippedImages.slice(0, 5).map(function (s) { return path.basename(s.file) + ' (' + why[s.why](s) + ')'; }).join(', ') +
+        (n > 5 ? t(' 외 ' + (n - 5) + '장', ' and ' + (n - 5) + ' more') : '');
+    vscode.window.showWarningMessage(t(
+        'Atom Power Mode: 그림 ' + n + '장을 건너뛰었습니다 — ' + list + '. 256px 정도로 줄인 PNG를 쓰거나 폴더의 그림 수를 줄이세요.',
+        'Atom Power Mode: skipped ' + n + ' picture(s) — ' + list + '. Use PNGs shrunk to about 256px, or fewer pictures in the folder.'));
 }
 
 // Claude Code 입력창(웹뷰)에 붙이기/떼기. 실패해도 편집기 쪽 동작은 막지 않는다.

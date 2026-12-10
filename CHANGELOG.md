@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0
+
+- Pictures left out of `particleImage` (over 1 MB, past the 20th in a folder, or past 4 MB in all) are now named in a warning, shown once until the list changes. Before, they were dropped silently.
+
 ## 1.8.1
 
 - Marketplace summary and README feature list cover the 1.7.0 and 1.8.0 features (exclamation tones, Choose Exclamations, milestone effect levels, picture folders). No code change.

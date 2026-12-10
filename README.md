@@ -37,7 +37,7 @@ Prepare a transparent PNG (up to 1 MB), point the settings at it and restart VS 
 "atomPowerMode.particleImage": "C:/Users/me/Pictures/frog.png"
 ```
 
-Point it at a folder instead and each particle picks one of the pictures in it at random (up to 20 pictures, 4 MB in all, read in name order). Pictures added to the folder later are picked up at the next VS Code start or with "Atom Power Mode: Re-apply Injection".
+Point it at a folder instead and each particle picks one of the pictures in it at random (up to 20 pictures, 4 MB in all, read in name order). Pictures added to the folder later are picked up at the next VS Code start or with "Atom Power Mode: Re-apply Injection". If a picture is left out because of these limits (over 1 MB, past the 20th, or past 4 MB in all), a warning names it once, so you know which one to shrink.
 
 ```json
 "atomPowerMode.particleImage": "C:/Users/me/Pictures/power"
@@ -115,7 +115,7 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 "atomPowerMode.particleImage": "C:/Users/me/Pictures/frog.png"
 ```
 
-파일 대신 폴더를 넣으면 파티클마다 폴더 안 그림 중 하나가 무작위로 튑니다(이름순으로 최대 20장, 합계 4MB). 나중에 폴더에 넣은 그림은 VS Code를 다시 시작하거나 "Atom Power Mode: Re-apply Injection"을 실행하면 반영됩니다.
+파일 대신 폴더를 넣으면 파티클마다 폴더 안 그림 중 하나가 무작위로 튑니다(이름순으로 최대 20장, 합계 4MB). 나중에 폴더에 넣은 그림은 VS Code를 다시 시작하거나 "Atom Power Mode: Re-apply Injection"을 실행하면 반영됩니다. 이 한도(한 장 1MB, 20장, 합계 4MB)에 걸려 빠진 그림이 있으면 어떤 그림인지 경고로 한 번 알려 주니, 그 그림만 줄이면 됩니다.
 
 ```json
 "atomPowerMode.particleImage": "C:/Users/me/Pictures/power"
