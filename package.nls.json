@@ -1,5 +1,5 @@
 {
-    "extension.description": "Atom activate-power-mode for VS Code: real canvas particles, screen shake and a combo counter. Combo milestones (subtle, full or off), exclamations in 4 languages and 3 tones (polite, hype, hip), star/heart/character or your own pictures as particles (one file or a whole folder at random), Enter firework and Ctrl+S stamp. Setting changes apply with a window reload, no restart.",
+    "extension.description": "Atom activate-power-mode for VS Code: real canvas particles, screen shake and a combo counter. Combo milestones (subtle, full or off), exclamations in 4 languages and 3 tones (polite, hype, hip), 11 animated typing effects (cherry blossoms, daisies, snow, sparkles, neon smoke, fireflies, shooting stars, floating characters, fireworks, soap bubbles, dandelion seeds), star/heart/character or your own pictures as particles (one file or a whole folder at random), Enter firework and Ctrl+S stamp. Setting changes apply with a window reload, no restart.",
     "command.enable": "Atom Power Mode: Enable",
     "command.disable": "Atom Power Mode: Disable",
     "command.reapply": "Atom Power Mode: Re-apply Injection",
@@ -50,5 +50,9 @@
     "config.particleShape.smoke": "Glowing neon smoke puffs up and fades",
     "config.particleShape.firefly": "Fireflies blink and wander slowly around",
     "config.particleShape.meteor": "Little shooting stars slide down diagonally, each a different shape",
+    "config.particleShape.floatchar": "The character you typed grows and floats up as it fades (↵ on Enter)",
+    "config.particleShape.fireworks": "A rocket shoots up and bursts as a chrysanthemum, a golden willow or a heart",
+    "config.particleShape.bubble": "Rainbow soap bubbles float up, wobble and pop",
+    "config.particleShape.dandelion": "Fluffy dandelion seeds drift up on the breeze (Enter blows a whole bunch)",
     "config.particleImage": "Full path of the picture, or of a folder of pictures, used when `particleShape` is `image` (PNG, JPG, GIF, WebP or SVG, up to 1 MB each; a transparent PNG looks best). With a folder, each particle picks one of its pictures at random (up to 20 pictures, 4 MB in all). Example: `C:/Users/me/Pictures/frog.png` or `C:/Users/me/Pictures/power`. If nothing can be read, squares are used."
 }

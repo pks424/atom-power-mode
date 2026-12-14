@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.0
+
+- 11 new typing effects for `atomPowerMode.particleShape`, drawn as small animations instead of particles: `sakura` (cherry blossom petals), `daisy`, `snow`, `twinkle` (sparkles), `smoke` (neon smoke), `firefly`, `meteor` (little shooting stars in varied shapes), `floatchar` (the typed character floats up), `fireworks` (a rocket bursting as a chrysanthemum, willow or heart), `bubble` (soap bubbles) and `dandelion` (dandelion seeds). Enter makes a bigger one; Backspace keeps the square particles. `particleSize` scales them (4 = original size).
+
 ## 1.10.0
 
 - Setting changes now apply with a window reload instead of a VS Code restart: the prompt has a **Reload Window** button, and both the editor and the Claude Code panel pick up the new settings. Settings are written to a separate `atom-power-mode.json` next to the injected script and read without cache on every load (a window reload reuses the cached script, so it could not see new settings before). Turning Power Mode on or off, and the first start after installing or updating the extension, still ask for a restart.

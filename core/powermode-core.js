@@ -15,7 +15,7 @@
         maxParticles: num(userCfg.maxParticles, 500),
         colorMode: userCfg.colorMode === 'syntax' ? 'syntax' : 'rainbow',
         keyEffects: bool(userCfg.keyEffects, true),
-        particleShape: /^(square|star|heart|char|image|sakura|daisy|snow|twinkle|smoke|firefly|meteor)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
+        particleShape: /^(square|star|heart|char|image|sakura|daisy|snow|twinkle|smoke|firefly|meteor|floatchar|fireworks|bubble|dandelion)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
         shake: {
             enabled: bool(userCfg.shake && userCfg.shake.enabled, true),
             intensity: num(userCfg.shake && userCfg.shake.intensity, 3),
@@ -84,7 +84,7 @@
         return null; // 사각형
     }
 
-    // ---------- 그림 효과(particleShape=sakura·daisy·snow·twinkle·smoke·firefly·meteor) ----------
+    // ---------- 그림 효과(particleShape=sakura 등, 고를 수 있는 값은 EFFECTS 의 이름) ----------
     // 효과마다 고유한 색·움직임으로 캔버스에 직접 그린다(colorMode 는 안 씀).
     // make: 키 하나(big=false)·Enter(big=true)에 낼 입자들, draw: 한 프레임 움직이고 그리기.
     // 크기는 particleSize 를 배율로 쓴다(4 일 때 1배).
@@ -247,7 +247,7 @@
                     ctx.lineWidth = p.s * 0.5 * q / p.tr.length;
                     ctx.beginPath(); ctx.moveTo(p.tr[q - 1][0], p.tr[q - 1][1]); ctx.lineTo(p.tr[q][0], p.tr[q][1]); ctx.stroke();
                 }
-                if (p.crumb && Math.random() < 0.25) addParticle({ fx: GLITTER, x: p.x, y: p.y, vx: rnd(-0.2, 0.2), vy: rnd(0, 0.3),
+                if (p.crumb && Math.random() < 0.25) addChild({ fx: GLITTER, x: p.x, y: p.y, vx: rnd(-0.2, 0.2), vy: rnd(0, 0.3),
                     g: 0.02, alpha: 0.8, ph: rnd(0, 6), decay: 0.93 });
                 ctx.globalAlpha = p.alpha; ctx.fillStyle = p.c;
                 ctx.translate(p.x, p.y); ctx.rotate(p.rot);
@@ -268,10 +268,91 @@
                 }
                 ctx.fill();
             }
+        },
+        // 방금 친 글자가 크게 커지며 위로 떠올라 사라짐(색은 colorMode 를 따름). Enter 는 ↵
+        floatchar: {
+            make: function (x, y, big, ch, color) {
+                var c = (typeof color === 'function' ? color() : color) || '#fff';
+                return [{ t: ch && ch.trim() ? ch : (big ? '↵' : '·'), x: x, y: y - 6, vx: rnd(-0.4, 0.4), vy: -1.6, s: 18, vs: 0.9,
+                    decay: 0.95, c: c }];
+            },
+            draw: function (p) {
+                p.s += p.vs * fxScale(); // 커지며 떠오름
+                ctx.fillStyle = p.c; ctx.shadowColor = p.c; ctx.shadowBlur = 10;
+                ctx.font = 'bold ' + Math.round(p.s) + 'px "Malgun Gothic", sans-serif';
+                ctx.fillText(p.t, p.x, p.y);
+            }
+        },
+        // 폭죽이 좌우로 살짝씩 기울어 위로 슝 올라가 빵! 터짐(터지는 모양은 fwBurst). Enter 는 부채꼴로 세 발
+        fireworks: {
+            make: function (x, y, big) {
+                var out = [], n = big ? 3 : 1;
+                for (var i = 0; i < n; i++) out.push({ x: x + (big ? (i - 1) * 12 : 0), y: y,
+                    vx: big ? (i - 1) * 0.9 + rnd(-0.3, 0.3) : rnd(-0.9, 0.9), vy: big ? rnd(-7.5, -6) : rnd(-5.4, -4.6),
+                    g: 0.12, s: 1, decay: 1, tr: [], big: big });
+                return out;
+            },
+            draw: function (p) {
+                p.tr.push([p.x, p.y]); if (p.tr.length > 8) p.tr.shift();
+                ctx.globalCompositeOperation = 'lighter';
+                for (var q = 1; q < p.tr.length; q++) { // 올라가는 꼬리
+                    ctx.strokeStyle = 'rgba(255,200,120,' + q / p.tr.length + ')'; ctx.lineWidth = 2 * q / p.tr.length;
+                    ctx.beginPath(); ctx.moveTo(p.tr[q - 1][0], p.tr[q - 1][1]); ctx.lineTo(p.tr[q][0], p.tr[q][1]); ctx.stroke();
+                }
+                ctx.fillStyle = '#fff3d0'; ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 7); ctx.fill();
+                if (p.vy > -0.6 || p.y < 12) { fwBurst(p.x, p.y, p.big); return false; } // 꼭대기(또는 화면 위 끝)에서 터지고 사라짐
+            }
+        },
+        // 무지갯빛 비눗방울이 둥실 떠올라 흔들리다가 톡 터짐
+        bubble: {
+            make: function (x, y, big) {
+                var out = [], n = big ? 6 : 1;
+                for (var i = 0; i < n; i++) out.push({ x: x + rnd(-6, 6), y: y, vx: rnd(-0.4, 0.4), vy: rnd(-1.4, -0.7), s: rnd(5, big ? 14 : 10),
+                    ph: rnd(0, 6), life: rnd(40, 70), decay: 0.995 });
+                return out;
+            },
+            draw: function (p) {
+                p.ph += 0.08; p.x += Math.sin(p.ph) * 0.5;
+                if (--p.life < 0) { p.alpha *= 0.6; p.s *= 1.08; } // 톡 터지며 퍼짐
+                var g = ctx.createRadialGradient(p.x - p.s * 0.3, p.y - p.s * 0.3, p.s * 0.1, p.x, p.y, p.s);
+                g.addColorStop(0, 'rgba(255,255,255,0.5)');
+                g.addColorStop(0.7, 'hsla(' + (p.ph * 40 % 360) + ',90%,75%,0.12)');
+                g.addColorStop(1, 'hsla(' + ((p.ph * 40 + 120) % 360) + ',90%,75%,0.6)');
+                ctx.fillStyle = g;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 7); ctx.fill();
+            }
+        },
+        // 솜털 달린 민들레 홀씨가 바람에 날리듯 살랑살랑 떠오름. Enter 는 후~ 불어 한 무더기가 날아감
+        dandelion: {
+            make: function (x, y, big) {
+                var out = [], n = big ? 22 : 2;
+                for (var i = 0; i < n; i++) out.push({ x: x + rnd(-4, 4), y: y - 4, vx: big ? rnd(0.8, 3) : rnd(-0.3, 1),
+                    vy: big ? rnd(-2.2, -0.6) : rnd(-1.2, -0.5), s: rnd(6, 10), nf: Math.floor(rnd(20, 27)), ph: rnd(0, 6), decay: 0.988 });
+                return out;
+            },
+            draw: function (p) {
+                p.ph += 0.05;
+                p.vx = p.vx * 0.985 + 0.012; p.vy = Math.max(p.vy * 0.98 - 0.004, -1.3); // 오른쪽 위로 바람
+                p.x += Math.sin(p.ph) * 0.4;
+                var s = p.s;
+                ctx.translate(p.x, p.y); ctx.rotate(Math.sin(p.ph) * 0.35 + p.vx * 0.12);
+                ctx.strokeStyle = 'rgba(235,235,240,0.8)'; ctx.lineWidth = 0.7; // 줄기
+                ctx.beginPath(); ctx.moveTo(0, s * 2.2); ctx.lineTo(0, 0); ctx.stroke();
+                ctx.fillStyle = '#9c7a4e'; // 씨앗
+                ctx.beginPath(); ctx.ellipse(0, s * 2.35, 1, 2.6, 0, 0, 7); ctx.fill();
+                ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 0.5; // 솜털(아래쪽 줄기 자리만 비우고 거의 한 바퀴)
+                for (var q = 0; q < p.nf; q++) {
+                    var an = Math.PI / 2 + 0.55 + q / (p.nf - 1) * (Math.PI * 2 - 1.1), ln = s * (0.85 + 0.15 * Math.sin(q * 2.3));
+                    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(an) * ln, Math.sin(an) * ln); ctx.stroke();
+                }
+                ctx.fillStyle = 'rgba(255,255,255,0.12)';
+                ctx.beginPath(); ctx.arc(0, 0, s * 0.9, 0, 7); ctx.fill();
+            }
         }
     };
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-    // 반짝이 가루(별똥별이 흘림): 고를 수 있는 효과는 아니다
+    // 아래 셋은 다른 효과가 그리는 도중에 만드는 입자다. 고를 수 있는 효과는 아니다
+    // 반짝이 가루(별똥별이 흘리고, 불꽃이 사라질 때 남김)
     var GLITTER = {
         draw: function (p) {
             p.ph += 0.5;
@@ -281,10 +362,60 @@
             ctx.fillRect(p.x - 1.1, p.y - 1.1, 2.2, 2.2);
         }
     };
+    // 불꽃 한 가닥: 짧은 꼬리를 달고 퍼지다가 느려짐
+    var SPARK = {
+        draw: function (p) {
+            p.vx *= p.drag; p.vy *= p.drag;
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.strokeStyle = p.c; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+            ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 7); ctx.fill();
+            p.px = p.x - p.vx * p.tl; p.py = p.y - p.vy * p.tl;
+            if (p.glit && p.alpha < 0.35) { // 사라질 즈음 반짝이 가루를 남김
+                p.glit = false;
+                for (var q = 0; q < 3; q++) addChild({ fx: GLITTER, x: p.x + rnd(-2, 2), y: p.y, vx: rnd(-0.2, 0.2), vy: rnd(0, 0.4), g: 0.02,
+                    alpha: 1, ph: rnd(0, 6), decay: 0.965 });
+            }
+        }
+    };
+    // 터지는 순간의 번쩍임
+    var FLASH = {
+        draw: function (p) {
+            ctx.globalCompositeOperation = 'lighter';
+            var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+            g.addColorStop(0, 'rgba(255,255,240,0.9)'); g.addColorStop(1, 'rgba(255,220,150,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+        }
+    };
+    // 불꽃이 터진다. 모양 3가지: 국화(동그랗게 퍼짐) · 버드나무(금빛 가지가 길게 늘어짐) · 하트
+    function fwBurst(bx, by, big) {
+        var kind = pick(['peony', 'willow', 'heart']), k = fxScale(), sp = (big ? 4.6 : 3.2) * k, n, i, an, v;
+        function spark(vx, vy, c, g, drag, decay, tl, glit) {
+            addChild({ fx: SPARK, x: bx, y: by, px: bx, py: by, vx: vx, vy: vy, c: c, g: g, drag: drag, decay: decay, tl: tl, glit: glit, alpha: 1 });
+        }
+        if (kind === 'heart') {
+            n = big ? 36 : 26; var hc = rnd(325, 355);
+            for (i = 0; i < n; i++) {
+                var t = i / n * Math.PI * 2, hv = sp / 16 * 1.05;
+                spark(16 * Math.pow(Math.sin(t), 3) * hv, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * hv,
+                    'hsl(' + (hc + rnd(-8, 8)) + ',100%,72%)', 0.02, 0.92, 0.945, 3, false);
+            }
+        } else if (kind === 'willow') {
+            n = big ? 36 : 22;
+            for (i = 0; i < n; i++) { an = i / n * Math.PI * 2; v = sp * rnd(0.7, 1);
+                spark(Math.cos(an) * v, Math.sin(an) * v, 'hsl(' + rnd(38, 48) + ',100%,' + rnd(60, 72) + '%)', 0.06, 0.95, 0.968, 6, Math.random() < 0.4); }
+        } else {
+            n = big ? 40 : 24; var h = rnd(0, 360);
+            for (i = 0; i < n; i++) { an = i / n * Math.PI * 2; v = sp * rnd(0.85, 1.05);
+                spark(Math.cos(an) * v, Math.sin(an) * v, 'hsl(' + (h + rnd(-20, 20)) + ',100%,65%)', 0.05, 0.93, 0.94, 3, Math.random() < 0.7); }
+        }
+        addChild({ fx: FLASH, x: bx, y: by, vx: 0, vy: 0, r: (big ? 16 : 10) * k, alpha: 1, decay: 0.7 });
+    }
     // 효과 입자를 만든다. 크기 배율을 입힌다(alpha 를 안 정한 입자는 1 로 시작)
-    function spawnEffect(fx, x, y, big) {
+    function spawnEffect(fx, x, y, big, ch, color) {
         var k = fxScale();
-        fx.make(x, y, big).forEach(function (p) {
+        fx.make(x, y, big, ch, color).forEach(function (p) {
             p.fx = fx; if (p.alpha === undefined) p.alpha = 1; p.s *= k; if (p.ts) p.ts *= k;
             addParticle(p);
         });
@@ -295,18 +426,23 @@
         if (particles.length >= cfg.maxParticles) particles.shift();
         particles.push(p);
     }
+    // 그리는 도중(tick 순회 중)에 생기는 입자: 꽉 찼으면 만들지 않는다(앞 입자를 지우면 순회 순서가 꼬인다)
+    function addChild(p) {
+        if (particles.length < cfg.maxParticles) particles.push(p);
+    }
 
-    // 효과 입자 한 프레임: 공통 이동·흐려짐 뒤 효과별 draw. 다 흐려졌거나 화면 아래로 나가면 false
+    // 효과 입자 한 프레임: 공통 이동·흐려짐 뒤 효과별 draw.
+    // 다 흐려졌거나 화면 위·아래로 나갔거나 draw 가 false 를 돌려주면(폭죽이 터짐) false
     function stepEffect(p) {
         if (p.g) p.vy += p.g;
         p.x += p.vx; p.y += p.vy;
         p.alpha *= p.decay;
-        if (p.alpha < 0.03 || p.y > canvas.height + 20) return false;
+        if (p.alpha < 0.03 || p.y > canvas.height + 20 || p.y < -60) return false;
         ctx.save();
         ctx.globalAlpha = p.alpha;
-        p.fx.draw(p);
+        var keep = p.fx.draw(p);
         ctx.restore();
-        return true;
+        return keep !== false;
     }
 
     // color: 색 문자열 또는 파티클마다 색을 돌려주는 함수, ch: 친 글자(없으면 null)
@@ -314,7 +450,7 @@
     function spawn(x, y, color, ch, mode) {
         // 그림 효과는 따로 그린다. Backspace(implode)는 지금처럼 사각형이 캐럿으로 빨려 든다
         var fx = EFFECTS[cfg.particleShape];
-        if (fx && mode !== 'implode') return spawnEffect(fx, x, y, mode === 'firework');
+        if (fx && mode !== 'implode') return spawnEffect(fx, x, y, mode === 'firework', ch, color);
         var glyph = glyphFor(ch);
         var isImg = glyph === 'IMG';
         var base = cfg.particleCount * (mode === 'firework' ? 3 : 1);
