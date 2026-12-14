@@ -15,7 +15,9 @@
         maxParticles: num(userCfg.maxParticles, 500),
         colorMode: userCfg.colorMode === 'syntax' ? 'syntax' : 'rainbow',
         keyEffects: bool(userCfg.keyEffects, true),
-        particleShape: /^(square|star|heart|char|image|sakura|daisy|snow|twinkle|smoke|firefly|meteor|floatchar|fireworks|bubble|dandelion)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
+        // char(친 글자)는 1.11.0 에서 floatchar 로 바뀌었다: 예전 설정은 floatchar 로 이어 받는다
+        particleShape: userCfg.particleShape === 'char' ? 'floatchar'
+            : /^(square|star|heart|image|sakura|daisy|snow|firefly|meteor|floatchar|fireworks|bubble|dandelion)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
         shake: {
             enabled: bool(userCfg.shake && userCfg.shake.enabled, true),
             intensity: num(userCfg.shake && userCfg.shake.intensity, 3),
@@ -75,12 +77,11 @@
         return ready.length ? ready[Math.floor(Math.random() * ready.length)] : null;
     }
 
-    // 파티클 모양: square 는 사각형, image 는 그림, 나머지는 글자(★·♥·친 글자)로 그린다
+    // 파티클 모양: square 는 사각형, image 는 그림, 나머지는 글자(★·♥)로 그린다
     function glyphFor(ch) {
         if (cfg.particleShape === 'image') return randomImg() ? 'IMG' : null;
         if (cfg.particleShape === 'star') return '★';
         if (cfg.particleShape === 'heart') return '♥';
-        if (cfg.particleShape === 'char' && ch && ch.trim()) return ch;
         return null; // 사각형
     }
 
@@ -165,43 +166,6 @@
                 ctx.stroke();
             }
         },
-        // 작은 4각 별빛이 반짝반짝 깜빡이며 천천히 흩날림
-        twinkle: {
-            make: function (x, y, big) {
-                var out = [], n = big ? 25 : 6;
-                for (var i = 0; i < n; i++) out.push({ x: x + rnd(-6, 6), y: y + rnd(-6, 6), vx: rnd(-1, 1), vy: rnd(-1.6, -0.3), s: rnd(2, 4.5),
-                    ph: rnd(0, 6), decay: 0.965, c: 'hsl(' + rnd(40, 60) + ',100%,85%)' });
-                return out;
-            },
-            draw: function (p) {
-                p.ph += 0.35;
-                ctx.globalAlpha = p.alpha * (0.45 + 0.55 * Math.abs(Math.sin(p.ph))); // 깜빡임
-                ctx.fillStyle = p.c; ctx.shadowColor = p.c; ctx.shadowBlur = 6;
-                var s = p.s;
-                ctx.translate(p.x, p.y);
-                ctx.beginPath();
-                ctx.moveTo(0, -s * 1.6); ctx.lineTo(s * 0.35, -s * 0.35); ctx.lineTo(s * 1.6, 0); ctx.lineTo(s * 0.35, s * 0.35);
-                ctx.lineTo(0, s * 1.6); ctx.lineTo(-s * 0.35, s * 0.35); ctx.lineTo(-s * 1.6, 0); ctx.lineTo(-s * 0.35, -s * 0.35);
-                ctx.fill();
-            }
-        },
-        // 네온 빛 몽글몽글한 연기가 피어올라 번지며 사라짐
-        smoke: {
-            make: function (x, y, big) {
-                var out = [], n = big ? 10 : 3;
-                for (var i = 0; i < n; i++) out.push({ x: x + rnd(-4, 4), y: y, vx: rnd(-0.5, 0.5), vy: rnd(-1.2, -0.5), s: rnd(5, 9), vs: 0.45,
-                    alpha: 0.55, decay: 0.95, c: 'hsl(' + Math.floor(rnd(0, 360)) + ',90%,62%)' });
-                return out;
-            },
-            draw: function (p) {
-                p.s += p.vs * fxScale(); // 번지며 커짐
-                ctx.globalCompositeOperation = 'lighter';
-                var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s);
-                g.addColorStop(0, p.c); g.addColorStop(1, 'rgba(0,0,0,0)');
-                ctx.fillStyle = g;
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 7); ctx.fill();
-            }
-        },
         // 연둣빛 반딧불이가 깜빡이며 이리저리 느릿느릿 날아다님
         firefly: {
             make: function (x, y, big) {
@@ -230,9 +194,9 @@
             make: function (x, y, big) {
                 var out = [], n = big ? 3 : 1;
                 for (var i = 0; i < n; i++) {
-                    var a = rnd(2.25, 2.45), v = rnd(2.6, 3.6);
+                    var a = rnd(2.25, 2.45), v = rnd(3, 4.2);
                     out.push({ x: x + rnd(18, big ? 70 : 40), y: y - rnd(25, big ? 70 : 45), vx: Math.cos(a) * v, vy: Math.sin(a) * v,
-                        s: rnd(2.6, 4.8), decay: rnd(0.94, 0.96), tr: [], tl: Math.floor(rnd(4, 11)),
+                        s: rnd(5.5, 9), decay: rnd(0.94, 0.96), tr: [], tl: Math.floor(rnd(6, 14)),
                         hd: pick(['star', 'star', 'twinkle', 'dot', 'heart']), rot: 0, spin: rnd(-0.2, 0.2),
                         crumb: Math.random() < 0.5, c: pick(['#ffe9a8', '#ffc8dd', '#bde0fe', '#cdb4db', '#caffbf']) });
                 }
@@ -421,6 +385,23 @@
         });
         if (!rafId) rafId = requestAnimationFrame(tick);
     }
+    // Backspace: 고른 효과 모양 6개가 캐럿 둘레(반지름 40~80)에서 출발해 18프레임 만에 캐럿으로 빨려 든다.
+    // 불꽃놀이는 로켓 대신 불티가, 글자 떠오르기는 '·' 가 빨려 든다
+    function implodeEffect(fx, x, y, color) {
+        var k = fxScale();
+        for (var i = 0; i < 6; i++) {
+            var a = Math.random() * Math.PI * 2, r = 40 + Math.random() * 40;
+            var p = fx === EFFECTS.fireworks
+                ? { fx: SPARK, c: 'hsl(' + rnd(30, 50) + ',100%,70%)', drag: 1, tl: 3, glit: false, s: 1 }
+                : fx.make(x, y, false, null, color)[0];
+            if (!p.fx) p.fx = fx;
+            p.x = x + Math.cos(a) * r; p.y = y + Math.sin(a) * r; p.px = p.x; p.py = p.y;
+            p.tx = x; p.ty = y; p.left = 18;
+            p.g = 0; p.alpha = 1; p.decay = 0.96; p.s *= k; if (p.ts) p.ts *= k;
+            addParticle(p);
+        }
+        if (!rafId) rafId = requestAnimationFrame(tick);
+    }
     // maxParticles 를 넘으면 오래된 것부터 버린다
     function addParticle(p) {
         if (particles.length >= cfg.maxParticles) particles.shift();
@@ -434,6 +415,10 @@
     // 효과 입자 한 프레임: 공통 이동·흐려짐 뒤 효과별 draw.
     // 다 흐려졌거나 화면 위·아래로 나갔거나 draw 가 false 를 돌려주면(폭죽이 터짐) false
     function stepEffect(p) {
+        if (p.left !== undefined) { // 빨려 드는 입자: 효과가 방향을 바꿔도 남은 프레임 안에 캐럿에 닿게 매번 다시 겨눈다
+            if (p.left <= 0) return false;
+            p.vx = (p.tx - p.x) / p.left; p.vy = (p.ty - p.y) / p.left; p.left--;
+        }
         if (p.g) p.vy += p.g;
         p.x += p.vx; p.y += p.vy;
         p.alpha *= p.decay;
@@ -448,9 +433,9 @@
     // color: 색 문자열 또는 파티클마다 색을 돌려주는 함수, ch: 친 글자(없으면 null)
     // mode: 'firework'(Enter, 위로 크게 터짐) · 'implode'(Backspace, 캐럿으로 빨려 듦) · 없으면 보통
     function spawn(x, y, color, ch, mode) {
-        // 그림 효과는 따로 그린다. Backspace(implode)는 지금처럼 사각형이 캐럿으로 빨려 든다
+        // 그림 효과는 따로 그린다(Backspace 도 효과 모양으로 빨려 든다)
         var fx = EFFECTS[cfg.particleShape];
-        if (fx && mode !== 'implode') return spawnEffect(fx, x, y, mode === 'firework', ch, color);
+        if (fx) return mode === 'implode' ? implodeEffect(fx, x, y, color) : spawnEffect(fx, x, y, mode === 'firework', ch, color);
         var glyph = glyphFor(ch);
         var isImg = glyph === 'IMG';
         var base = cfg.particleCount * (mode === 'firework' ? 3 : 1);

@@ -200,8 +200,8 @@
                 },
                 "atomPowerMode.particleShape": {
                     "type": "string",
-                    "enum": ["square", "star", "heart", "char", "image", "sakura", "daisy", "snow", "twinkle", "smoke", "firefly", "meteor", "floatchar", "fireworks", "bubble", "dandelion"],
-                    "enumDescriptions": ["%config.particleShape.square%", "%config.particleShape.star%", "%config.particleShape.heart%", "%config.particleShape.char%", "%config.particleShape.image%", "%config.particleShape.sakura%", "%config.particleShape.daisy%", "%config.particleShape.snow%", "%config.particleShape.twinkle%", "%config.particleShape.smoke%", "%config.particleShape.firefly%", "%config.particleShape.meteor%", "%config.particleShape.floatchar%", "%config.particleShape.fireworks%", "%config.particleShape.bubble%", "%config.particleShape.dandelion%"],
+                    "enum": ["square", "star", "heart", "image", "sakura", "daisy", "snow", "firefly", "meteor", "floatchar", "fireworks", "bubble", "dandelion"],
+                    "enumDescriptions": ["%config.particleShape.square%", "%config.particleShape.star%", "%config.particleShape.heart%", "%config.particleShape.image%", "%config.particleShape.sakura%", "%config.particleShape.daisy%", "%config.particleShape.snow%", "%config.particleShape.firefly%", "%config.particleShape.meteor%", "%config.particleShape.floatchar%", "%config.particleShape.fireworks%", "%config.particleShape.bubble%", "%config.particleShape.dandelion%"],
                     "default": "square",
                     "order": 14,
                     "description": "%config.particleShape%"
