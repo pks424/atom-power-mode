@@ -4,7 +4,7 @@
 
 - New setting `atomPowerMode.combo.display`: `number` (default, the big combo count as before) or `character`, a pixel cat sitting where the count was, with the count small at its feet. While you type the cat plays in place, more lively as the combo grows: it grooms, stretches, curls up for a nap and pounces. Enter makes it pounce, Backspace startles it (a drop of sweat), and at 50, 100 … combos it bows and hearts pop out. When the combo ends it dozes off; once it has settled it is no longer redrawn, so it costs nothing while you read.
 - New setting `atomPowerMode.combo.character`: `cat` (slim, default) or `chubbyCat`.
-- The Claude Code panel keeps showing the number.
+- The Claude Code panel gets its own cat. The editor side and the panel count combos separately, so only the side that has the input focus shows its cat; the other one hides until you type there again.
 
 ## 1.12.0
 

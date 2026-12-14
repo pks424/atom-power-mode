@@ -595,8 +595,7 @@
             comboBarEl = document.createElement('div');
             comboBarEl.style.cssText = 'height:100%;width:100%;';
             barWrap.appendChild(comboBarEl);
-            // Claude 웹뷰는 입력창이 좁아 캐릭터 없이 숫자만 쓴다
-            if (cfg.combo.display === 'character' && !isClaude && window.__APM_PET) {
+            if (cfg.combo.display === 'character' && window.__APM_PET) {
                 pet = window.__APM_PET.create(cfg.combo.character, cfg.combo.timeout > 0 ? cfg.combo.timeout : 10);
                 comboWrap.style.top = '34px';
                 comboWrap.style.right = '10px';
@@ -631,6 +630,7 @@
         ensureComboEl(editorNode);
         var color = comboColor();
         comboWrap.style.display = '';
+        comboWrap.style.visibility = '';
         comboInfoEl.style.display = '';
         if (pet) pet.key(key, combo, cfg.combo.milestoneEffect !== 'off' && isMilestone(combo));
         comboNumEl.textContent = combo;
@@ -654,6 +654,18 @@
             exclaim(rect, color);
         }
     }
+
+    // 고양이는 입력 포커스가 있는 쪽 한 마리만 보인다. 편집기 쪽과 Claude 패널(별도 웹뷰)은 콤보를 따로 세고
+    // 서로를 모르므로, 각자 포커스로 판단한다: 편집기 쪽은 포커스가 웹뷰(iframe)로 가면, 웹뷰는 포커스를 잃으면 숨긴다
+    function petFollowFocus() {
+        if (!pet || !comboWrap) return;
+        var away = isClaude ? !document.hasFocus()
+            : !!(document.activeElement && document.activeElement.tagName === 'IFRAME');
+        comboWrap.style.visibility = away ? 'hidden' : '';
+    }
+    window.addEventListener('blur', function () { setTimeout(petFollowFocus, 0); });
+    window.addEventListener('focus', petFollowFocus);
+    document.addEventListener('focusin', petFollowFocus, true);
 
     // ---------- 콤보 고비 연출: 50·100·200·500·1000, 그 뒤로 1000 단위 ----------
     function isMilestone(n) {

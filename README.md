@@ -75,7 +75,7 @@ Point it at a folder instead and each particle picks one of the pictures in it a
 | `combo.exclamationLanguage` | `en` | Exclamation language: `en`, `ko`, `ja`, `zh` or `mixed` |
 | `combo.exclamationStyle` | `hype` | Exclamation tone: `polite` (Well done.), `hype` (Super!) or `hip` (No cap!). **Atom Power Mode: Choose Exclamations** picks language and tone with a preview |
 | `combo.milestoneEffect` | `subtle` | Effect at 50, 100, 200, 500 and every 1000 combos: `full` (screen-edge flash and a big count in the middle), `subtle` (small count under the counter) or `off` |
-| `combo.display` | `number` | `number`: the big combo count. `character`: a pixel cat sits in its place with the count small at its feet; it plays in place while you type and dozes off when the combo ends (not redrawn while asleep). The Claude Code panel always shows the number |
+| `combo.display` | `number` | `number`: the big combo count. `character`: a pixel cat sits in its place with the count small at its feet; it plays in place while you type and dozes off when the combo ends (not redrawn while asleep). The Claude Code panel has its own cat; only the side with the input focus shows it |
 | `combo.character` | `cat` | The cat for `combo.display: character`: `cat` (slim) or `chubbyCat` |
 | `claudeCode.enabled` | `true` | Also show effects in the Claude Code chat input (rainbow colors) |
 | `colorMode` | `rainbow` | Code editor particle color: `rainbow` or `syntax` (color of the typed token). Other inputs are always rainbow |
@@ -108,7 +108,7 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 
 **재미 요소**
 
-- **콤보 고양이**: 콤보 숫자 자리에 도트 고양이를 앉힐 수 있습니다(`combo.display`: `character`, 숫자는 발밑에 작게). 치는 동안 그 자리에서 그루밍·기지개·또아리 낮잠·덮치기를 하고, 콤보가 클수록 활발해집니다. Enter 는 덮치기, Backspace 는 깜짝 놀라 땀방울, 50·100… 콤보에는 꾸벅 인사와 하트가 나옵니다. 콤보가 끝나면 졸고, 자세가 가라앉은 뒤에는 다시 그리지 않아 쉬는 동안 CPU를 쓰지 않습니다. 마른 고양이(기본)·통통 고양이 중 고릅니다(`combo.character`). Claude Code 패널은 숫자 그대로입니다.
+- **콤보 고양이**: 콤보 숫자 자리에 도트 고양이를 앉힐 수 있습니다(`combo.display`: `character`, 숫자는 발밑에 작게). 치는 동안 그 자리에서 그루밍·기지개·또아리 낮잠·덮치기를 하고, 콤보가 클수록 활발해집니다. Enter 는 덮치기, Backspace 는 깜짝 놀라 땀방울, 50·100… 콤보에는 꾸벅 인사와 하트가 나옵니다. 콤보가 끝나면 졸고, 자세가 가라앉은 뒤에는 다시 그리지 않아 쉬는 동안 CPU를 쓰지 않습니다. 마른 고양이(기본)·통통 고양이 중 고릅니다(`combo.character`). Claude Code 패널에도 고양이가 따로 있는데, 편집기 쪽과 패널 중 입력 포커스가 있는 쪽 고양이만 보입니다.
 - **콤보 고비 연출**: 50·100·200·500·1000 콤보마다 "N COMBO!"가 뜹니다. 작게(기본, 콤보 숫자 아래)·크게(화면 테두리 번쩍 + 가운데 큰 글씨)·끔 중 고릅니다(`combo.milestoneEffect`).
 - **감탄사 언어**: 영어·한국어·일본어·중국어·섞어서 중 고릅니다(`combo.exclamationLanguage`).
 - **감탄사 말투**: 점잖은(훌륭합니다·순조롭네요 …)·인싸(대박!·폼 미쳤다!·가즈아! …)·힙한(오히려 좋아!·킹받네!·갓생 코딩! …) 중 고릅니다(`combo.exclamationStyle`). 명령 팔레트의 **Atom Power Mode: 감탄사 고르기**로 언어와 말투를 예시를 보며 고를 수 있습니다.
