@@ -1,5 +1,5 @@
 {
-    "extension.description": "Atom activate-power-mode for VS Code: real canvas particles, a combo counter (or a pixel cat that grooms, naps and pounces in its place) and screen shake that waits until you are on a roll. Combo milestones (subtle, full or off), exclamations in 4 languages and 3 tones (polite, hype, hip), 9 animated typing effects (cherry blossoms, daisies, snow, fireflies, shooting stars, floating characters, fireworks, soap bubbles, dandelion seeds) with a live preview, star/heart or your own pictures as particles (one file or a whole folder at random), Enter firework and Ctrl+S stamp. Setting changes apply with a window reload, no restart.",
+    "extension.description": "Atom activate-power-mode for VS Code: real canvas particles, a combo counter (or a pixel cat, dog or frog that plays in its place, one in each editor group) and screen shake that waits until you are on a roll. Combo milestones (subtle, full or off), exclamations in 4 languages and 3 tones (polite, hype, hip), 9 animated typing effects (cherry blossoms, daisies, snow, fireflies, shooting stars, floating characters, fireworks, soap bubbles, dandelion seeds) with a live preview, star/heart or your own pictures as particles (one file or a whole folder at random), Enter firework and Ctrl+S stamp. Setting changes apply with a window reload, no restart.",
     "command.enable": "Atom Power Mode: Enable",
     "command.disable": "Atom Power Mode: Disable",
     "command.reapply": "Atom Power Mode: Re-apply Injection",
@@ -21,6 +21,8 @@
     "config.combo.character": "Which character to show when combo.display is character.",
     "config.combo.character.cat": "Slim cat",
     "config.combo.character.chubbyCat": "Chubby cat",
+    "config.combo.character.dog": "Dog: trots from side to side, wags its tail and chases it",
+    "config.combo.character.frog": "Frog: hops about and jumps high",
     "config.combo.timeout": "Seconds until the combo resets. 0 = never.",
     "config.combo.activationThreshold": "Only show particles/shake at or above this combo count (0 = always).",
     "config.combo.exclamations": "Show an exclamation (Super!, Radical! ...) every 10 combos.",

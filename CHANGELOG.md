@@ -1,7 +1,10 @@
 # Changelog
 
-## 1.13.1
+## 1.14.0
 
+- Two more combo characters for `atomPowerMode.combo.character`: `dog` trots from side to side wagging its tail, chases its tail in circles and jumps; `frog` hops about and leaps high, turning in the air as the combo grows. Enter makes the dog spin around twice and the frog jump high; Backspace and the milestone bow work as for the cats.
+- With the editor split into groups, each group now has its own pet instead of one pet moving to wherever you type. The combo count shows under the pet of the group you are typing in; the others doze. Typing in a box that belongs to no group, such as Quick Open, wakes the pet of the active group, so no pet appears at the top right of the window any more.
+- When you type in the Claude Code panel, only an editor pet that the panel covers hides (Claude opened as an editor tab); pets in other groups stay.
 - Fixed two combo cats showing at once, one over the Claude Code panel. When you typed in a box such as Quick Open or Find and the focus moved to the panel right away, the editor side's cat was shown again by the keystroke it was still handling, after it had already been hidden for the focus change. A keystroke now checks the focus before it shows the cat.
 
 ## 1.13.0

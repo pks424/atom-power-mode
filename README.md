@@ -11,7 +11,7 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 
 - **Physics particles** burst from the cursor on every keystroke, colored with the **syntax color of the token you just typed**
 - **Screen shake** once you are on a roll: still while you read or make small edits, starting gently at combo 30 (`shake.minCombo`)
-- **Atom-style combo counter** with exclamations (Super!, Radical! ...), or a **pixel cat** in its place (`combo.display`): it grooms, stretches, naps and pounces while you type, and dozes off when the combo ends
+- **Atom-style combo counter** with exclamations (Super!, Radical! ...), or a **pixel pet** in its place (`combo.display`): a cat that grooms, naps and pounces, a dog that trots about and chases its tail, or a frog that hops and jumps high; one in each editor group, dozing off when the combo ends
 - **Other inputs too**: the command palette, search and find boxes, and the Claude Code panel (prompt box and session search) get rainbow particles at the caret, input shake and the combo
 - **`colorMode`**: rainbow everywhere (default), or syntax colors of the typed token in the code editor
 - **Combo milestones**: at 50, 100, 200, 500 and every 1000 combos a "N COMBO!" pops up: small under the counter (default) or big in the middle with a screen-edge flash
@@ -75,8 +75,8 @@ Point it at a folder instead and each particle picks one of the pictures in it a
 | `combo.exclamationLanguage` | `en` | Exclamation language: `en`, `ko`, `ja`, `zh` or `mixed` |
 | `combo.exclamationStyle` | `hype` | Exclamation tone: `polite` (Well done.), `hype` (Super!) or `hip` (No cap!). **Atom Power Mode: Choose Exclamations** picks language and tone with a preview |
 | `combo.milestoneEffect` | `subtle` | Effect at 50, 100, 200, 500 and every 1000 combos: `full` (screen-edge flash and a big count in the middle), `subtle` (small count under the counter) or `off` |
-| `combo.display` | `number` | `number`: the big combo count. `character`: a pixel cat sits in its place with the count small at its feet; it plays in place while you type and dozes off when the combo ends (not redrawn while asleep). The Claude Code panel has its own cat; only the side with the input focus shows it |
-| `combo.character` | `cat` | The cat for `combo.display: character`: `cat` (slim) or `chubbyCat` |
+| `combo.display` | `number` | `number`: the big combo count. `character`: a pixel pet sits in its place with the count small at its feet; it plays while you type and dozes off when the combo ends (not redrawn while asleep). Each editor group has its own pet, and the count shows under the one you are typing in. The Claude Code panel has its own pet too |
+| `combo.character` | `cat` | The pet for `combo.display: character`: `cat` (slim), `chubbyCat`, `dog` or `frog` |
 | `claudeCode.enabled` | `true` | Also show effects in the Claude Code chat input (rainbow colors) |
 | `colorMode` | `rainbow` | Code editor particle color: `rainbow` or `syntax` (color of the typed token). Other inputs are always rainbow |
 | `particleShape` | `square` | `square`, `star`, `heart` or `image` (your picture); or a typing effect: `sakura`, `daisy`, `snow`, `firefly`, `meteor`, `floatchar`, `fireworks`, `bubble`, `dandelion`. The old `char` value now works as `floatchar`. **Atom Power Mode: Choose Effect** previews them live |
@@ -108,7 +108,7 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 
 **재미 요소**
 
-- **콤보 고양이**: 콤보 숫자 자리에 도트 고양이를 앉힐 수 있습니다(`combo.display`: `character`, 숫자는 발밑에 작게). 치는 동안 그 자리에서 그루밍·기지개·또아리 낮잠·덮치기를 하고, 콤보가 클수록 활발해집니다. Enter 는 덮치기, Backspace 는 깜짝 놀라 땀방울, 50·100… 콤보에는 꾸벅 인사와 하트가 나옵니다. 콤보가 끝나면 졸고, 자세가 가라앉은 뒤에는 다시 그리지 않아 쉬는 동안 CPU를 쓰지 않습니다. 마른 고양이(기본)·통통 고양이 중 고릅니다(`combo.character`). Claude Code 패널에도 고양이가 따로 있는데, 편집기 쪽과 패널 중 입력 포커스가 있는 쪽 고양이만 보입니다.
+- **콤보 캐릭터**: 콤보 숫자 자리에 도트 캐릭터를 앉힐 수 있습니다(`combo.display`: `character`, 숫자는 발밑에 작게). 마른 고양이(기본)·통통 고양이·강아지·개구리 중 고릅니다(`combo.character`). 고양이는 그 자리에서 그루밍·기지개·또아리 낮잠·덮치기를 하고, 강아지는 좌우로 총총 오가며 꼬리를 붕붕 흔들고 꼬리를 쫓아 빙글 돌고, 개구리는 좌우로 콩콩 뛰어다니다 높이 뜁니다. 콤보가 클수록 활발해집니다. Enter 는 고양이 덮치기·강아지 빙글빙글·개구리 높이뛰기, Backspace 는 깜짝 놀라 땀방울, 50·100… 콤보에는 꾸벅 인사와 하트가 나옵니다. 콤보가 끝나면 졸고, 자세가 가라앉은 뒤에는 다시 그리지 않아 쉬는 동안 CPU를 쓰지 않습니다. 에디터 창을 나눠 두면 창마다 한 마리씩 있고, 숫자는 지금 입력하는 창의 캐릭터 발밑에만 나옵니다. Claude Code 패널에도 캐릭터가 따로 있습니다.
 - **콤보 고비 연출**: 50·100·200·500·1000 콤보마다 "N COMBO!"가 뜹니다. 작게(기본, 콤보 숫자 아래)·크게(화면 테두리 번쩍 + 가운데 큰 글씨)·끔 중 고릅니다(`combo.milestoneEffect`).
 - **감탄사 언어**: 영어·한국어·일본어·중국어·섞어서 중 고릅니다(`combo.exclamationLanguage`).
 - **감탄사 말투**: 점잖은(훌륭합니다·순조롭네요 …)·인싸(대박!·폼 미쳤다!·가즈아! …)·힙한(오히려 좋아!·킹받네!·갓생 코딩! …) 중 고릅니다(`combo.exclamationStyle`). 명령 팔레트의 **Atom Power Mode: 감탄사 고르기**로 언어와 말투를 예시를 보며 고를 수 있습니다.
