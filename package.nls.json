@@ -12,6 +12,7 @@
     "config.shake.enabled": "Shake the editor while typing.",
     "config.shake.intensity": "Shake intensity (px).",
     "config.shake.duration": "Shake duration (ms).",
+    "config.shake.minCombo": "Start shaking only once the combo reaches this count: gently at first, at full intensity by combo 100. Reading or small edits keep the screen still. 0 = shake on every keystroke (before 1.12.0).",
     "config.combo.enabled": "Show the Atom-style combo counter.",
     "config.combo.timeout": "Seconds until the combo resets. 0 = never.",
     "config.combo.activationThreshold": "Only show particles/shake at or above this combo count (0 = always).",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.0
+
+- Screen shake waits until you are on a roll: no shake while you read or make small edits, then it starts gently at combo 30 and reaches the full `shake.intensity` at combo 100. New setting `atomPowerMode.shake.minCombo` (default 30); set it to `0` for the old behavior (shake on every keystroke). The SAVED! stamp follows the same rule.
+
 ## 1.11.0
 
 - 9 new typing effects for `atomPowerMode.particleShape`, drawn as small animations instead of particles: `sakura` (cherry blossom petals), `daisy`, `snow`, `firefly`, `meteor` (little shooting stars in varied shapes), `floatchar` (the typed character floats up), `fireworks` (a rocket bursting as a chrysanthemum, willow or heart), `bubble` (soap bubbles) and `dandelion` (dandelion seeds). Enter makes a bigger one; Backspace pulls the same shapes into the cursor. `particleSize` scales them (4 = original size).

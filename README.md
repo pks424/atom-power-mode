@@ -10,7 +10,7 @@ or search `Atom Power Mode` in the Extensions view (`ext install pks424.atom-pow
 Unlike decoration/GIF based power-mode extensions, this one draws on a **real canvas inside the workbench**:
 
 - **Physics particles** burst from the cursor on every keystroke, colored with the **syntax color of the token you just typed**
-- **Screen shake** while typing
+- **Screen shake** once you are on a roll: still while you read or make small edits, starting gently at combo 30 (`shake.minCombo`)
 - **Atom-style combo counter** with exclamations (Super!, Radical! ...)
 - **Other inputs too**: the command palette, search and find boxes, and the Claude Code panel (prompt box and session search) get rainbow particles at the caret, input shake and the combo
 - **`colorMode`**: rainbow everywhere (default), or syntax colors of the typed token in the code editor
@@ -66,6 +66,7 @@ Point it at a folder instead and each particle picks one of the pictures in it a
 | `shake.enabled` | `true` | Screen shake on/off |
 | `shake.intensity` | `3` | Shake intensity (px) |
 | `shake.duration` | `90` | Shake duration (ms) |
+| `shake.minCombo` | `30` | Start shaking at this combo, gently at first and at full intensity by combo 100. `0` = shake on every keystroke, as before 1.12.0 |
 | `combo.enabled` | `true` | Show the combo counter |
 | `combo.timeout` | `10` | Seconds until the combo resets (0 = never) |
 | `combo.activationThreshold` | `0` | Only show effects at or above this combo |
@@ -91,7 +92,7 @@ Inspired by [activate-power-mode](https://github.com/JoelBesada/activate-power-m
 
 ## 한국어
 
-Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워크벤치에 캔버스를 직접 띄워 **물리 파티클 + 화면 흔들림 + 콤보 카운터**를 보여주고, 콤보 고비 연출(작게·크게·끔)·감탄사 언어와 말투·파티클 모양(내 그림, 그림 폴더 포함)·키별 효과를 더했습니다.
+Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워크벤치에 캔버스를 직접 띄워 **물리 파티클 + 화면 흔들림 + 콤보 카운터**를 보여주고, 콤보 고비 연출(작게·크게·끔)·감탄사 언어와 말투·파티클 모양(내 그림, 그림 폴더 포함)·키별 효과를 더했습니다. 화면 흔들림은 코드를 읽거나 조금 고칠 때는 멈춰 있다가 콤보 30부터 약하게 시작합니다(`shake.minCombo`, 0이면 키마다 흔들림).
 
 **설치**: [VS Code 마켓플레이스](https://marketplace.visualstudio.com/items?itemName=pks424.atom-power-mode) 또는 확장 탭에서 `Atom Power Mode` 검색
 

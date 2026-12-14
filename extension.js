@@ -91,7 +91,8 @@ function buildConfig() {
         shake: {
             enabled: c.get('shake.enabled'),
             intensity: c.get('shake.intensity'),
-            duration: c.get('shake.duration')
+            duration: c.get('shake.duration'),
+            minCombo: c.get('shake.minCombo')
         },
         combo: {
             enabled: c.get('combo.enabled'),

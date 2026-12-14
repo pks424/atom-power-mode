@@ -21,7 +21,8 @@
         shake: {
             enabled: bool(userCfg.shake && userCfg.shake.enabled, true),
             intensity: num(userCfg.shake && userCfg.shake.intensity, 3),
-            duration: num(userCfg.shake && userCfg.shake.duration, 90)
+            duration: num(userCfg.shake && userCfg.shake.duration, 90),
+            minCombo: num(userCfg.shake && userCfg.shake.minCombo, 30)
         },
         combo: {
             enabled: bool(userCfg.combo && userCfg.combo.enabled, true),
@@ -522,8 +523,19 @@
 
     // ---------- screen shake ----------
     var shakeTimer = null;
+    // 흔들림 세기 배율: 콤보가 shake.minCombo 에 닿기 전엔 0(안 흔들림), 닿으면 0.3 에서 시작해 콤보 100(minCombo 가 더 크면 그 값)에서 1.
+    // 읽거나 조금 고칠 땐 화면이 가만히 있고, 몰아 칠 때만 흔들리게 한다. minCombo 0 = 예전처럼 늘 설정한 세기.
+    function shakeFactor() {
+        var m = cfg.shake.minCombo;
+        if (m <= 0) return 1;
+        if (combo < m) return 0;
+        var full = Math.max(100, m);
+        return full === m ? 1 : Math.min(1, 0.3 + 0.7 * (combo - m) / (full - m));
+    }
     function shake(editorNode) {
-        if (!cfg.shake.enabled || cfg.shake.intensity <= 0) return;
+        var f = shakeFactor();
+        if (!cfg.shake.enabled || cfg.shake.intensity <= 0 || f <= 0) return;
+        var amp = cfg.shake.intensity * f;
         var target = host.shakeTarget(editorNode);
         var start = performance.now();
         if (shakeTimer) cancelAnimationFrame(shakeTimer);
@@ -533,8 +545,8 @@
                 shakeTimer = null;
                 return;
             }
-            var dx = (Math.random() - 0.5) * 2 * cfg.shake.intensity;
-            var dy = (Math.random() - 0.5) * 2 * cfg.shake.intensity;
+            var dx = (Math.random() - 0.5) * 2 * amp;
+            var dy = (Math.random() - 0.5) * 2 * amp;
             target.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
             shakeTimer = requestAnimationFrame(step);
         })(start);
