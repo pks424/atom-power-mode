@@ -140,56 +140,106 @@
             lick: [[[6, 4, 'q'], [6, 5, 'q'], [7, 4, 'q'], [7, 5, 'q'], [6, 6, 'n'], [6, 7, 'g']],
                 [[4, 3, 'q'], [4, 4, 'q'], [5, 3, 'q'], [5, 4, 'q'], [6, 4, 'q'], [6, 5, 'q'], [7, 4, 'q'], [7, 5, 'q']]]
         },
-        // 강아지: 흰 몸·주황 처진 귀·빨간 목걸이. 좌우로 총총 오가고 꼬리를 붕붕, 제자리에서 꼬리 쫓아 빙글
+        // 강아지: 둥근 큰 머리·크림색 처진 귀·반짝 눈·빨간 목걸이. 좌우로 총총 오가고 꼬리를 붕붕, 제자리에서 꼬리 쫓아 빙글
         dog: {
-            w: 16, gw: 50, ox: 25, bg: 'w', tail: 1, jump: 1.1, line: '#3a2418', sqRows: [2, 1], wagT: 0.12,
-            pal: { w: '#f8f5ef', s: '#d9d2c6', o: '#de8a4c', O: '#a85a2a', p: '#f6a3b6', e: '#2a1c18', n: '#2a1c18', t: '#f07c95', m: '#5a2a24', r: '#e04848', y: '#f2c94c' },
+            w: 16, gw: 50, ox: 25, bg: 'w', tail: 1, jump: 1.1, line: '#4a3426', sqRows: [2, 1], wagT: 0.12,
+            pal: { w: '#fbf8f2', s: '#ddd5c8', o: '#f0c48a', O: '#c98f52', p: '#f7a8bb', e: '#2a1c18', h: '#ffffff', n: '#2a1c18', t: '#f07c95', m: '#5a2a24', r: '#e04848', y: '#f2c94c' },
             head: [
-                '....wwwwwwww....',
-                '..OOowwwwwwoOO..',
-                '.OOOowwwwwwoOOO.',
-                '.OOooewwwweowOO.',
-                '.OOowwwnnwwwoOO.',
-                '.OOwpwmttmwpwOO.',
-                '...wwwwttwwww...',
+                '.....wwwwww.....',
+                '...wwwwwwwwww...',
+                '..wwwwwwwwwwww..',
+                '.oowwwwwwwwwwoo.',
+                'ooowhewwwwhewooo',
+                'oooweewwwweewooo',
+                '.oopwwwnnwwwpoo.',
+                '..owwwmwwmwwwo..',
+                '...wwwwmmwwww...',
                 '....rrryyrrr....'],
             body: {
                 sit: [
-                    '....wwwwwwww.oO.',
-                    '...wwwwwwwwwwo..',
-                    '...wwwwwwwwww...',
-                    '...wwwswwswww...',
-                    '...wwwsssswww...',
-                    '...sss....sss...'],
+                    '...wwwwwwwwww.oo',
+                    '..wwwwwwwwwwwwo.',
+                    '..wwwwwwwwwwww..',
+                    '..wwwswwwwswww..',
+                    '...www....www...'],
                 walkA: [
-                    '....wwwwwwww.oO.',
-                    '...wwwwwwwwwwo..',
-                    '...wwwwwwwwww...',
-                    '...wwwswwswww...',
-                    '...ssssssswww...',
-                    '..........sss...'],
+                    '...wwwwwwwwww.oo',
+                    '..wwwwwwwwwwwwo.',
+                    '..wwwwwwwwwwww..',
+                    '..wwwwwwwwwwww..',
+                    '..www.....www...'],
                 walkB: [
-                    '....wwwwwwww.oO.',
-                    '...wwwwwwwwwwo..',
-                    '...wwwwwwwwww...',
-                    '...wwwswwswww...',
-                    '...wwwsssssss...',
-                    '...sss..........'],
+                    '...wwwwwwwwww.oo',
+                    '..wwwwwwwwwwwwo.',
+                    '..wwwwwwwwwwww..',
+                    '..wwwwwwwwwwww..',
+                    '...www.....www..'],
                 jump: [
-                    '....wwwwwwww.oO.',
-                    '...wwwwwwwwwwo..',
-                    '...wwwwwwwwww...',
-                    '....ww....ww....',
-                    '....ss....ss....']
+                    '...wwwwwwwwww.oo',
+                    '..wwwwwwwwwwwwo.',
+                    '..wwwwwwwwwwww..',
+                    '..ww.......ww...',
+                    '.ww.........ww..']
             },
             face: {
-                blink: [[3, 5, 'm'], [3, 6, 'm'], [3, 9, 'm'], [3, 10, 'm']],
-                happy: [[3, 5, 'w'], [3, 10, 'w'], [2, 5, 'm'], [3, 4, 'm'], [3, 6, 'm'], [2, 10, 'm'], [3, 9, 'm'], [3, 11, 'm']],
-                oops: [[2, 5, 'e'], [2, 10, 'e'], [5, 6, 'm'], [5, 7, 'm'], [5, 8, 'm'], [5, 9, 'm'], [6, 7, 'm'], [6, 8, 'm']]
+                blink: [[4, 4, 'w'], [4, 5, 'w'], [4, 10, 'w'], [4, 11, 'w'], [5, 4, 'm'], [5, 5, 'm'], [5, 10, 'm'], [5, 11, 'm']],
+                happy: [[4, 4, 'm'], [4, 5, 'w'], [5, 4, 'w'], [5, 5, 'm'], [5, 3, 'm'], [4, 10, 'w'], [4, 11, 'm'], [5, 10, 'm'], [5, 11, 'w'], [5, 12, 'm'], [8, 7, 't'], [8, 8, 't']],
+                oops: [[4, 4, 'm'], [4, 5, 'w'], [5, 4, 'w'], [5, 5, 'm'], [6, 4, 'm'], [4, 11, 'm'], [4, 10, 'w'], [5, 11, 'w'], [5, 10, 'm'], [6, 11, 'm']]
             },
-            backSwap: 'epnmts', backMarks: [[1, 6, 'o'], [1, 7, 'o'], [2, 6, 'o'], [2, 7, 'o'], [2, 8, 'o'], [3, 7, 'o']],   // 뒤통수 얼룩
-            wag: [[8, 13, '.'], [8, 14, '.'], [9, 14, 'O']],   // 꼬리 붕붕
-            pant: [[7, 7, 't'], [7, 8, 't']]                   // 헥헥(혀가 길어짐)
+            backSwap: 'ehnpmt', backMarks: [[1, 7, 'o'], [1, 8, 'o'], [2, 6, 'o'], [2, 7, 'o'], [2, 8, 'o'], [2, 9, 'o']],
+            wag: [[10, 15, '.'], [11, 15, 'o']],   // 꼬리 붕붕
+            pant: [[8, 7, 't'], [8, 8, 't'], [9, 7, 't'], [9, 8, 't']]                    // 헥헥(평소엔 입을 다물고 있다가 혀를 내민다)
+        },
+        // 쫑긋 강아지: 세운 세모 귀·흰 주둥이·파란 목걸이의 주황 강아지. 안무는 강아지와 같다
+        perkyDog: {
+            w: 16, gw: 50, ox: 25, bg: 'o', tail: 1, jump: 1.1, line: '#3a2418', sqRows: [2, 1], wagT: 0.12,
+            pal: { o: '#e8954a', O: '#b8662a', w: '#fff6ea', p: '#f7a8bb', e: '#2a1c18', h: '#ffffff', n: '#2a1c18', t: '#f07c95', m: '#5a2a24', r: '#3f8fe0', y: '#f2c94c' },
+            head: [
+                '..o..........o..',
+                '..oo........oo..',
+                '.opoo......oopo.',
+                '.oppooooooooppo.',
+                '.ooowoooooowooo.',
+                '.oooheooooheooo.',
+                '.oooeewwwweeooo.',
+                '.owpwwwnnwwwpwo.',
+                '..wwwwmwwmwwww..',
+                '...wwwwmmwwww...',
+                '....rrryyrrr....'],
+            body: {
+                sit: [
+                    '...oowwwwwwoo.oo',
+                    '..ooowwwwwwoooo.',
+                    '..ooowwwwwwooo..',
+                    '..oooowwwwoooo..',
+                    '...www....www...'],
+                walkA: [
+                    '...oowwwwwwoo.oo',
+                    '..ooowwwwwwoooo.',
+                    '..ooowwwwwwooo..',
+                    '..oooowwwwoooo..',
+                    '..www.....www...'],
+                walkB: [
+                    '...oowwwwwwoo.oo',
+                    '..ooowwwwwwoooo.',
+                    '..ooowwwwwwooo..',
+                    '..oooowwwwoooo..',
+                    '...www.....www..'],
+                jump: [
+                    '...oowwwwwwoo.oo',
+                    '..ooowwwwwwoooo.',
+                    '..ooowwwwwwooo..',
+                    '..oo.......oo...',
+                    '.ww.........ww..']
+            },
+            face: {
+                blink: [[5, 4, 'o'], [5, 5, 'o'], [5, 10, 'o'], [5, 11, 'o'], [6, 4, 'm'], [6, 5, 'm'], [6, 10, 'm'], [6, 11, 'm']],
+                happy: [[5, 4, 'm'], [5, 5, 'o'], [6, 4, 'o'], [6, 5, 'm'], [6, 3, 'm'], [5, 10, 'o'], [5, 11, 'm'], [6, 10, 'm'], [6, 11, 'o'], [6, 12, 'm'], [9, 7, 't'], [9, 8, 't']],
+                oops: [[5, 4, 'm'], [5, 5, 'o'], [6, 4, 'o'], [6, 5, 'm'], [7, 4, 'm'], [5, 11, 'm'], [5, 10, 'o'], [6, 11, 'o'], [6, 10, 'm'], [7, 11, 'm']]
+            },
+            backSwap: 'ehnpmtw', backMarks: [],
+            wag: [[11, 15, '.'], [12, 15, 'o']],
+            pant: [[9, 7, 't'], [9, 8, 't'], [10, 7, 't'], [10, 8, 't']]
         },
         // 개구리: 큰 눈·볼터치·연두 배. 꼬리가 없어 보는 방향으로 뒤집지 않는다. 좌우로 콩콩 뛰어다니고 높이 뛴다
         frog: {
@@ -312,6 +362,8 @@
             ['hop', 1, 'io', 10, 2, { sx: 0 }], ['land', .4, 'snap'], ['happy', .8, 'back'], ['happy', .4, 'hold']]
     ];
     CHARS.dog.one = { Enter: [['chase', 1.4, 'io', 0, 2], ['sit', .4, 'io', 0, 0, { sx: null }]], Backspace: ONE.Backspace, bow: ONE.bow };   // Enter: 꼬리 쫓아 두 바퀴
+    CHARS.perkyDog.R = CHARS.dog.R;
+    CHARS.perkyDog.one = CHARS.dog.one;
 
     var EASE = {
         lin: function (t) { return t; },

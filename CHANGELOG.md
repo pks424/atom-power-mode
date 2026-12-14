@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.15.0
+
+- The `dog` is redrawn to look cuter: a big round head with floppy cream ears, two-by-two eyes with a sparkle, rosy cheeks and a small closed smile. It only sticks its tongue out when it pants or is happy, instead of all the time. Its size and moves are the same.
+- New combo character `perkyDog`: an orange dog with pricked ears, a white muzzle and a blue collar. It plays like the dog.
+
 ## 1.14.0
 
 - Two more combo characters for `atomPowerMode.combo.character`: `dog` trots from side to side wagging its tail, chases its tail in circles and jumps; `frog` hops about and leaps high, turning in the air as the combo grows. Enter makes the dog spin around twice and the frog jump high; Backspace and the milestone bow work as for the cats.
