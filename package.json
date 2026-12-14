@@ -200,8 +200,8 @@
                 },
                 "atomPowerMode.particleShape": {
                     "type": "string",
-                    "enum": ["square", "star", "heart", "char", "image"],
-                    "enumDescriptions": ["%config.particleShape.square%", "%config.particleShape.star%", "%config.particleShape.heart%", "%config.particleShape.char%", "%config.particleShape.image%"],
+                    "enum": ["square", "star", "heart", "char", "image", "sakura", "daisy", "snow", "maple"],
+                    "enumDescriptions": ["%config.particleShape.square%", "%config.particleShape.star%", "%config.particleShape.heart%", "%config.particleShape.char%", "%config.particleShape.image%", "%config.particleShape.sakura%", "%config.particleShape.daisy%", "%config.particleShape.snow%", "%config.particleShape.maple%"],
                     "default": "square",
                     "order": 14,
                     "description": "%config.particleShape%"

@@ -15,7 +15,7 @@
         maxParticles: num(userCfg.maxParticles, 500),
         colorMode: userCfg.colorMode === 'syntax' ? 'syntax' : 'rainbow',
         keyEffects: bool(userCfg.keyEffects, true),
-        particleShape: /^(square|star|heart|char|image)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
+        particleShape: /^(square|star|heart|char|image|sakura|daisy|snow|maple)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
         shake: {
             enabled: bool(userCfg.shake && userCfg.shake.enabled, true),
             intensity: num(userCfg.shake && userCfg.shake.intensity, 3),
@@ -84,9 +84,147 @@
         return null; // 사각형
     }
 
+    // ---------- 그림 효과(particleShape=sakura·daisy·snow·maple) ----------
+    // 효과마다 고유한 색·움직임으로 캔버스에 직접 그린다(colorMode 는 안 씀).
+    // make: 키 하나(big=false)·Enter(big=true)에 낼 입자들, draw: 한 프레임 움직이고 그리기.
+    // 크기는 particleSize 를 배율로 쓴다(4 일 때 1배).
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function fxScale() { return cfg.particleSize / 4; }
+
+    var EFFECTS = {
+        // 끝이 살짝 갈라진 분홍 벚꽃잎이 뒤집히며 팔랑팔랑 흩날림
+        sakura: {
+            make: function (x, y, big) {
+                var out = [], n = big ? 16 : 2;
+                for (var i = 0; i < n; i++) out.push({ x: x, y: y, vx: rnd(-1.6, 1.6), vy: rnd(-2.6, -1), s: rnd(6, 9),
+                    rot: rnd(0, 6), vrot: rnd(-0.08, 0.08), ph: rnd(0, 6), g: 0.045, decay: 0.98 });
+                return out;
+            },
+            draw: function (p) {
+                p.ph += 0.1; p.x += Math.sin(p.ph) * 0.9; p.rot += p.vrot;
+                if (p.vy > 1.1) p.vy = 1.1;
+                var k = p.s;
+                ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+                ctx.scale(0.35 + 0.65 * Math.abs(Math.sin(p.ph * 0.7)), 1); // 뒤집히는 느낌
+                var g = ctx.createLinearGradient(0, 0, 0, -k);
+                g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#ffd3e2'); g.addColorStop(1, '#ff9fc0');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(-k * 0.7, -k * 0.3, -k * 0.55, -k, -k * 0.18, -k);
+                ctx.lineTo(0, -k * 0.8); // 꽃잎 끝 갈라진 홈
+                ctx.lineTo(k * 0.18, -k);
+                ctx.bezierCurveTo(k * 0.55, -k, k * 0.7, -k * 0.3, 0, 0);
+                ctx.fill();
+            }
+        },
+        // 하얀 꽃잎 여러 장에 노란 중심인 데이지가 톡 튀어 나와 빙글 돌며 피어남
+        daisy: {
+            make: function (x, y, big) {
+                var out = [], n = big ? 8 : 1;
+                for (var i = 0; i < n; i++) out.push({ x: x, y: y, vx: rnd(-1.6, 1.6), vy: rnd(-3.2, -1.5), s: 1, ts: rnd(9, 14),
+                    np: Math.floor(rnd(16, 21)), rot: rnd(0, 6), vrot: rnd(-0.06, 0.06), g: 0.08, decay: 0.972 });
+                return out;
+            },
+            draw: function (p) {
+                if (p.s < p.ts) p.s += (p.ts - p.s) * 0.25; // 피어나며 커짐
+                p.rot += p.vrot;
+                ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+                ctx.fillStyle = '#ffffff'; ctx.strokeStyle = 'rgba(170,180,200,0.7)'; ctx.lineWidth = 0.6;
+                for (var f = 0; f < p.np; f++) {
+                    ctx.rotate(Math.PI * 2 / p.np);
+                    ctx.beginPath(); ctx.ellipse(0, -p.s * 0.62, p.s * 0.14, p.s * 0.42, 0, 0, 7);
+                    ctx.fill(); ctx.stroke();
+                }
+                var g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.s * 0.3);
+                g.addColorStop(0, '#ffc21a'); g.addColorStop(0.75, '#f5a300'); g.addColorStop(1, '#d98400');
+                ctx.fillStyle = g;
+                ctx.beginPath(); ctx.arc(0, 0, p.s * 0.3, 0, 7); ctx.fill();
+            }
+        },
+        // 육각 눈송이가 살랑살랑 흔들리며 천천히 내려옴
+        snow: {
+            make: function (x, y, big) {
+                var out = [], n = big ? 12 : 2;
+                for (var i = 0; i < n; i++) out.push({ x: x + rnd(-8, 8), y: y - 4, vx: rnd(-0.6, 0.6), vy: rnd(-1.8, -0.6), s: rnd(4, 8),
+                    rot: rnd(0, 1), vrot: rnd(-0.03, 0.03), ph: rnd(0, 6), g: 0.04, decay: 0.982 });
+                return out;
+            },
+            draw: function (p) {
+                p.ph += 0.06; p.x += Math.sin(p.ph) * 0.6; p.rot += p.vrot;
+                if (p.vy > 0.9) p.vy = 0.9;
+                ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+                ctx.strokeStyle = '#e8f4ff'; ctx.lineWidth = 1.3; ctx.shadowColor = '#bfe3ff'; ctx.shadowBlur = 4;
+                ctx.beginPath();
+                for (var b = 0; b < 6; b++) { // 가지 6개, 가지마다 잔가지 둘
+                    ctx.rotate(Math.PI / 3);
+                    ctx.moveTo(0, 0); ctx.lineTo(0, -p.s);
+                    ctx.moveTo(0, -p.s * 0.55); ctx.lineTo(p.s * 0.25, -p.s * 0.8);
+                    ctx.moveTo(0, -p.s * 0.55); ctx.lineTo(-p.s * 0.25, -p.s * 0.8);
+                }
+                ctx.stroke();
+            }
+        },
+        // 빨강·주황·노랑 단풍잎이 빙글빙글 돌며 떨어짐
+        maple: {
+            make: function (x, y, big) {
+                var out = [], n = big ? 10 : 1;
+                for (var i = 0; i < n; i++) out.push({ x: x, y: y, vx: rnd(-1.4, 1.4), vy: rnd(-2.6, -1.2), s: rnd(7, 11),
+                    rot: rnd(0, 6), vrot: rnd(-0.1, 0.1), ph: rnd(0, 6), g: 0.05, decay: 0.982,
+                    c: 'hsl(' + rnd(0, 45) + ',90%,' + rnd(50, 60) + '%)' });
+                return out;
+            },
+            draw: function (p) {
+                p.ph += 0.07; p.x += Math.sin(p.ph) * 0.7; p.rot += p.vrot;
+                if (p.vy > 1.3) p.vy = 1.3;
+                var m = p.s, pts = MAPLE;
+                ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+                ctx.scale(1, 0.6 + 0.4 * Math.abs(Math.cos(p.ph)));
+                ctx.fillStyle = p.c;
+                ctx.beginPath();
+                ctx.moveTo(pts[0][0] * m, pts[0][1] * m);
+                for (var q = 1; q < pts.length; q++) ctx.lineTo(pts[q][0] * m, pts[q][1] * m);
+                ctx.closePath(); ctx.fill();
+                ctx.strokeStyle = 'rgba(80,20,0,0.5)'; ctx.lineWidth = 0.7; // 잎맥(꼭지까지)
+                ctx.beginPath(); ctx.moveTo(0, m * 0.95); ctx.lineTo(0, -m * 0.7); ctx.stroke();
+            }
+        }
+    };
+    // 단풍잎 윤곽(크기 1 기준, 위가 잎 끝)
+    var MAPLE = [[0, -1], [0.18, -0.55], [0.45, -0.72], [0.38, -0.3], [0.95, -0.42], [0.7, -0.05], [0.85, 0.1],
+        [0.35, 0.22], [0.4, 0.5], [0.05, 0.3], [0, 0.75], [-0.05, 0.3], [-0.4, 0.5], [-0.35, 0.22],
+        [-0.85, 0.1], [-0.7, -0.05], [-0.95, -0.42], [-0.38, -0.3], [-0.45, -0.72], [-0.18, -0.55]];
+
+    // 효과 입자를 만든다. 크기 배율을 입히고 maxParticles 를 넘으면 오래된 것부터 버린다
+    function spawnEffect(fx, x, y, big) {
+        var k = fxScale();
+        fx.make(x, y, big).forEach(function (p) {
+            if (particles.length >= cfg.maxParticles) particles.shift();
+            p.fx = fx; p.alpha = 1; p.s *= k; if (p.ts) p.ts *= k;
+            particles.push(p);
+        });
+        if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    // 효과 입자 한 프레임: 공통 이동·흐려짐 뒤 효과별 draw. 다 흐려졌거나 화면 아래로 나가면 false
+    function stepEffect(p) {
+        if (p.g) p.vy += p.g;
+        p.x += p.vx; p.y += p.vy;
+        p.alpha *= p.decay;
+        if (p.alpha < 0.03 || p.y > canvas.height + 20) return false;
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        p.fx.draw(p);
+        ctx.restore();
+        return true;
+    }
+
     // color: 색 문자열 또는 파티클마다 색을 돌려주는 함수, ch: 친 글자(없으면 null)
     // mode: 'firework'(Enter, 위로 크게 터짐) · 'implode'(Backspace, 캐럿으로 빨려 듦) · 없으면 보통
     function spawn(x, y, color, ch, mode) {
+        // 그림 효과는 따로 그린다. Backspace(implode)는 지금처럼 사각형이 캐럿으로 빨려 든다
+        var fx = EFFECTS[cfg.particleShape];
+        if (fx && mode !== 'implode') return spawnEffect(fx, x, y, mode === 'firework');
         var glyph = glyphFor(ch);
         var isImg = glyph === 'IMG';
         var base = cfg.particleCount * (mode === 'firework' ? 3 : 1);
@@ -136,6 +274,10 @@
         ctx.textBaseline = 'middle';
         for (var i = particles.length - 1; i >= 0; i--) {
             var p = particles[i];
+            if (p.fx) {
+                if (!stepEffect(p)) particles.splice(i, 1);
+                continue;
+            }
             if (!p.noGravity) p.vy += cfg.gravity;
             p.x += p.vx;
             p.y += p.vy;
