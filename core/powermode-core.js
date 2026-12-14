@@ -32,9 +32,9 @@
             exclamationLanguage: userCfg.combo && userCfg.combo.exclamationLanguage,
             exclamationStyle: userCfg.combo && userCfg.combo.exclamationStyle,
             milestoneEffect: /^(full|subtle|off)$/.test(userCfg.combo && userCfg.combo.milestoneEffect) ? userCfg.combo.milestoneEffect : 'subtle',
-            // character 면 큰 숫자 자리에 도트 고양이(core/character.js)를 그리고 숫자는 발밑에 작게
+            // character 면 큰 숫자 자리에 도트 캐릭터(core/character.js)를 그리고 숫자는 발밑에 작게
             display: userCfg.combo && userCfg.combo.display === 'character' ? 'character' : 'number',
-            character: userCfg.combo && userCfg.combo.character === 'chubbyCat' ? 'chubbyCat' : 'cat'
+            character: /^(cat|chubbyCat|dog|frog)$/.test(userCfg.combo && userCfg.combo.character) ? userCfg.combo.character : 'cat'
         }
     };
     function num(v, d) { return typeof v === 'number' && isFinite(v) ? v : d; }
@@ -559,8 +559,9 @@
     var combo = 0;
     var comboResetTimer = null;
     var comboWrap = null, comboNumEl = null, comboBarEl = null;
-    // 캐릭터 모드: pet 은 고양이, comboInfoEl 은 콤보가 끝나면 숨길 숫자 줄(고양이는 남아 존다). 숫자 모드는 둘 다 comboWrap 전체
-    var pet = null, comboInfoEl = null;
+    // 캐릭터 모드: pet 은 캐릭터, comboInfoEl 은 콤보가 끝나면 숨길 숫자 줄(캐릭터는 남아 존다). 숫자 모드는 둘 다 comboWrap 전체
+    // 캐릭터는 에디터 창마다 한 마리(pets: 창별 콤보 요소 묶음)이고, 위 변수들은 지금 입력하는 창의 것을 가리킨다
+    var pet = null, comboInfoEl = null, pets = [];
     // 콤보 감탄사: 말투(combo.exclamationStyle) × 언어(combo.exclamationLanguage) 로 고르고, mixed 는 그 말투의 네 언어를 섞는다
     // 문구 목록은 core/exclamations.json 에 있고 확장이 window.__APM_EXCLAMATIONS 로 넘겨준다(고르기 명령과 같은 목록)
     var EXCLAMATION_SETS = window.__APM_EXCLAMATIONS || { hype: { en: ['Super!'] } };
@@ -575,46 +576,63 @@
         return 'hsl(' + hue + ',85%,60%)';
     }
 
+    // 콤보 요소 한 벌(숫자 또는 캐릭터 + 작은 숫자 줄)을 만들어 지금 것으로 삼는다
+    function makeComboEl() {
+        pet = null;
+        comboWrap = document.createElement('div');
+        comboWrap.className = 'atom-power-mode-combo';
+        comboWrap.style.cssText =
+            'position:absolute;top:44px;right:24px;z-index:2147483647;' +
+            'pointer-events:none;text-align:right;user-select:none;' +
+            'font-family:Consolas,\'Segoe UI\',monospace;';
+        var label = document.createElement('div');
+        label.textContent = 'COMBO';
+        label.style.cssText = 'font-size:11px;letter-spacing:4px;opacity:.65;color:#fff;';
+        comboNumEl = document.createElement('div');
+        comboNumEl.style.cssText = 'font-size:52px;font-weight:900;line-height:1;';
+        var barWrap = document.createElement('div');
+        barWrap.style.cssText = 'width:110px;height:3px;margin-top:6px;margin-left:auto;' +
+            'background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden;';
+        comboBarEl = document.createElement('div');
+        comboBarEl.style.cssText = 'height:100%;width:100%;';
+        barWrap.appendChild(comboBarEl);
+        if (cfg.combo.display === 'character' && window.__APM_PET) {
+            pet = window.__APM_PET.create(cfg.combo.character, cfg.combo.timeout > 0 ? cfg.combo.timeout : 10);
+            comboWrap.style.top = '34px';
+            comboWrap.style.right = '10px';
+            comboWrap.style.textAlign = 'center';
+            comboNumEl.style.cssText = 'display:inline-block;font-size:14px;font-weight:900;';
+            label.style.cssText = 'display:inline-block;font-size:9px;letter-spacing:2px;opacity:.6;color:#fff;margin-left:3px;';
+            barWrap.style.cssText = 'width:60px;height:2px;margin:3px auto 0;background:rgba(255,255,255,.15);overflow:hidden;';
+            comboInfoEl = document.createElement('div');
+            comboInfoEl.appendChild(comboNumEl);
+            comboInfoEl.appendChild(label);
+            comboInfoEl.appendChild(barWrap);
+            comboWrap.appendChild(pet.canvas);
+            comboWrap.appendChild(comboInfoEl);
+        } else {
+            comboWrap.appendChild(label);
+            comboWrap.appendChild(comboNumEl);
+            comboWrap.appendChild(barWrap);
+            comboInfoEl = comboWrap;
+        }
+        return { wrap: comboWrap, num: comboNumEl, bar: comboBarEl, info: comboInfoEl, pet: pet };
+    }
+    function useComboEl(s) { comboWrap = s.wrap; comboNumEl = s.num; comboBarEl = s.bar; comboInfoEl = s.info; pet = s.pet; }
+
     function ensureComboEl(editorNode) {
         var group = host.comboParent(editorNode);
-        if (!comboWrap) {
-            comboWrap = document.createElement('div');
-            comboWrap.id = 'atom-power-mode-combo';
-            comboWrap.style.cssText =
-                'position:absolute;top:44px;right:24px;z-index:2147483647;' +
-                'pointer-events:none;text-align:right;user-select:none;' +
-                'font-family:Consolas,\'Segoe UI\',monospace;';
-            var label = document.createElement('div');
-            label.textContent = 'COMBO';
-            label.style.cssText = 'font-size:11px;letter-spacing:4px;opacity:.65;color:#fff;';
-            comboNumEl = document.createElement('div');
-            comboNumEl.style.cssText = 'font-size:52px;font-weight:900;line-height:1;';
-            var barWrap = document.createElement('div');
-            barWrap.style.cssText = 'width:110px;height:3px;margin-top:6px;margin-left:auto;' +
-                'background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden;';
-            comboBarEl = document.createElement('div');
-            comboBarEl.style.cssText = 'height:100%;width:100%;';
-            barWrap.appendChild(comboBarEl);
-            if (cfg.combo.display === 'character' && window.__APM_PET) {
-                pet = window.__APM_PET.create(cfg.combo.character, cfg.combo.timeout > 0 ? cfg.combo.timeout : 10);
-                comboWrap.style.top = '34px';
-                comboWrap.style.right = '10px';
-                comboWrap.style.textAlign = 'center';
-                comboNumEl.style.cssText = 'display:inline-block;font-size:14px;font-weight:900;';
-                label.style.cssText = 'display:inline-block;font-size:9px;letter-spacing:2px;opacity:.6;color:#fff;margin-left:3px;';
-                barWrap.style.cssText = 'width:60px;height:2px;margin:3px auto 0;background:rgba(255,255,255,.15);overflow:hidden;';
-                comboInfoEl = document.createElement('div');
-                comboInfoEl.appendChild(comboNumEl);
-                comboInfoEl.appendChild(label);
-                comboInfoEl.appendChild(barWrap);
-                comboWrap.appendChild(pet.canvas);
-                comboWrap.appendChild(comboInfoEl);
-            } else {
-                comboWrap.appendChild(label);
-                comboWrap.appendChild(comboNumEl);
-                comboWrap.appendChild(barWrap);
-                comboInfoEl = comboWrap;
-            }
+        if (cfg.combo.display !== 'character' || !window.__APM_PET) {   // 숫자 모드: 숫자 하나가 입력하는 창을 따라다닌다
+            if (!comboWrap) makeComboEl();
+        } else {
+            // 캐릭터 모드: 에디터 창마다 한 마리. 빠른 열기·명령 팔레트처럼 어느 창에도 속하지 않는 입력칸은 지금 활성인 창의 캐릭터가 받는다
+            if (group === document.body) group = document.querySelector('.editor-group-container.active') || group;
+            pets = pets.filter(function (s) { return s.wrap.isConnected; });   // 닫힌 창의 캐릭터는 버린다
+            var s = null;
+            pets.forEach(function (p) { if (p.wrap.parentNode === group) s = p; });
+            if (!s) { s = makeComboEl(); pets.push(s); }
+            if (comboInfoEl && comboInfoEl !== s.info) comboInfoEl.style.display = 'none';   // 숫자 줄은 지금 입력하는 창에만
+            useComboEl(s);
         }
         if (comboWrap.parentNode !== group) group.appendChild(comboWrap);
         comboWrap.style.position = group === document.body ? 'fixed' : 'absolute';
@@ -656,13 +674,17 @@
         }
     }
 
-    // 고양이는 입력 포커스가 있는 쪽 한 마리만 보인다. 편집기 쪽과 Claude 패널(별도 웹뷰)은 콤보를 따로 세고
-    // 서로를 모르므로, 각자 포커스로 판단한다: 편집기 쪽은 포커스가 웹뷰(iframe)로 가면, 웹뷰는 포커스를 잃으면 숨긴다
+    // 편집기 쪽 캐릭터(창마다 한 마리)와 Claude 패널(별도 웹뷰)의 캐릭터는 콤보를 따로 세고 서로를 모르므로, 겹치지 않게 포커스로 판단한다.
+    // 웹뷰는 포커스를 잃으면 숨는다. 편집기 쪽은 포커스가 웹뷰(iframe)로 가면 그 웹뷰와 겹치는 창의 캐릭터만 숨는다(Claude 를 에디터 탭으로 연 창)
     function petFollowFocus() {
         if (!pet || !comboWrap) return;
-        var away = isClaude ? !document.hasFocus()
-            : !!(document.activeElement && document.activeElement.tagName === 'IFRAME');
-        comboWrap.style.visibility = away ? 'hidden' : '';
+        if (isClaude) { comboWrap.style.visibility = document.hasFocus() ? '' : 'hidden'; return; }
+        var a = document.activeElement, f = a && a.tagName === 'IFRAME' ? a.getBoundingClientRect() : null;
+        pets.forEach(function (s) {
+            var r = s.wrap.getBoundingClientRect();
+            var hit = f && r.left < f.right && r.right > f.left && r.top < f.bottom && r.bottom > f.top;
+            s.wrap.style.visibility = hit ? 'hidden' : '';
+        });
     }
     window.addEventListener('blur', function () { setTimeout(petFollowFocus, 0); });
     window.addEventListener('focus', petFollowFocus);
