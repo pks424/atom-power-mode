@@ -15,7 +15,7 @@
         maxParticles: num(userCfg.maxParticles, 500),
         colorMode: userCfg.colorMode === 'syntax' ? 'syntax' : 'rainbow',
         keyEffects: bool(userCfg.keyEffects, true),
-        particleShape: /^(square|star|heart|char|image|sakura|daisy|snow|maple)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
+        particleShape: /^(square|star|heart|char|image|sakura|daisy|snow|twinkle|smoke|firefly|meteor)$/.test(userCfg.particleShape) ? userCfg.particleShape : 'square',
         shake: {
             enabled: bool(userCfg.shake && userCfg.shake.enabled, true),
             intensity: num(userCfg.shake && userCfg.shake.intensity, 3),
@@ -84,7 +84,7 @@
         return null; // 사각형
     }
 
-    // ---------- 그림 효과(particleShape=sakura·daisy·snow·maple) ----------
+    // ---------- 그림 효과(particleShape=sakura·daisy·snow·twinkle·smoke·firefly·meteor) ----------
     // 효과마다 고유한 색·움직임으로 캔버스에 직접 그린다(colorMode 는 안 씀).
     // make: 키 하나(big=false)·Enter(big=true)에 낼 입자들, draw: 한 프레임 움직이고 그리기.
     // 크기는 particleSize 를 배율로 쓴다(4 일 때 1배).
@@ -165,45 +165,135 @@
                 ctx.stroke();
             }
         },
-        // 빨강·주황·노랑 단풍잎이 빙글빙글 돌며 떨어짐
-        maple: {
+        // 작은 4각 별빛이 반짝반짝 깜빡이며 천천히 흩날림
+        twinkle: {
             make: function (x, y, big) {
-                var out = [], n = big ? 10 : 1;
-                for (var i = 0; i < n; i++) out.push({ x: x, y: y, vx: rnd(-1.4, 1.4), vy: rnd(-2.6, -1.2), s: rnd(7, 11),
-                    rot: rnd(0, 6), vrot: rnd(-0.1, 0.1), ph: rnd(0, 6), g: 0.05, decay: 0.982,
-                    c: 'hsl(' + rnd(0, 45) + ',90%,' + rnd(50, 60) + '%)' });
+                var out = [], n = big ? 25 : 6;
+                for (var i = 0; i < n; i++) out.push({ x: x + rnd(-6, 6), y: y + rnd(-6, 6), vx: rnd(-1, 1), vy: rnd(-1.6, -0.3), s: rnd(2, 4.5),
+                    ph: rnd(0, 6), decay: 0.965, c: 'hsl(' + rnd(40, 60) + ',100%,85%)' });
                 return out;
             },
             draw: function (p) {
-                p.ph += 0.07; p.x += Math.sin(p.ph) * 0.7; p.rot += p.vrot;
-                if (p.vy > 1.3) p.vy = 1.3;
-                var m = p.s, pts = MAPLE;
-                ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-                ctx.scale(1, 0.6 + 0.4 * Math.abs(Math.cos(p.ph)));
-                ctx.fillStyle = p.c;
+                p.ph += 0.35;
+                ctx.globalAlpha = p.alpha * (0.45 + 0.55 * Math.abs(Math.sin(p.ph))); // 깜빡임
+                ctx.fillStyle = p.c; ctx.shadowColor = p.c; ctx.shadowBlur = 6;
+                var s = p.s;
+                ctx.translate(p.x, p.y);
                 ctx.beginPath();
-                ctx.moveTo(pts[0][0] * m, pts[0][1] * m);
-                for (var q = 1; q < pts.length; q++) ctx.lineTo(pts[q][0] * m, pts[q][1] * m);
-                ctx.closePath(); ctx.fill();
-                ctx.strokeStyle = 'rgba(80,20,0,0.5)'; ctx.lineWidth = 0.7; // 잎맥(꼭지까지)
-                ctx.beginPath(); ctx.moveTo(0, m * 0.95); ctx.lineTo(0, -m * 0.7); ctx.stroke();
+                ctx.moveTo(0, -s * 1.6); ctx.lineTo(s * 0.35, -s * 0.35); ctx.lineTo(s * 1.6, 0); ctx.lineTo(s * 0.35, s * 0.35);
+                ctx.lineTo(0, s * 1.6); ctx.lineTo(-s * 0.35, s * 0.35); ctx.lineTo(-s * 1.6, 0); ctx.lineTo(-s * 0.35, -s * 0.35);
+                ctx.fill();
+            }
+        },
+        // 네온 빛 몽글몽글한 연기가 피어올라 번지며 사라짐
+        smoke: {
+            make: function (x, y, big) {
+                var out = [], n = big ? 10 : 3;
+                for (var i = 0; i < n; i++) out.push({ x: x + rnd(-4, 4), y: y, vx: rnd(-0.5, 0.5), vy: rnd(-1.2, -0.5), s: rnd(5, 9), vs: 0.45,
+                    alpha: 0.55, decay: 0.95, c: 'hsl(' + Math.floor(rnd(0, 360)) + ',90%,62%)' });
+                return out;
+            },
+            draw: function (p) {
+                p.s += p.vs * fxScale(); // 번지며 커짐
+                ctx.globalCompositeOperation = 'lighter';
+                var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s);
+                g.addColorStop(0, p.c); g.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = g;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 7); ctx.fill();
+            }
+        },
+        // 연둣빛 반딧불이가 깜빡이며 이리저리 느릿느릿 날아다님
+        firefly: {
+            make: function (x, y, big) {
+                var out = [], n = big ? 12 : 2;
+                for (var i = 0; i < n; i++) out.push({ x: x + rnd(-6, 6), y: y + rnd(-6, 6), vx: rnd(-0.6, 0.6), vy: rnd(-0.8, 0.2), s: rnd(2, 3.2),
+                    ph: rnd(0, 6), decay: 0.99 });
+                return out;
+            },
+            draw: function (p) {
+                p.ph += 0.15;
+                p.vx += rnd(-0.08, 0.08); p.vy += rnd(-0.08, 0.07); // 이리저리 헤맴
+                p.vx *= 0.97; p.vy *= 0.97;
+                var on = 0.35 + 0.65 * Math.abs(Math.sin(p.ph * 0.6)), r = p.s * 4;
+                ctx.globalCompositeOperation = 'lighter';
+                var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+                g.addColorStop(0, 'rgba(230,255,140,' + on + ')');
+                g.addColorStop(0.3, 'rgba(170,240,60,' + on * 0.5 + ')');
+                g.addColorStop(1, 'rgba(120,200,0,0)');
+                ctx.fillStyle = g;
+                ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill();
+            }
+        },
+        // 친 자리 살짝 위에서 작은 별똥별이 사선으로 쪼르르 떨어짐.
+        // 방향은 늘 같고, 머리 모양(별·반짝이·동그라미·하트)·색·크기·꼬리 길이가 매번 다름
+        meteor: {
+            make: function (x, y, big) {
+                var out = [], n = big ? 3 : 1;
+                for (var i = 0; i < n; i++) {
+                    var a = rnd(2.25, 2.45), v = rnd(2.6, 3.6);
+                    out.push({ x: x + rnd(18, big ? 70 : 40), y: y - rnd(25, big ? 70 : 45), vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+                        s: rnd(2.6, 4.8), decay: rnd(0.94, 0.96), tr: [], tl: Math.floor(rnd(4, 11)),
+                        hd: pick(['star', 'star', 'twinkle', 'dot', 'heart']), rot: 0, spin: rnd(-0.2, 0.2),
+                        crumb: Math.random() < 0.5, c: pick(['#ffe9a8', '#ffc8dd', '#bde0fe', '#cdb4db', '#caffbf']) });
+                }
+                return out;
+            },
+            draw: function (p) {
+                p.tr.push([p.x, p.y]); if (p.tr.length > p.tl) p.tr.shift();
+                p.rot += p.spin;
+                ctx.lineCap = 'round'; ctx.strokeStyle = p.c;
+                for (var q = 1; q < p.tr.length; q++) { // 꼬리: 머리에 가까울수록 굵고 진함
+                    ctx.globalAlpha = p.alpha * 0.6 * q / p.tr.length;
+                    ctx.lineWidth = p.s * 0.5 * q / p.tr.length;
+                    ctx.beginPath(); ctx.moveTo(p.tr[q - 1][0], p.tr[q - 1][1]); ctx.lineTo(p.tr[q][0], p.tr[q][1]); ctx.stroke();
+                }
+                if (p.crumb && Math.random() < 0.25) addParticle({ fx: GLITTER, x: p.x, y: p.y, vx: rnd(-0.2, 0.2), vy: rnd(0, 0.3),
+                    g: 0.02, alpha: 0.8, ph: rnd(0, 6), decay: 0.93 });
+                ctx.globalAlpha = p.alpha; ctx.fillStyle = p.c;
+                ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+                ctx.beginPath();
+                var r = p.s;
+                if (p.hd === 'dot') ctx.arc(0, 0, r * 0.6, 0, 7);
+                else if (p.hd === 'heart') {
+                    ctx.moveTo(0, r * 0.7);
+                    ctx.bezierCurveTo(-r * 1.2, -r * 0.1, -r * 0.5, -r * 0.9, 0, -r * 0.3);
+                    ctx.bezierCurveTo(r * 0.5, -r * 0.9, r * 1.2, -r * 0.1, 0, r * 0.7);
+                } else { // 별(5각) 또는 반짝이(4각, 더 뾰족)
+                    var pts = p.hd === 'twinkle' ? 4 : 5, inr = p.hd === 'twinkle' ? 0.3 : 0.45;
+                    for (var k = 0; k < pts * 2; k++) {
+                        var rr = k % 2 ? r * inr : r, an = k * Math.PI / pts - Math.PI / 2;
+                        ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr);
+                    }
+                    ctx.closePath();
+                }
+                ctx.fill();
             }
         }
     };
-    // 단풍잎 윤곽(크기 1 기준, 위가 잎 끝)
-    var MAPLE = [[0, -1], [0.18, -0.55], [0.45, -0.72], [0.38, -0.3], [0.95, -0.42], [0.7, -0.05], [0.85, 0.1],
-        [0.35, 0.22], [0.4, 0.5], [0.05, 0.3], [0, 0.75], [-0.05, 0.3], [-0.4, 0.5], [-0.35, 0.22],
-        [-0.85, 0.1], [-0.7, -0.05], [-0.95, -0.42], [-0.38, -0.3], [-0.45, -0.72], [-0.18, -0.55]];
-
-    // 효과 입자를 만든다. 크기 배율을 입히고 maxParticles 를 넘으면 오래된 것부터 버린다
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    // 반짝이 가루(별똥별이 흘림): 고를 수 있는 효과는 아니다
+    var GLITTER = {
+        draw: function (p) {
+            p.ph += 0.5;
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.globalAlpha = p.alpha * (0.3 + 0.7 * Math.abs(Math.sin(p.ph)));
+            ctx.fillStyle = '#ffe08a';
+            ctx.fillRect(p.x - 1.1, p.y - 1.1, 2.2, 2.2);
+        }
+    };
+    // 효과 입자를 만든다. 크기 배율을 입힌다(alpha 를 안 정한 입자는 1 로 시작)
     function spawnEffect(fx, x, y, big) {
         var k = fxScale();
         fx.make(x, y, big).forEach(function (p) {
-            if (particles.length >= cfg.maxParticles) particles.shift();
-            p.fx = fx; p.alpha = 1; p.s *= k; if (p.ts) p.ts *= k;
-            particles.push(p);
+            p.fx = fx; if (p.alpha === undefined) p.alpha = 1; p.s *= k; if (p.ts) p.ts *= k;
+            addParticle(p);
         });
         if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+    // maxParticles 를 넘으면 오래된 것부터 버린다
+    function addParticle(p) {
+        if (particles.length >= cfg.maxParticles) particles.shift();
+        particles.push(p);
     }
 
     // 효과 입자 한 프레임: 공통 이동·흐려짐 뒤 효과별 draw. 다 흐려졌거나 화면 아래로 나가면 false

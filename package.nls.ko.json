@@ -46,6 +46,9 @@
     "config.particleShape.sakura": "벚꽃잎이 팔랑팔랑 흩날림",
     "config.particleShape.daisy": "하얀 데이지가 톡 튀어 나와 빙글 돌며 피어남",
     "config.particleShape.snow": "눈송이가 살랑살랑 천천히 내려옴",
-    "config.particleShape.maple": "빨강·노랑 단풍잎이 빙글빙글 돌며 떨어짐",
+    "config.particleShape.twinkle": "작은 별빛이 반짝반짝 깜빡이며 흩날림",
+    "config.particleShape.smoke": "네온빛 연기가 몽글몽글 피어올라 번지며 사라짐",
+    "config.particleShape.firefly": "연둣빛 반딧불이가 깜빡이며 느릿느릿 날아다님",
+    "config.particleShape.meteor": "작은 별똥별이 사선으로 쪼르르 떨어짐(별·하트 등 모양이 매번 다름)",
     "config.particleImage": "`particleShape` 가 `image` 일 때 튈 그림 파일 또는 그림 폴더의 전체 경로 (PNG·JPG·GIF·WebP·SVG, 한 장 1MB 이하, 배경이 투명한 PNG 권장). 폴더를 넣으면 파티클마다 폴더 안 그림 중 하나가 무작위로 튑니다(최대 20장, 합계 4MB). 예: `C:/Users/me/Pictures/frog.png` 또는 `C:/Users/me/Pictures/power`. 하나도 못 읽으면 사각형으로 튑니다."
 }
