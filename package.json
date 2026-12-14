@@ -200,8 +200,9 @@
                 },
                 "atomPowerMode.particleShape": {
                     "type": "string",
-                    "enum": ["square", "star", "heart", "image", "sakura", "daisy", "snow", "firefly", "meteor", "floatchar", "fireworks", "bubble", "dandelion"],
-                    "enumDescriptions": ["%config.particleShape.square%", "%config.particleShape.star%", "%config.particleShape.heart%", "%config.particleShape.image%", "%config.particleShape.sakura%", "%config.particleShape.daisy%", "%config.particleShape.snow%", "%config.particleShape.firefly%", "%config.particleShape.meteor%", "%config.particleShape.floatchar%", "%config.particleShape.fireworks%", "%config.particleShape.bubble%", "%config.particleShape.dandelion%"],
+                    "enum": ["square", "star", "heart", "sakura", "daisy", "snow", "dandelion", "firefly", "meteor", "fireworks", "bubble", "floatchar", "image"],
+                    "enumItemLabels": ["%config.particleShape.label.square%", "%config.particleShape.label.star%", "%config.particleShape.label.heart%", "%config.particleShape.label.sakura%", "%config.particleShape.label.daisy%", "%config.particleShape.label.snow%", "%config.particleShape.label.dandelion%", "%config.particleShape.label.firefly%", "%config.particleShape.label.meteor%", "%config.particleShape.label.fireworks%", "%config.particleShape.label.bubble%", "%config.particleShape.label.floatchar%", "%config.particleShape.label.image%"],
+                    "enumDescriptions": ["%config.particleShape.square%", "%config.particleShape.star%", "%config.particleShape.heart%", "%config.particleShape.sakura%", "%config.particleShape.daisy%", "%config.particleShape.snow%", "%config.particleShape.dandelion%", "%config.particleShape.firefly%", "%config.particleShape.meteor%", "%config.particleShape.fireworks%", "%config.particleShape.bubble%", "%config.particleShape.floatchar%", "%config.particleShape.image%"],
                     "default": "square",
                     "order": 14,
                     "description": "%config.particleShape%"

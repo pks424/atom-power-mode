@@ -51,5 +51,18 @@
     "config.particleShape.fireworks": "폭죽이 위로 슝 올라가 국화·버드나무·하트 모양으로 빵! 터짐",
     "config.particleShape.bubble": "무지갯빛 비눗방울이 둥실 떠올라 흔들리다가 톡 터짐",
     "config.particleShape.dandelion": "솜털 달린 민들레 홀씨가 바람에 살랑살랑 떠오름(Enter 는 후~ 한 무더기)",
+    "config.particleShape.label.square": "파티클 · 사각형 (기본)",
+    "config.particleShape.label.star": "파티클 · 별 ★",
+    "config.particleShape.label.heart": "파티클 · 하트 ♥",
+    "config.particleShape.label.sakura": "효과 · 벚꽃잎",
+    "config.particleShape.label.daisy": "효과 · 데이지",
+    "config.particleShape.label.snow": "효과 · 눈송이",
+    "config.particleShape.label.dandelion": "효과 · 민들레 홀씨",
+    "config.particleShape.label.firefly": "효과 · 반딧불이",
+    "config.particleShape.label.meteor": "효과 · 별똥별",
+    "config.particleShape.label.fireworks": "효과 · 불꽃놀이",
+    "config.particleShape.label.bubble": "효과 · 비눗방울",
+    "config.particleShape.label.floatchar": "효과 · 글자 떠오르기",
+    "config.particleShape.label.image": "그림 · 내 그림 (particleImage 경로 지정 필요)",
     "config.particleImage": "`particleShape` 가 `image` 일 때 튈 그림 파일 또는 그림 폴더의 전체 경로 (PNG·JPG·GIF·WebP·SVG, 한 장 1MB 이하, 배경이 투명한 PNG 권장). 폴더를 넣으면 파티클마다 폴더 안 그림 중 하나가 무작위로 튑니다(최대 20장, 합계 4MB). 예: `C:/Users/me/Pictures/frog.png` 또는 `C:/Users/me/Pictures/power`. 하나도 못 읽으면 사각형으로 튑니다."
 }

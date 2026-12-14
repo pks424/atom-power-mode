@@ -51,5 +51,18 @@
     "config.particleShape.fireworks": "A rocket shoots up and bursts as a chrysanthemum, a golden willow or a heart",
     "config.particleShape.bubble": "Rainbow soap bubbles float up, wobble and pop",
     "config.particleShape.dandelion": "Fluffy dandelion seeds drift up on the breeze (Enter blows a whole bunch)",
+    "config.particleShape.label.square": "Particle · Square (default)",
+    "config.particleShape.label.star": "Particle · Star ★",
+    "config.particleShape.label.heart": "Particle · Heart ♥",
+    "config.particleShape.label.sakura": "Effect · Cherry blossoms",
+    "config.particleShape.label.daisy": "Effect · Daisies",
+    "config.particleShape.label.snow": "Effect · Snowflakes",
+    "config.particleShape.label.dandelion": "Effect · Dandelion seeds",
+    "config.particleShape.label.firefly": "Effect · Fireflies",
+    "config.particleShape.label.meteor": "Effect · Shooting stars",
+    "config.particleShape.label.fireworks": "Effect · Fireworks",
+    "config.particleShape.label.bubble": "Effect · Soap bubbles",
+    "config.particleShape.label.floatchar": "Effect · Floating characters",
+    "config.particleShape.label.image": "Picture · Your picture (set particleImage)",
     "config.particleImage": "Full path of the picture, or of a folder of pictures, used when `particleShape` is `image` (PNG, JPG, GIF, WebP or SVG, up to 1 MB each; a transparent PNG looks best). With a folder, each particle picks one of its pictures at random (up to 20 pictures, 4 MB in all). Example: `C:/Users/me/Pictures/frog.png` or `C:/Users/me/Pictures/power`. If nothing can be read, squares are used."
 }
