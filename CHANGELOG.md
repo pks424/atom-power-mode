@@ -4,6 +4,7 @@
 
 - Screen shake waits until you are on a roll: no shake while you read or make small edits, then it starts gently at combo 30 and reaches the full `shake.intensity` at combo 100. New setting `atomPowerMode.shake.minCombo` (default 30); set it to `0` for the old behavior (shake on every keystroke). The SAVED! stamp follows the same rule.
 - New command **Atom Power Mode: Choose Effect (live preview)**: a list of all particle shapes and typing effects, and a panel beside it that types sample code with the highlighted one, using the same engine and your other settings. Enter saves the choice, Esc changes nothing. Your picture is previewed with the pictures set in `particleImage`.
+- After an update that adds a new setting, you no longer get a second "Reload Window" prompt after the restart. Right after **Restart Extensions**, a new setting's default was not available yet, so it was left out of the settings file and then filled in on the next start, which looked like a settings change. Missing values now fall back to the defaults in the extension manifest.
 
 ## 1.11.0
 

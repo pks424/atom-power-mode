@@ -76,8 +76,19 @@ function milestoneEffect(c) {
     return c.get('combo.milestoneEffect');
 }
 
-function buildConfig() {
+// 업데이트 뒤 「확장 재시작」 직후에는 새 판에 생긴 설정의 기본값이 아직 등록되지 않아 get() 이 undefined 를 준다.
+// 그대로 쓰면 설정 JSON 에서 그 값이 빠졌다가 다음 재시작에 채워져 「창 다시 로드」 안내가 한 번 더 뜨므로, package.json 기본값으로 메운다
+const CONFIG_DEFAULTS = require('./package.json').contributes.configuration.properties;
+function getConfig() {
     const c = vscode.workspace.getConfiguration('atomPowerMode');
+    return {
+        get: function (k) { const v = c.get(k); return v !== undefined ? v : (CONFIG_DEFAULTS['atomPowerMode.' + k] || {}).default; },
+        inspect: function (k) { return c.inspect(k); }
+    };
+}
+
+function buildConfig() {
+    const c = getConfig();
     skippedImages = [];
     return {
         particleCount: c.get('particleCount'),
