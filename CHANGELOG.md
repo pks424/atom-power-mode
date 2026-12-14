@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.13.0
+
+- New setting `atomPowerMode.combo.display`: `number` (default, the big combo count as before) or `character`, a pixel cat sitting where the count was, with the count small at its feet. While you type the cat plays in place, more lively as the combo grows: it grooms, stretches, curls up for a nap and pounces. Enter makes it pounce, Backspace startles it (a drop of sweat), and at 50, 100 … combos it bows and hearts pop out. When the combo ends it dozes off; once it has settled it is no longer redrawn, so it costs nothing while you read.
+- New setting `atomPowerMode.combo.character`: `cat` (slim, default) or `chubbyCat`.
+- The Claude Code panel keeps showing the number.
+
 ## 1.12.0
 
 - Screen shake waits until you are on a roll: no shake while you read or make small edits, then it starts gently at combo 30 and reaches the full `shake.intensity` at combo 100. New setting `atomPowerMode.shake.minCombo` (default 30); set it to `0` for the old behavior (shake on every keystroke). The SAVED! stamp follows the same rule.
