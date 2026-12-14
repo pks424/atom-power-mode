@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.1
+
+- Fixed two combo cats showing at once, one over the Claude Code panel. When you typed in a box such as Quick Open or Find and the focus moved to the panel right away, the editor side's cat was shown again by the keystroke it was still handling, after it had already been hidden for the focus change. A keystroke now checks the focus before it shows the cat.
+
 ## 1.13.0
 
 - New setting `atomPowerMode.combo.display`: `number` (default, the big combo count as before) or `character`, a pixel cat sitting where the count was, with the count small at its feet. While you type the cat plays in place, more lively as the combo grows: it grooms, stretches, curls up for a nap and pounces. Enter makes it pounce, Backspace startles it (a drop of sweat), and at 50, 100 … combos it bows and hearts pop out. When the combo ends it dozes off; once it has settled it is no longer redrawn, so it costs nothing while you read.

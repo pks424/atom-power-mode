@@ -631,6 +631,7 @@
         var color = comboColor();
         comboWrap.style.display = '';
         comboWrap.style.visibility = '';
+        petFollowFocus();   // 키 처리는 한 프레임 늦게 돈다: 그 사이 포커스가 다른 쪽으로 넘어갔으면 다시 숨긴다
         comboInfoEl.style.display = '';
         if (pet) pet.key(key, combo, cfg.combo.milestoneEffect !== 'off' && isMilestone(combo));
         comboNumEl.textContent = combo;
