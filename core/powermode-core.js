@@ -31,7 +31,10 @@
             exclamations: bool(userCfg.combo && userCfg.combo.exclamations, true),
             exclamationLanguage: userCfg.combo && userCfg.combo.exclamationLanguage,
             exclamationStyle: userCfg.combo && userCfg.combo.exclamationStyle,
-            milestoneEffect: /^(full|subtle|off)$/.test(userCfg.combo && userCfg.combo.milestoneEffect) ? userCfg.combo.milestoneEffect : 'subtle'
+            milestoneEffect: /^(full|subtle|off)$/.test(userCfg.combo && userCfg.combo.milestoneEffect) ? userCfg.combo.milestoneEffect : 'subtle',
+            // character 면 큰 숫자 자리에 도트 고양이(core/character.js)를 그리고 숫자는 발밑에 작게
+            display: userCfg.combo && userCfg.combo.display === 'character' ? 'character' : 'number',
+            character: userCfg.combo && userCfg.combo.character === 'chubbyCat' ? 'chubbyCat' : 'cat'
         }
     };
     function num(v, d) { return typeof v === 'number' && isFinite(v) ? v : d; }
@@ -556,6 +559,8 @@
     var combo = 0;
     var comboResetTimer = null;
     var comboWrap = null, comboNumEl = null, comboBarEl = null;
+    // 캐릭터 모드: pet 은 고양이, comboInfoEl 은 콤보가 끝나면 숨길 숫자 줄(고양이는 남아 존다). 숫자 모드는 둘 다 comboWrap 전체
+    var pet = null, comboInfoEl = null;
     // 콤보 감탄사: 말투(combo.exclamationStyle) × 언어(combo.exclamationLanguage) 로 고르고, mixed 는 그 말투의 네 언어를 섞는다
     // 문구 목록은 core/exclamations.json 에 있고 확장이 window.__APM_EXCLAMATIONS 로 넘겨준다(고르기 명령과 같은 목록)
     var EXCLAMATION_SETS = window.__APM_EXCLAMATIONS || { hype: { en: ['Super!'] } };
@@ -590,15 +595,33 @@
             comboBarEl = document.createElement('div');
             comboBarEl.style.cssText = 'height:100%;width:100%;';
             barWrap.appendChild(comboBarEl);
-            comboWrap.appendChild(label);
-            comboWrap.appendChild(comboNumEl);
-            comboWrap.appendChild(barWrap);
+            // Claude 웹뷰는 입력창이 좁아 캐릭터 없이 숫자만 쓴다
+            if (cfg.combo.display === 'character' && !isClaude && window.__APM_PET) {
+                pet = window.__APM_PET.create(cfg.combo.character, cfg.combo.timeout > 0 ? cfg.combo.timeout : 10);
+                comboWrap.style.top = '34px';
+                comboWrap.style.right = '10px';
+                comboWrap.style.textAlign = 'center';
+                comboNumEl.style.cssText = 'display:inline-block;font-size:14px;font-weight:900;';
+                label.style.cssText = 'display:inline-block;font-size:9px;letter-spacing:2px;opacity:.6;color:#fff;margin-left:3px;';
+                barWrap.style.cssText = 'width:60px;height:2px;margin:3px auto 0;background:rgba(255,255,255,.15);overflow:hidden;';
+                comboInfoEl = document.createElement('div');
+                comboInfoEl.appendChild(comboNumEl);
+                comboInfoEl.appendChild(label);
+                comboInfoEl.appendChild(barWrap);
+                comboWrap.appendChild(pet.canvas);
+                comboWrap.appendChild(comboInfoEl);
+            } else {
+                comboWrap.appendChild(label);
+                comboWrap.appendChild(comboNumEl);
+                comboWrap.appendChild(barWrap);
+                comboInfoEl = comboWrap;
+            }
         }
         if (comboWrap.parentNode !== group) group.appendChild(comboWrap);
         comboWrap.style.position = group === document.body ? 'fixed' : 'absolute';
     }
 
-    function bumpCombo(editorNode, rect) {
+    function bumpCombo(editorNode, rect, key) {
         combo++;
         if (cfg.combo.timeout > 0) {
             clearTimeout(comboResetTimer);
@@ -608,6 +631,8 @@
         ensureComboEl(editorNode);
         var color = comboColor();
         comboWrap.style.display = '';
+        comboInfoEl.style.display = '';
+        if (pet) pet.key(key, combo, cfg.combo.milestoneEffect !== 'off' && isMilestone(combo));
         comboNumEl.textContent = combo;
         comboNumEl.style.color = color;
         comboNumEl.style.textShadow = '0 0 12px ' + color;
@@ -699,7 +724,7 @@
 
     function resetCombo() {
         combo = 0;
-        if (comboWrap) comboWrap.style.display = 'none';
+        if (comboInfoEl) comboInfoEl.style.display = 'none';
     }
 
     function exclaim(rect, color) {
@@ -899,7 +924,7 @@
                 if (e.key === 'Process') ch = lastComposed;
                 host = h;
                 var rect = host.caret(editorNode);
-                bumpCombo(editorNode, rect);
+                bumpCombo(editorNode, rect, e.key);
                 if (combo >= cfg.combo.activationThreshold) {
                     burst(editorNode, ch, mode);
                     shake(editorNode);

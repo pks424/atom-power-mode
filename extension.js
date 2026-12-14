@@ -112,13 +112,18 @@ function buildConfig() {
             exclamations: c.get('combo.exclamations'),
             exclamationLanguage: c.get('combo.exclamationLanguage'),
             exclamationStyle: c.get('combo.exclamationStyle'),
-            milestoneEffect: milestoneEffect(c)
+            milestoneEffect: milestoneEffect(c),
+            display: c.get('combo.display'),
+            character: c.get('combo.character')
         }
     };
 }
 
+// 콤보 캐릭터(character.js)를 코어 앞에 붙인다: 캐릭터는 window.__APM_PET 만 남기고 코어가 불러 쓴다
 function readCore(ctx) {
-    return fs.readFileSync(path.join(ctx.extensionPath, 'core', 'powermode-core.js'), 'utf8');
+    return ['character.js', 'powermode-core.js'].map(function (f) {
+        return fs.readFileSync(path.join(ctx.extensionPath, 'core', f), 'utf8');
+    }).join('\n');
 }
 
 // Claude Code 웹뷰용: 설정을 스크립트 안에 넣는다(웹뷰는 웹뷰 다시 로드로 새 스크립트를 읽는다)
