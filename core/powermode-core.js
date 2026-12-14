@@ -649,8 +649,8 @@
         var color = comboColor();
         comboWrap.style.display = '';
         comboWrap.style.visibility = '';
-        petFollowFocus();   // 키 처리는 한 프레임 늦게 돈다: 그 사이 포커스가 다른 쪽으로 넘어갔으면 다시 숨긴다
         comboInfoEl.style.display = '';
+        petFollowFocus();   // 키 처리는 한 프레임 늦게 돈다: 그 사이 포커스가 다른 쪽으로 넘어갔으면 숫자 줄을 다시 숨긴다
         if (pet) pet.key(key, combo, cfg.combo.milestoneEffect !== 'off' && isMilestone(combo));
         comboNumEl.textContent = combo;
         comboNumEl.style.color = color;
@@ -674,21 +674,43 @@
         }
     }
 
-    // 편집기 쪽 캐릭터(창마다 한 마리)와 Claude 패널(별도 웹뷰)의 캐릭터는 콤보를 따로 세고 서로를 모르므로, 겹치지 않게 포커스로 판단한다.
-    // 웹뷰는 포커스를 잃으면 숨는다. 편집기 쪽은 포커스가 웹뷰(iframe)로 가면 그 웹뷰와 겹치는 창의 캐릭터만 숨는다(Claude 를 에디터 탭으로 연 창)
+    // 창마다 처음부터 조는 한 마리를 둔다(편집기는 에디터 창마다, Claude 패널은 패널에 하나). 지금 입력하는 창의 캐릭터는 그대로 둔다
+    function spawnPets() {
+        var cur = pets.filter(function (s) { return s.wrap === comboWrap; })[0];
+        pets = pets.filter(function (s) { return s.wrap.isConnected; });
+        var groups = isClaude ? [document.body] : [].slice.call(document.querySelectorAll('.editor-group-container'));
+        groups.forEach(function (g) {
+            if (pets.some(function (s) { return s.wrap.parentNode === g; })) return;
+            var s = makeComboEl();
+            pets.push(s);
+            s.info.style.display = 'none';
+            s.wrap.style.position = g === document.body ? 'fixed' : 'absolute';
+            g.appendChild(s.wrap);
+            s.pet.draw();
+        });
+        if (cur) useComboEl(cur);
+    }
+    // 편집기 쪽 캐릭터와 Claude 패널(별도 웹뷰)의 캐릭터는 콤보를 따로 세고 서로를 모른다.
+    // 캐릭터는 창마다 늘 보이고, 숫자 줄은 포커스가 있는 쪽에만 둔다. 편집기 쪽은 Claude 웹뷰가 보이는 자리와 겹치는 캐릭터만 숨긴다(Claude 를 에디터 탭으로 연 창)
     function petFollowFocus() {
-        if (!pet || !comboWrap) return;
-        if (isClaude) { comboWrap.style.visibility = document.hasFocus() ? '' : 'hidden'; return; }
-        var a = document.activeElement, f = a && a.tagName === 'IFRAME' ? a.getBoundingClientRect() : null;
+        if (!cfg.combo.enabled || cfg.combo.display !== 'character' || !window.__APM_PET || !document.body) return;
+        spawnPets();
+        if (isClaude) { if (!document.hasFocus() && comboInfoEl) comboInfoEl.style.display = 'none'; return; }
+        var a = document.activeElement;
+        if (a && a.tagName === 'IFRAME' && comboInfoEl) comboInfoEl.style.display = 'none';
+        // 가려진 웹뷰도 자리를 그대로 갖고 visibility 만 hidden 이다
+        var webviews = [].slice.call(document.querySelectorAll('iframe')).filter(function (f) { return /claude-code/i.test(f.src) && getComputedStyle(f).visibility === 'visible'; })
+            .map(function (f) { return f.getBoundingClientRect(); }).filter(function (f) { return f.width > 0 && f.height > 0; });
         pets.forEach(function (s) {
             var r = s.wrap.getBoundingClientRect();
-            var hit = f && r.left < f.right && r.right > f.left && r.top < f.bottom && r.bottom > f.top;
+            var hit = webviews.some(function (f) { return r.left < f.right && r.right > f.left && r.top < f.bottom && r.bottom > f.top; });
             s.wrap.style.visibility = hit ? 'hidden' : '';
         });
     }
     window.addEventListener('blur', function () { setTimeout(petFollowFocus, 0); });
     window.addEventListener('focus', petFollowFocus);
     document.addEventListener('focusin', petFollowFocus, true);
+    setTimeout(petFollowFocus, 2000);   // 시작하자마자 창마다 조는 캐릭터를 놓는다(포커스가 아직 안 왔어도)
 
     // ---------- 콤보 고비 연출: 50·100·200·500·1000, 그 뒤로 1000 단위 ----------
     function isMilestone(n) {
