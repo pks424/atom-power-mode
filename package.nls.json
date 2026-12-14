@@ -24,6 +24,7 @@
     "config.combo.character.dog": "Dog (round white puppy with floppy ears): trots from side to side, wags its tail and chases it",
     "config.combo.character.perkyDog": "Perky dog: an orange dog with pricked ears, plays like the dog",
     "config.combo.character.frog": "Frog: hops about and jumps high",
+    "config.combo.character.cuteFrog": "Soft frog: a pastel frog with sparkly dot eyes and rosy cheeks, plays like the frog",
     "config.combo.timeout": "Seconds until the combo resets. 0 = never.",
     "config.combo.activationThreshold": "Only show particles/shake at or above this combo count (0 = always).",
     "config.combo.exclamations": "Show an exclamation (Super!, Radical! ...) every 10 combos.",

@@ -34,7 +34,7 @@
             milestoneEffect: /^(full|subtle|off)$/.test(userCfg.combo && userCfg.combo.milestoneEffect) ? userCfg.combo.milestoneEffect : 'subtle',
             // character 면 큰 숫자 자리에 도트 캐릭터(core/character.js)를 그리고 숫자는 발밑에 작게
             display: userCfg.combo && userCfg.combo.display === 'character' ? 'character' : 'number',
-            character: /^(cat|chubbyCat|dog|perkyDog|frog)$/.test(userCfg.combo && userCfg.combo.character) ? userCfg.combo.character : 'cat'
+            character: /^(cat|chubbyCat|dog|perkyDog|frog|cuteFrog)$/.test(userCfg.combo && userCfg.combo.character) ? userCfg.combo.character : 'cat'
         }
     };
     function num(v, d) { return typeof v === 'number' && isFinite(v) ? v : d; }

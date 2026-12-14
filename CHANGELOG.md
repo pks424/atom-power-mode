@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.0
+
+- New combo character `cuteFrog`: a soft pastel frog with sparkly dot eyes, rosy cheeks, a small smile and a cream belly. It plays like the `frog`.
+
 ## 1.15.0
 
 - The `dog` is redrawn to look cuter: a big round head with floppy cream ears, two-by-two eyes with a sparkle, rosy cheeks and a small closed smile. It only sticks its tongue out when it pants or is happy, instead of all the time. Its size and moves are the same.

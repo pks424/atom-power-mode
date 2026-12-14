@@ -276,6 +276,42 @@
                     [5, 5, 'g'], [5, 12, 'g'], [6, 6, 'g'], [6, 7, 'g'], [6, 10, 'g'], [6, 11, 'g'], [5, 8, 'r'], [5, 9, 'r']]
             },
             backSwap: 'ewprbk', backMarks: [[4, 5, 'd'], [4, 12, 'd'], [5, 8, 'd'], [5, 9, 'd'], [8, 6, 'd'], [8, 11, 'd']]   // 등 무늬
+        },
+        // 말랑 개구리: 흰자 없는 까만 눈에 반짝이·볼터치·작은 미소·크림 배·몽글한 발. 안무는 개구리와 같다
+        cuteFrog: {
+            w: 18, gw: 50, ox: 25, bg: 'g', tail: 0, jump: 1.3, line: '#3f8a4d', sqRows: [1, 3],
+            pal: { g: '#86d98f', d: '#63bd70', b: '#fff4c8', e: '#2d2a33', h: '#ffffff', p: '#ffb3c4', m: '#4a3030', l: '#3fa34d', k: '#8a5a2b' },
+            head: [
+                '...ggg......ggg...',
+                '..ggggg....ggggg..',
+                '..gheeg....gheeg..',
+                '.ggeeeggggggeeegg.',
+                '.ggppggggggggppgg.',
+                '.ggggggmggmgggggg.',
+                '..ggggggmmgggggg..'],
+            body: {
+                sit: [
+                    '.gggggbbbbbbggggg.',
+                    'gggggbbbbbbbbggggg',
+                    'gggggbbbbbbbbggggg',
+                    'gggdgbbbbbbbbgdggg',
+                    '.ggggggbbbbgggggg.',
+                    '.gggg.gggggg.gggg.'],
+                jump: [
+                    '.gggggbbbbbbggggg.',
+                    'gggggbbbbbbbbggggg',
+                    '.ggggbbbbbbbbgggg.',
+                    '..gggbbbbbbbbggg..',
+                    '...gggggggggggg...',
+                    '..ggg........ggg..',
+                    '.ggg..........ggg.']
+            },
+            face: {
+                blink: [[2, 3, 'g'], [2, 4, 'g'], [2, 5, 'g'], [2, 12, 'g'], [2, 13, 'g'], [2, 14, 'g']],
+                happy: [[2, 3, 'g'], [2, 4, 'e'], [2, 5, 'g'], [3, 3, 'e'], [3, 4, 'g'], [3, 5, 'e'], [2, 12, 'g'], [2, 13, 'e'], [2, 14, 'g'], [3, 12, 'e'], [3, 13, 'g'], [3, 14, 'e']],
+                oops: [[2, 3, 'e'], [2, 5, 'h'], [2, 12, 'e'], [2, 14, 'h'], [5, 7, 'g'], [5, 10, 'g'], [5, 8, 'm'], [5, 9, 'm']]
+            },
+            backSwap: 'ehpmb', backMarks: []
         }
     };
 
@@ -342,6 +378,8 @@
             ['crouch', .3, 'snap'], ['hop', 1.1, 'io', 11, 2, { sx: 0 }], ['land', .5, 'snap'], ['happy', .8, 'back'], ['happy', .4, 'hold']]
     ];
     CHARS.frog.one = ONE;
+    CHARS.cuteFrog.R = CHARS.frog.R;
+    CHARS.cuteFrog.one = ONE;
 
     // 강아지: 빠른 발걸음으로 총총(한 걸음 b 박자, 1칸씩 통통), 앞으로 기울여 달린다
     function trot(from, to, stepW, b) {
