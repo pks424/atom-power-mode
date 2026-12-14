@@ -1,9 +1,10 @@
 {
-    "extension.description": "Atom activate-power-mode for VS Code: real canvas particles, screen shake and a combo counter. Combo milestones (subtle, full or off), exclamations in 4 languages and 3 tones (polite, hype, hip), 9 animated typing effects (cherry blossoms, daisies, snow, fireflies, shooting stars, floating characters, fireworks, soap bubbles, dandelion seeds), star/heart or your own pictures as particles (one file or a whole folder at random), Enter firework and Ctrl+S stamp. Setting changes apply with a window reload, no restart.",
+    "extension.description": "Atom activate-power-mode for VS Code: real canvas particles, a combo counter and screen shake that waits until you are on a roll. Combo milestones (subtle, full or off), exclamations in 4 languages and 3 tones (polite, hype, hip), 9 animated typing effects (cherry blossoms, daisies, snow, fireflies, shooting stars, floating characters, fireworks, soap bubbles, dandelion seeds) with a live preview, star/heart or your own pictures as particles (one file or a whole folder at random), Enter firework and Ctrl+S stamp. Setting changes apply with a window reload, no restart.",
     "command.enable": "Atom Power Mode: Enable",
     "command.disable": "Atom Power Mode: Disable",
     "command.reapply": "Atom Power Mode: Re-apply Injection",
     "command.chooseExclamations": "Atom Power Mode: Choose Exclamations",
+    "command.chooseEffect": "Atom Power Mode: Choose Effect (live preview)",
     "config.enabled": "Enable Power Mode (injects into the workbench). Turning it on or off asks you to restart VS Code.",
     "config.particleCount": "Particles per keystroke (±50% random). Picture particles always use 1 (3 on Enter).",
     "config.particleSize": "Base particle size (px).",

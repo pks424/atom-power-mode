@@ -60,6 +60,10 @@
             {
                 "command": "atomPowerMode.chooseExclamations",
                 "title": "%command.chooseExclamations%"
+            },
+            {
+                "command": "atomPowerMode.chooseEffect",
+                "title": "%command.chooseEffect%"
             }
         ],
         "configuration": {

@@ -17,7 +17,7 @@ Unlike decoration/GIF based power-mode extensions, this one draws on a **real ca
 - **Combo milestones**: at 50, 100, 200, 500 and every 1000 combos a "N COMBO!" pops up: small under the counter (default) or big in the middle with a screen-edge flash
 - **Exclamations in your language and tone**: English, Korean, Japanese, Chinese or all mixed, in a polite, hype or hip tone, picked with a preview by **Atom Power Mode: Choose Exclamations**
 - **Particle shapes**: squares, stars, hearts, or **your own pictures** (a frog, your cat ...): one file, or a folder picked at random
-- **Typing effects**: 9 animated effects instead of particles: cherry blossom petals, daisies, snowflakes, fireflies, little shooting stars, the typed character floating up, fireworks (chrysanthemum, willow or heart bursts), soap bubbles and dandelion seeds. Enter makes a bigger one, and Backspace pulls the same shapes into the cursor
+- **Typing effects**: 9 animated effects instead of particles: cherry blossom petals, daisies, snowflakes, fireflies, little shooting stars, the typed character floating up, fireworks (chrysanthemum, willow or heart bursts), soap bubbles and dandelion seeds. Enter makes a bigger one, and Backspace pulls the same shapes into the cursor. **Atom Power Mode: Choose Effect** previews each one live beside the list before you pick
 - **Per-key effects**: Enter shoots a firework, Backspace sucks particles in, Ctrl+S stamps SAVED!
 - **Settings apply with a window reload**: change a setting, press **Reload Window** in the prompt, no VS Code restart
 
@@ -53,6 +53,7 @@ Point it at a folder instead and each particle picks one of the pictures in it a
 | `Atom Power Mode: Disable` | Disable and remove the injection |
 | `Atom Power Mode: Re-apply Injection` | Force re-injection (e.g. after a VS Code update) |
 | `Atom Power Mode: Choose Exclamations` | Pick the exclamation language and tone with a preview |
+| `Atom Power Mode: Choose Effect (live preview)` | Pick the particle shape or typing effect; moving through the list types sample code in a panel beside it with that effect. Enter saves, Esc changes nothing |
 
 ## Settings (`atomPowerMode.*`)
 
@@ -76,7 +77,7 @@ Point it at a folder instead and each particle picks one of the pictures in it a
 | `combo.milestoneEffect` | `subtle` | Effect at 50, 100, 200, 500 and every 1000 combos: `full` (screen-edge flash and a big count in the middle), `subtle` (small count under the counter) or `off` |
 | `claudeCode.enabled` | `true` | Also show effects in the Claude Code chat input (rainbow colors) |
 | `colorMode` | `rainbow` | Code editor particle color: `rainbow` or `syntax` (color of the typed token). Other inputs are always rainbow |
-| `particleShape` | `square` | `square`, `star`, `heart` or `image` (your picture); or a typing effect: `sakura`, `daisy`, `snow`, `firefly`, `meteor`, `floatchar`, `fireworks`, `bubble`, `dandelion`. The old `char` value now works as `floatchar` |
+| `particleShape` | `square` | `square`, `star`, `heart` or `image` (your picture); or a typing effect: `sakura`, `daisy`, `snow`, `firefly`, `meteor`, `floatchar`, `fireworks`, `bubble`, `dandelion`. The old `char` value now works as `floatchar`. **Atom Power Mode: Choose Effect** previews them live |
 | `particleImage` | `""` | Full path of the picture, or of a folder of pictures picked at random, for `particleShape: image` (PNG/JPG/GIF/WebP/SVG, up to 1 MB each, folder up to 20 pictures; transparent PNG recommended). Falls back to squares if nothing can be read |
 | `keyEffects` | `true` | Enter firework, Backspace implosion, Ctrl+S SAVED! stamp (code editor) |
 
@@ -109,7 +110,7 @@ Atom 에디터의 activate-power-mode를 VS Code로 옮긴 확장입니다. 워�
 - **감탄사 언어**: 영어·한국어·일본어·중국어·섞어서 중 고릅니다(`combo.exclamationLanguage`).
 - **감탄사 말투**: 점잖은(훌륭합니다·순조롭네요 …)·인싸(대박!·폼 미쳤다!·가즈아! …)·힙한(오히려 좋아!·킹받네!·갓생 코딩! …) 중 고릅니다(`combo.exclamationStyle`). 명령 팔레트의 **Atom Power Mode: 감탄사 고르기**로 언어와 말투를 예시를 보며 고를 수 있습니다.
 - **파티클 모양**: 사각형·별·하트, 또는 **내 그림**(개구리, 우리 집 고양이 …)으로 바꿉니다(`particleShape`). 그림 파일 하나 대신 폴더를 넣으면 여러 그림이 무작위로 섞여 튑니다.
-- **타자 효과 9가지**: 파티클 대신 벚꽃잎·데이지·눈송이·반딧불이·별똥별·글자 떠오르기·불꽃놀이(국화·버드나무·하트로 터짐)·비눗방울·민들레 홀씨 중 고릅니다(`particleShape`). Enter 는 더 크게 나오고, Backspace 는 같은 모양이 커서로 빨려 듭니다. 크기는 `particleSize` 로 함께 조절됩니다.
+- **타자 효과 9가지**: 파티클 대신 벚꽃잎·데이지·눈송이·반딧불이·별똥별·글자 떠오르기·불꽃놀이(국화·버드나무·하트로 터짐)·비눗방울·민들레 홀씨 중 고릅니다(`particleShape`). Enter 는 더 크게 나오고, Backspace 는 같은 모양이 커서로 빨려 듭니다. 크기는 `particleSize` 로 함께 조절됩니다. 명령 팔레트의 **Atom Power Mode: 효과 고르기**를 쓰면 목록에서 항목을 옮길 때마다 옆 창에서 그 효과로 타자를 쳐 보여 줍니다(Enter 로 저장, Esc 는 그대로).
 - **키별 효과**: Enter는 폭죽, Backspace는 커서로 빨려 들기, Ctrl+S는 편집기에 SAVED! 도장(`keyEffects`).
 - **설정은 창 다시 로드로 반영**: 설정을 바꾸고 안내의 **창 다시 로드** 버튼만 누르면 됩니다(VS Code 재시작 불필요).
 

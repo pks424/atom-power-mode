@@ -163,6 +163,90 @@ async function chooseExclamations() {
     await c.update('combo.exclamationStyle', style.id, vscode.ConfigurationTarget.Global);
 }
 
+// ---------- 효과 고르기 명령: 목록에서 항목을 옮길 때마다 옆 패널에서 실제 코어로 자동 타자를 쳐 보여 준다 ----------
+// 고르면(Enter) particleShape 를 저장하고, Esc 면 아무것도 바꾸지 않는다. 목록 이름·설명은 설정 화면과 같은 package.nls 문구를 쓴다
+const PREVIEW_TEXT = 'function hello(name) {\n    const msg = `Hello, ${name}!`;\n    console.log(msg);\n    return msg.length;\n}\n\nhello("Power Mode");\n';
+function nlsStrings(ctx) {
+    const file = vscode.env.language.indexOf('ko') === 0 ? 'package.nls.ko.json' : 'package.nls.json';
+    try { return JSON.parse(fs.readFileSync(path.join(ctx.extensionPath, file), 'utf8')); } catch (e) { return {}; }
+}
+function previewHtml(ctx, shape, item) {
+    const cfg = buildConfig();
+    cfg.particleShape = shape;
+    cfg.particleImage = shape === 'image' ? imageDataUrls(vscode.workspace.getConfiguration('atomPowerMode').get('particleImage')) : null;
+    const nonce = Math.random().toString(36).slice(2);
+    const esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    const json = function (v) { return JSON.stringify(v).replace(/</g, '\\u003c'); }; // 스크립트 안에서 </script> 로 끊기지 않게
+    const note = shape === 'image' && !cfg.particleImage
+        ? '<p class="warn">' + esc(t('그림 경로(atomPowerMode.particleImage)가 비어 있거나 읽을 수 없어 사각형으로 보입니다. 고른 뒤 설정에서 경로를 지정하세요.',
+            'The picture path (atomPowerMode.particleImage) is empty or unreadable, so squares are shown. Set the path in Settings after choosing.')) + '</p>' : '';
+    // 자동 타자: 글자를 하나씩 넣고 코어가 듣는 keydown 을 보낸다. 가끔 Backspace 로 방금 친 글자를 지우고 다시 친다, 줄 끝은 Enter
+    const typer = 'var pad = document.getElementById("pad"), text = ' + json(PREVIEW_TEXT) + ', i = 0;\n' +
+        'function key(k) { pad.selectionStart = pad.selectionEnd = pad.value.length; pad.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true })); }\n' +
+        'setInterval(function () {\n' +
+        '  if (i >= text.length) { i = 0; pad.value = ""; }\n' +
+        '  if (i > 0 && Math.random() < 0.06) { pad.value = pad.value.slice(0, -1); i--; key("Backspace"); return; }\n' +
+        '  var ch = text[i++]; pad.value += ch; key(ch === "\\n" ? "Enter" : ch);\n' +
+        '}, 110);\n';
+    return '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+        '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; script-src \'nonce-' + nonce + '\';">' +
+        // 목록 창이 패널 위쪽을 가리므로 제목과 입력칸은 아래쪽에 둔다(위 빈 곳은 위로 날아가는 효과가 쓴다)
+        '<style>body{margin:0;height:100vh;box-sizing:border-box;padding:12px 16px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--vscode-foreground);font-family:var(--vscode-font-family)}' +
+        'h2{margin:0 0 4px;font-size:1.2em}p{margin:0 0 10px;opacity:.8}.warn{color:var(--vscode-editorWarning-foreground);opacity:1}' +
+        'textarea{box-sizing:border-box;width:100%;height:45vh;flex:none;resize:none;padding:8px;border:1px solid var(--vscode-panel-border,#444);' +
+        'background:var(--vscode-editor-background);color:var(--vscode-editor-foreground);font-family:var(--vscode-editor-font-family);font-size:var(--vscode-editor-font-size)}</style>' +
+        '</head><body><h2>' + esc(item.label) + '</h2><p>' + esc(item.detail || '') + '</p>' + note +
+        '<textarea id="pad" spellcheck="false"></textarea>' +
+        '<script nonce="' + nonce + '">window.__APM_CONFIG = ' + json(cfg) + ';\nwindow.__APM_EXCLAMATIONS = ' + json(EXCLAMATIONS) + ';\n</script>' +
+        '<script nonce="' + nonce + '">' + readCore(ctx) + '</script>' +
+        '<script nonce="' + nonce + '">' + typer + '</script></body></html>';
+}
+async function chooseEffect(ctx) {
+    const c = vscode.workspace.getConfiguration('atomPowerMode');
+    const nls = nlsStrings(ctx);
+    const current = c.get('particleShape');
+    const shapes = require('./package.json').contributes.configuration.properties['atomPowerMode.particleShape'].enum;
+    const items = shapes.map(function (s) {
+        return {
+            id: s,
+            label: nls['config.particleShape.label.' + s] || s,
+            description: s === current ? t('(지금)', '(current)') : '',
+            detail: s === 'square' || s === 'star' || s === 'heart' ? '' : nls['config.particleShape.' + s] || ''
+        };
+    });
+    const panel = vscode.window.createWebviewPanel('atomPowerModePreview', t('효과 미리보기', 'Effect Preview'),
+        { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true }, { enableScripts: true });
+    let closed = false, timer = null;
+    panel.onDidDispose(function () { closed = true; });
+    const qp = vscode.window.createQuickPick();
+    qp.title = t('효과 고르기 — 위아래로 옮기면 옆에서 미리 보여 줍니다', 'Choose effect — move up/down to preview it beside');
+    qp.items = items;
+    qp.ignoreFocusOut = true; // 미리보기 패널을 눌러도 목록이 닫히지 않게
+    qp.onDidChangeActive(function (active) {
+        // 화살표를 빠르게 누를 때 매번 다시 그리지 않도록 잠깐 모은다
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            if (!closed && active[0]) panel.webview.html = previewHtml(ctx, active[0].id, active[0]);
+        }, 150);
+    });
+    let chosen = null;
+    qp.onDidAccept(function () { chosen = qp.selectedItems[0] || qp.activeItems[0]; qp.hide(); });
+    qp.onDidHide(async function () {
+        clearTimeout(timer);
+        qp.dispose();
+        if (!closed) panel.dispose();
+        if (!chosen || chosen.id === current) return;
+        await c.update('particleShape', chosen.id, vscode.ConfigurationTarget.Global);
+        if (chosen.id === 'image' && !c.get('particleImage')) {
+            const open = t('설정 열기', 'Open Settings');
+            const v = await vscode.window.showInformationMessage(t('내 그림을 쓰려면 그림 파일이나 폴더 경로를 지정하세요.', 'Set a picture file or folder path to use your own picture.'), open);
+            if (v === open) vscode.commands.executeCommand('workbench.action.openSettings', 'atomPowerMode.particleImage');
+        }
+    });
+    qp.show();
+    qp.activeItems = items.filter(function (i) { return i.id === current; });
+}
+
 // 현재 켜져 있는 Claude Code 확장의 webview/index.js 경로(없으면 null)
 function claudeIndex() {
     const ext = vscode.extensions.getExtension('anthropic.claude-code');
@@ -303,6 +387,7 @@ function activate(ctx) {
             if (!apply(ctx)) vscode.window.showInformationMessage(t('Atom Power Mode: 이미 최신 상태입니다.', 'Atom Power Mode: already up to date.'));
         }),
         vscode.commands.registerCommand('atomPowerMode.chooseExclamations', chooseExclamations),
+        vscode.commands.registerCommand('atomPowerMode.chooseEffect', function () { chooseEffect(ctx); }),
         // 설정 여러 개가 연달아 바뀌면(감탄사 고르기 등) 재시작 안내가 겹치지 않게 잠깐 모았다가 한 번만 적용
         vscode.workspace.onDidChangeConfiguration(function (e) {
             if (!e.affectsConfiguration('atomPowerMode')) return;

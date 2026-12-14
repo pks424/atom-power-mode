@@ -3,6 +3,7 @@
 ## 1.12.0
 
 - Screen shake waits until you are on a roll: no shake while you read or make small edits, then it starts gently at combo 30 and reaches the full `shake.intensity` at combo 100. New setting `atomPowerMode.shake.minCombo` (default 30); set it to `0` for the old behavior (shake on every keystroke). The SAVED! stamp follows the same rule.
+- New command **Atom Power Mode: Choose Effect (live preview)**: a list of all particle shapes and typing effects, and a panel beside it that types sample code with the highlighted one, using the same engine and your other settings. Enter saves the choice, Esc changes nothing. Your picture is previewed with the pictures set in `particleImage`.
 
 ## 1.11.0
 
