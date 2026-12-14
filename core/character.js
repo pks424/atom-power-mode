@@ -139,6 +139,93 @@
             wag: [[9, 15, '.'], [8, 16, 'd']],
             lick: [[[6, 4, 'q'], [6, 5, 'q'], [7, 4, 'q'], [7, 5, 'q'], [6, 6, 'n'], [6, 7, 'g']],
                 [[4, 3, 'q'], [4, 4, 'q'], [5, 3, 'q'], [5, 4, 'q'], [6, 4, 'q'], [6, 5, 'q'], [7, 4, 'q'], [7, 5, 'q']]]
+        },
+        // 강아지: 흰 몸·주황 처진 귀·빨간 목걸이. 좌우로 총총 오가고 꼬리를 붕붕, 제자리에서 꼬리 쫓아 빙글
+        dog: {
+            w: 16, gw: 50, ox: 25, bg: 'w', tail: 1, jump: 1.1, line: '#3a2418', sqRows: [2, 1], wagT: 0.12,
+            pal: { w: '#f8f5ef', s: '#d9d2c6', o: '#de8a4c', O: '#a85a2a', p: '#f6a3b6', e: '#2a1c18', n: '#2a1c18', t: '#f07c95', m: '#5a2a24', r: '#e04848', y: '#f2c94c' },
+            head: [
+                '....wwwwwwww....',
+                '..OOowwwwwwoOO..',
+                '.OOOowwwwwwoOOO.',
+                '.OOooewwwweowOO.',
+                '.OOowwwnnwwwoOO.',
+                '.OOwpwmttmwpwOO.',
+                '...wwwwttwwww...',
+                '....rrryyrrr....'],
+            body: {
+                sit: [
+                    '....wwwwwwww.oO.',
+                    '...wwwwwwwwwwo..',
+                    '...wwwwwwwwww...',
+                    '...wwwswwswww...',
+                    '...wwwsssswww...',
+                    '...sss....sss...'],
+                walkA: [
+                    '....wwwwwwww.oO.',
+                    '...wwwwwwwwwwo..',
+                    '...wwwwwwwwww...',
+                    '...wwwswwswww...',
+                    '...ssssssswww...',
+                    '..........sss...'],
+                walkB: [
+                    '....wwwwwwww.oO.',
+                    '...wwwwwwwwwwo..',
+                    '...wwwwwwwwww...',
+                    '...wwwswwswww...',
+                    '...wwwsssssss...',
+                    '...sss..........'],
+                jump: [
+                    '....wwwwwwww.oO.',
+                    '...wwwwwwwwwwo..',
+                    '...wwwwwwwwww...',
+                    '....ww....ww....',
+                    '....ss....ss....']
+            },
+            face: {
+                blink: [[3, 5, 'm'], [3, 6, 'm'], [3, 9, 'm'], [3, 10, 'm']],
+                happy: [[3, 5, 'w'], [3, 10, 'w'], [2, 5, 'm'], [3, 4, 'm'], [3, 6, 'm'], [2, 10, 'm'], [3, 9, 'm'], [3, 11, 'm']],
+                oops: [[2, 5, 'e'], [2, 10, 'e'], [5, 6, 'm'], [5, 7, 'm'], [5, 8, 'm'], [5, 9, 'm'], [6, 7, 'm'], [6, 8, 'm']]
+            },
+            backSwap: 'epnmts', backMarks: [[1, 6, 'o'], [1, 7, 'o'], [2, 6, 'o'], [2, 7, 'o'], [2, 8, 'o'], [3, 7, 'o']],   // 뒤통수 얼룩
+            wag: [[8, 13, '.'], [8, 14, '.'], [9, 14, 'O']],   // 꼬리 붕붕
+            pant: [[7, 7, 't'], [7, 8, 't']]                   // 헥헥(혀가 길어짐)
+        },
+        // 개구리: 큰 눈·볼터치·연두 배. 꼬리가 없어 보는 방향으로 뒤집지 않는다. 좌우로 콩콩 뛰어다니고 높이 뛴다
+        frog: {
+            w: 18, gw: 50, ox: 25, bg: 'g', tail: 0, jump: 1.3, line: '#0e4d22', sqRows: [1, 3],
+            pal: { g: '#4cc35a', d: '#2f9a3e', b: '#b4e06a', w: '#ffffff', e: '#3a2418', p: '#f7b6c8', r: '#e5383b', k: '#1f7a32' },
+            head: [
+                '...ggg......ggg...',
+                '..ggggg....ggggg..',
+                '..gweggggggggweg..',
+                '..geeggggggggeeg..',
+                '.ggpggggggggggpgg.',
+                '.ggggrggggggrgggg.',
+                '.gggggrrrrrrggggg.'],
+            body: {
+                sit: [
+                    '.gggggbbbbbbggggg.',
+                    '.ggggbbbbbbbbgggg.',
+                    'ggkggbbbbbbbbggkgg',
+                    'ggkggbbbbbbbbggkgg',
+                    'ggggkggbbbbggkgggg'],
+                jump: [
+                    '.gggggbbbbbbggggg.',
+                    '.ggggbbbbbbbbgggg.',
+                    '.ggggbbbbbbbbgggg.',
+                    '..ggggbbbbbbgggg..',
+                    '..gg..g....g..gg..',
+                    '.gg............gg.',
+                    'gg..............gg']
+            },
+            face: {
+                blink: [[2, 3, 'g'], [2, 4, 'g'], [2, 13, 'g'], [2, 14, 'g'], [3, 3, 'k'], [3, 4, 'k'], [3, 13, 'k'], [3, 14, 'k']],
+                happy: [[2, 3, 'g'], [2, 4, 'k'], [3, 3, 'k'], [3, 4, 'g'], [3, 5, 'k'], [2, 13, 'k'], [2, 14, 'g'], [3, 12, 'k'], [3, 13, 'g'], [3, 14, 'k']],
+                oops: [[1, 3, 'w'], [1, 4, 'e'], [1, 13, 'w'], [1, 14, 'e'], [2, 3, 'e'], [2, 13, 'e'],
+                    [5, 5, 'g'], [5, 12, 'g'], [6, 6, 'g'], [6, 7, 'g'], [6, 10, 'g'], [6, 11, 'g'], [5, 8, 'r'], [5, 9, 'r']]
+            },
+            backSwap: 'ewprbk', backMarks: [[4, 5, 'd'], [4, 12, 'd'], [5, 8, 'd'], [5, 9, 'd'], [8, 6, 'd'], [8, 11, 'd']]   // 등 무늬
         }
     };
 
@@ -179,6 +266,52 @@
     var CAT_ONE = { Enter: pounce(null), Backspace: ONE.Backspace, bow: ONE.bow };
     CHARS.cat.R = CHARS.chubbyCat.R = CAT_R;
     CHARS.cat.one = CHARS.chubbyCat.one = CAT_ONE;
+
+    // 개구리: 좌우로 콩콩 오간다. 걸음마다 [뛰어 딛기, 착지] 두 박자. o.h 걸음 높이 · o.wob 걸음마다 좌우로 번갈아 기울기
+    function hopWalk(from, to, stepW, o) {
+        o = o || {};
+        var out = [], dir = to > from ? 1 : -1;
+        for (var x = from + dir * stepW, i = 0; dir > 0 ? x <= to : x >= to; x += dir * stepW, i++) {
+            var wob = o.wob ? (i % 2 ? -o.wob : o.wob) : dir;
+            out.push(['step', .5, 'io', o.h || 2, 0, { sx: x, dir: dir, lean: wob }]);
+            out.push(['land', .25, 'snap', 0, 0, { lean: 0 }]);
+        }
+        return out;
+    }
+    CHARS.frog.R = [
+        [].concat(hopWalk(0, 12, 4), [['sit', .4, 'snap', 0, 0, { sx: 12, dir: -1 }]], hopWalk(12, -12, 4),
+            [['sit', .4, 'snap', 0, 0, { sx: -12, dir: 1 }]], hopWalk(-12, 0, 4), [['happy', .6, 'back', 0, 0, { sx: 0 }], ['sit', .4, 'snap']]),
+        [].concat(hopWalk(0, 12, 4, { h: 3, wob: 2 }), [['crouch', .4, 'snap'], ['hop', .8, 'io', 7, 0, { sx: 12, dir: -1 }], ['land', .4, 'snap']],
+            hopWalk(12, -12, 4, { h: 3, wob: 2 }), [['crouch', .4, 'snap'], ['hop', .8, 'io', 7, 0, { sx: -12, dir: 1 }], ['land', .4, 'snap']],
+            hopWalk(-12, 0, 4, { h: 3, wob: 2 }), [['happy', .6, 'back', 0, 0, { sx: 0 }]]),
+        [].concat(hopWalk(0, 12, 6, { h: 3 }), [['crouch', .4, 'snap'], ['hop', .9, 'io', 8, 1, { sx: 12, dir: -1 }], ['land', .4, 'snap']],
+            hopWalk(12, -12, 6, { h: 3 }), [['crouch', .4, 'snap'], ['hop', .9, 'io', 8, 1, { sx: -12, dir: 1 }], ['land', .4, 'snap']],
+            hopWalk(-12, 0, 6, { h: 3 }), [['happy', .6, 'back', 0, 0, { sx: 0 }]]),
+        [['crouch', .4, 'snap'], ['hop', .9, 'io', 9, 1, { sx: 12, dir: -1 }], ['land', .4, 'snap'],
+            ['crouch', .3, 'snap'], ['hop', 1, 'io', 10, 1, { sx: -12, dir: 1 }], ['land', .4, 'snap'],
+            ['crouch', .3, 'snap'], ['hop', 1.1, 'io', 11, 2, { sx: 0 }], ['land', .5, 'snap'], ['happy', .8, 'back'], ['happy', .4, 'hold']]
+    ];
+    CHARS.frog.one = ONE;
+
+    // 강아지: 빠른 발걸음으로 총총(한 걸음 b 박자, 1칸씩 통통), 앞으로 기울여 달린다
+    function trot(from, to, stepW, b) {
+        var out = [], dir = to > from ? 1 : -1;
+        for (var x = from + dir * stepW; dir > 0 ? x <= to : x >= to; x += dir * stepW) out.push(['trot', b, 'lin', 1, 0, { sx: x, dir: dir, lean: dir }]);
+        out.push(['trot', b, 'lin', 0, 0, { lean: 0 }]);
+        return out;
+    }
+    CHARS.dog.R = [
+        [].concat(trot(0, 12, 3, .35), [['sit', .8, 'snap', 0, 0, { sx: 12, dir: -1 }]], trot(12, -12, 3, .35), [['sit', .8, 'snap', 0, 0, { sx: -12, dir: 1 }]],
+            trot(-12, 0, 3, .35), [['chase', 1.2, 'io', 0, 1], ['sit', .6, 'snap']]),
+        [].concat(trot(0, 12, 4, .28), [['chase', 1.4, 'io', 0, 2]], trot(12, -12, 4, .28), [['chase', 1.4, 'io', 0, 2]], trot(-12, 0, 4, .28), [['happy', .6, 'back', 0, 0, { sx: 0 }]]),
+        [].concat(trot(0, 12, 4, .25), [['crouch', .3, 'snap'], ['hop', .8, 'io', 6, 1, { sx: 12, dir: -1 }], ['land', .3, 'snap']],
+            trot(12, -12, 4, .25), [['crouch', .3, 'snap'], ['hop', .8, 'io', 6, 1, { sx: -12, dir: 1 }], ['land', .3, 'snap']],
+            trot(-12, 0, 4, .25), [['chase', 1.4, 'io', 0, 2], ['happy', .6, 'back']]),
+        [['crouch', .3, 'snap'], ['hop', 1, 'io', 9, 2, { sx: 10, dir: 1 }], ['land', .3, 'snap'], ['chase', 1.2, 'io', 0, 2],
+            ['crouch', .3, 'snap'], ['hop', 1, 'io', 9, 2, { sx: -10, dir: -1 }], ['land', .3, 'snap'], ['chase', 1.2, 'io', 0, 2],
+            ['hop', 1, 'io', 10, 2, { sx: 0 }], ['land', .4, 'snap'], ['happy', .8, 'back'], ['happy', .4, 'hold']]
+    ];
+    CHARS.dog.one = { Enter: [['chase', 1.4, 'io', 0, 2], ['sit', .4, 'io', 0, 0, { sx: null }]], Backspace: ONE.Backspace, bow: ONE.bow };   // Enter: 꼬리 쫓아 두 바퀴
 
     var EASE = {
         lin: function (t) { return t; },
