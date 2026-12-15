@@ -2,7 +2,7 @@
 
 ## 1.18.0
 
-- The combo pet now works like the number: there is one pet, and it moves to the editor group you type in instead of one pet waiting in every group. It still dozes where you left it when the combo ends, hides while a Claude Code tab covers that spot, and comes back when you type again. The Claude Code panel keeps its own pet, and the Sessions list shows the number instead of a pet.
+- The combo pet now works like the number: there is one pet, and it moves to the editor group you type in instead of one pet waiting in every group. It still dozes where you left it when the combo ends, then fades away after 5 minutes (typing brings it right back). It hides while a Claude Code tab covers that spot, and comes back when you type again. The Claude Code panel keeps its own pet, and the Sessions list shows the number instead of a pet.
 
 ## 1.17.0
 

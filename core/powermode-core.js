@@ -562,6 +562,8 @@
     // 캐릭터 모드: pet 은 캐릭터, comboInfoEl 은 콤보가 끝나면 숨길 숫자 줄(캐릭터는 남아 존다). 숫자 모드는 둘 다 comboWrap 전체
     // 캐릭터도 숫자처럼 한 벌뿐이고, 지금 입력하는 창을 따라다닌다
     var pet = null, comboInfoEl = null;
+    // 콤보가 끝난 캐릭터는 이만큼 졸다가 흐려지며 사라진다(다시 입력하면 바로 나타남)
+    var PET_LINGER_MS = 5 * 60 * 1000, petHideTimer = null;
     // 콤보 감탄사: 말투(combo.exclamationStyle) × 언어(combo.exclamationLanguage) 로 고르고, mixed 는 그 말투의 네 언어를 섞는다
     // 문구 목록은 core/exclamations.json 에 있고 확장이 window.__APM_EXCLAMATIONS 로 넘겨준다(고르기 명령과 같은 목록)
     var EXCLAMATION_SETS = window.__APM_EXCLAMATIONS || { hype: { en: ['Super!'] } };
@@ -637,6 +639,7 @@
         }
         if (!cfg.combo.enabled) return;
         ensureComboEl(editorNode);
+        clearTimeout(petHideTimer);
         var color = comboColor();
         comboWrap.style.display = '';
         comboWrap.style.visibility = '';
@@ -750,6 +753,15 @@
     function resetCombo() {
         combo = 0;
         if (comboInfoEl) comboInfoEl.style.display = 'none';
+        if (!pet) return;
+        clearTimeout(petHideTimer);
+        petHideTimer = setTimeout(function () {
+            var w = comboWrap;
+            if (!w || combo) return;
+            w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1000 }).onfinish = function () {
+                if (!combo) w.style.display = 'none';
+            };
+        }, PET_LINGER_MS);
     }
 
     function exclaim(rect, color) {
