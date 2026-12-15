@@ -678,7 +678,8 @@
     function spawnPets() {
         var cur = pets.filter(function (s) { return s.wrap === comboWrap; })[0];
         pets = pets.filter(function (s) { return s.wrap.isConnected; });
-        var groups = isClaude ? [document.body] : [].slice.call(document.querySelectorAll('.editor-group-container'));
+        // Claude 웹뷰는 채팅 입력칸이 있는 패널에만 둔다. 같은 웹뷰 코드를 쓰는 Sessions 목록(사이드바)에는 놓지 않는다
+        var groups = isClaude ? (document.querySelector('[class*="inputContainer"]') ? [document.body] : []) : [].slice.call(document.querySelectorAll('.editor-group-container'));
         groups.forEach(function (g) {
             if (pets.some(function (s) { return s.wrap.parentNode === g; })) return;
             var s = makeComboEl();
