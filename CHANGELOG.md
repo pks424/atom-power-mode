@@ -2,7 +2,7 @@
 
 ## 1.17.0
 
-- Three new combo characters for winter: `soldier`, a wooden nutcracker toy soldier that marches in stiff steps, stands to attention, salutes and spins, with a wind-up key turning on its back (Enter: a high spinning jump and a salute); `penguin`, a little penguin in a red scarf that waddles from side to side, leaning with each step, and flaps its wings to jump (Enter: a high flapping spin); `bunny`, a white bunny with pink ears and rosy cheeks that hops about like the frog.
+- Three new combo characters for winter: `soldier`, a wooden nutcracker toy soldier that marches in stiff steps, stands to attention, salutes and spins, with a wind-up key turning on its back (Enter: a high spinning jump and a salute); `penguin`, a little penguin in a red scarf that waddles from side to side with a little bounce on each step and flaps its wings to jump (Enter: a high flapping spin); `bunny`, a white bunny with pink ears and rosy cheeks that hops about like the frog.
 - Fixed a dozing pet appearing in the Claude Code **Sessions** list in the side bar. That list is built from the same page as the Claude Code chat panel, so it got a pet too. A pet is now placed only in a Claude Code panel that has a prompt box; typing in the list's search box still shows the combo as before.
 
 ## 1.16.0

@@ -584,11 +584,12 @@
     CHARS.soldier.R = SOLDIER_R;
     CHARS.soldier.one = SOLDIER_ONE;
 
-    // 펭귄: 뒤뚱뒤뚱(걸음마다 좌우로 번갈아 기울기) 오간다. 콤보가 오르면 빨리 뒤뚱이고, 끝에서 날개를 펴고 뛴다
+    // 펭귄: 뒤뚱뒤뚱 오간다(걸음마다 발을 바꿔 디디며 몸이 통 들린다). 콤보가 오르면 빨리 걷고, 끝에서 날개를 펴고 뛴다.
+    // lean 은 몸을 돌리지 않고 위쪽만 옆으로 미는 값이라, 걸음마다 좌우로 번갈아 주면 몸통이 S 자로 꿈틀거려 쓰지 않는다
     function waddle(from, to, b) {
         var out = [], dir = to > from ? 1 : -1;
-        for (var x = from + dir * 2, i = 0; dir > 0 ? x <= to : x >= to; x += dir * 2, i++) out.push(['trot', b, 'lin', 0, 0, { sx: x, dir: dir, lean: i % 2 ? 1.6 : -1.6 }]);
-        out.push(['sit', b, 'io', 0, 0, { sx: to, lean: 0 }]);
+        for (var x = from + dir * 2; dir > 0 ? x <= to : x >= to; x += dir * 2) out.push(['trot', b, 'io', 1, 0, { sx: x, dir: dir }]);
+        out.push(['sit', b, 'io', 0, 0, { sx: to }]);
         return out;
     }
     function flap(x, h, n, dir) { return [['crouch', .3, 'snap'], ['hop', .8, 'io', h, n, { sx: x, dir: dir }], ['land', .3, 'snap']]; }   // 날개 펴고 뛰기
