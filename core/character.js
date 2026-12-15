@@ -312,6 +312,165 @@
                 oops: [[2, 3, 'e'], [2, 5, 'h'], [2, 12, 'e'], [2, 14, 'h'], [5, 7, 'g'], [5, 10, 'g'], [5, 8, 'm'], [5, 9, 'm']]
             },
             backSwap: 'ehpmb', backMarks: []
+        },
+        // 호두까기 병정: 깃털 꽂은 검은 원통 모자·흰 턱수염·빨간 제복·흰 바지의 나무 인형. 등의 태엽 열쇠가 돌고, happy 표정은 경례다
+        soldier: {
+            w: 14, gw: 50, ox: 25, bg: 'k', tail: 1, jump: 1, line: '#0e0a0a', sqRows: [6, 7], wagT: 0.22,
+            pal: { f: '#e04848', k: '#33334d', y: '#e8c15a', u: '#e8c15a', s: '#f6d2b0', e: '#111111', p: '#f29a9a', c: '#f4f4f4', m: '#7a5040', r: '#d23a3a', w: '#ffffff', b: '#ececec', n: '#3b3545', q: '#d4a83a', h: '#5a3a22' },
+            head: [
+                '........f.....',
+                '.......ff.....',
+                '....kkkkkk....',
+                '....kkkkkk....',
+                '....kkkkkk....',
+                '....yyyyyy....',
+                '....sesses....',
+                '....pssssp....',
+                '....cccccc....',
+                '.....cccc.....'],
+            body: {
+                sit: [
+                    '...yrrrrrry...',
+                    '...rrruurrr.qq',
+                    '...rrrrrrrrqq.',
+                    '...rrruurrr.qq',
+                    '...wbbbbbbw...',
+                    '....bbbbbb....',
+                    '....bb..bb....',
+                    '....bb..bb....',
+                    '....nn..nn....',
+                    '...nnn..nnn...'],
+                jump: [
+                    '..wyrrrrrryw..',
+                    '....rruurr..qq',
+                    '....rrrrrrqqq.',
+                    '....rruurr..qq',
+                    '....bbbbbb....',
+                    '....bbbbbb....',
+                    '...bb....bb...',
+                    '..bb......bb..',
+                    '.nn........nn.',
+                    'nnn........nnn'],
+                walkA: [
+                    '...yrrrrrry...',
+                    '...rrruurrr.qq',
+                    '...rrrrrrrrqq.',
+                    '...rrruurrw.qq',
+                    '...wbbbbbb....',
+                    '....bbbbbb....',
+                    '....nn..bb....',
+                    '...nnn..bb....',
+                    '........nn....',
+                    '........nnn...'],
+                walkB: [
+                    '...yrrrrrry...',
+                    '...rrruurrr.qq',
+                    '...rrrrrrrrqq.',
+                    '...wrruurrr.qq',
+                    '....bbbbbbw...',
+                    '....bbbbbb....',
+                    '....bb..nn....',
+                    '....bb..nnn...',
+                    '....nn........',
+                    '...nnn........']
+            },
+            face: {
+                blink: [[6, 5, 'm'], [6, 8, 'm']],
+                happy: [[11, 10, '.'], [12, 10, '.'], [13, 10, '.'], [14, 10, '.'], [9, 10, 'r'], [9, 11, 'r'], [8, 11, 'r'], [7, 11, 'r'], [6, 11, 'r'], [6, 10, 'r'], [5, 10, 'w'], [4, 10, 'w']],
+                oops: [[8, 6, 'e'], [8, 7, 'e'], [7, 4, 's'], [7, 9, 's']]
+            },
+            backSwap: '', backMarks: [[6, 4, 'h'], [6, 5, 'h'], [6, 6, 'h'], [6, 7, 'h'], [6, 8, 'h'], [6, 9, 'h'], [7, 4, 'h'], [7, 5, 'h'], [7, 6, 'h'], [7, 7, 'h'], [7, 8, 'h'], [7, 9, 'h'], [8, 4, 'h'], [8, 5, 'h'], [8, 6, 'h'], [8, 7, 'h'], [8, 8, 'h'], [8, 9, 'h'], [9, 5, 'h'], [9, 6, 'h'], [9, 7, 'h'], [9, 8, 'h'], [11, 6, 'r'], [11, 7, 'r'], [13, 6, 'r'], [13, 7, 'r']],   // 뒤통수 머리칼·등의 빨간 끈
+            wag: [[11, 12, '.'], [11, 13, '.'], [13, 12, '.'], [13, 13, '.'], [12, 13, 'q']]   // 등의 태엽 열쇠가 돈다(옆면↔앞면)
+        },
+        // 꼬마 펭귄: 진회색 머리·등, 하트 모양 흰 얼굴, 까만 점 눈·볼터치, 주황 부리·발, 빨간 목도리(끝이 바람에 펄럭)
+        penguin: {
+            w: 16, gw: 50, ox: 25, bg: 'k', tail: 1, jump: 1.1, line: '#161a24', sqRows: [3, 4], wagT: 0.3,
+            pal: { k: '#3d4356', d: '#2a2f3d', w: '#f7f9fc', e: '#1e1e26', p: '#ffb3c4', b: '#ffa53a', o: '#ffa53a', r: '#e0474f', g: '#9aa0b0' },
+            head: [
+                '.....kkkkkk.....',
+                '...kkkkkkkkkk...',
+                '..kkkwwkkwwkkk..',
+                '..kkwwwwwwwwkk..',
+                '.kkwwewwwwewwkk.',
+                '.kkwpwwbbwwpwkk.',
+                '.kkkwwwwwwwwkkk.'],
+            body: {
+                sit: [
+                    '..krrrrrrrrrrk..',
+                    '.kkwwwwwwrrwwkk.',
+                    'dkkwwwwwwrrwwkkd',
+                    'dkwwwwwwwwwwwwkd',
+                    '.kwwwwwwwwwwwwk.',
+                    '..kwwwwwwwwwwk..',
+                    '...oooo..oooo...'],
+                walkA: [
+                    '..krrrrrrrrrrk..',
+                    'dkkwwwwwwrrwwkk.',
+                    'dkkwwwwwwrrwwkkd',
+                    '.kwwwwwwwwwwwwkd',
+                    '.kwwwwwwwwwwwwk.',
+                    '..kwwwwwwwwwwk..',
+                    '..oooo.....oo...'],
+                walkB: [
+                    '..krrrrrrrrrrk..',
+                    '.kkwwwwwwrrwwkkd',
+                    'dkkwwwwwwrrwwkkd',
+                    'dkwwwwwwwwwwwwk.',
+                    '.kwwwwwwwwwwwwk.',
+                    '..kwwwwwwwwwwk..',
+                    '...oo.....oooo..'],
+                jump: [
+                    'd.krrrrrrrrrrk.d',
+                    'dkkwwwwwwrrwwkkd',
+                    '.kkwwwwwwrrwwkk.',
+                    '.kwwwwwwwwwwwwk.',
+                    '.kwwwwwwwwwwwwk.',
+                    '..kwwwwwwwwwwk..',
+                    '....oo....oo....']
+            },
+            face: {
+                blink: [[4, 5, 'g'], [4, 10, 'g']],
+                happy: [[3, 5, 'e'], [4, 4, 'e'], [4, 5, 'w'], [4, 6, 'e'], [3, 10, 'e'], [4, 9, 'e'], [4, 10, 'w'], [4, 11, 'e']],
+                oops: [[6, 7, 'b'], [6, 8, 'b'], [5, 4, 'w'], [5, 11, 'w']]
+            },
+            wag: [[8, 9, 'w'], [8, 10, 'w'], [9, 9, 'w'], [9, 10, 'w'], [7, 14, 'r'], [7, 15, 'r'], [8, 15, 'r']],   // 목도리 끝이 옆으로 날림
+            backSwap: 'webpg', backMarks: []
+        },
+        // 솜뭉치 토끼: 짧은 귀(안쪽 분홍)·큰 머리·까만 점 눈·볼터치·작은 몸·동글 꼬리. 깡총 걸을 때 뒤쪽 귀가 꿈틀
+        bunny: {
+            w: 14, gw: 50, ox: 25, bg: 'w', tail: 1, jump: 1.3, line: '#2a2a33', sqRows: [1, 2], wagT: 0.45,
+            pal: { w: '#ffffff', s: '#e4e0ec', p: '#ffadc0', e: '#2d2a33', m: '#b25a6a' },
+            head: [
+                '...ww....ww...',
+                '..wppw..wppw..',
+                '..wppw..wppw..',
+                '..wwwwwwwwww..',
+                '.wwwwwwwwwwww.',
+                '.wwewwwwwweww.',
+                '.wpwwmwwmwwpw.',
+                '.wwwwwmmwwwww.',
+                '..wwwwwwwwww..'],
+            body: {
+                sit: [
+                    '..wwwwwwwwww..',
+                    '.wwwwwwwwwwwss',
+                    '.wwwwwwwwwwwss',
+                    '..wwwwwwwwww..',
+                    '..wwww..wwww..'],
+                jump: [
+                    '..wwwwwwwwww..',
+                    '.wwwwwwwwwwwss',
+                    '..wwwwwwwwwwss',
+                    '.www......www.',
+                    'ww..........ww']
+            },
+            face: {
+                blink: [[5, 3, 's'], [5, 10, 's']],
+                happy: [[4, 3, 'e'], [5, 2, 'e'], [5, 3, 'w'], [5, 4, 'e'], [4, 10, 'e'], [5, 9, 'e'], [5, 10, 'w'], [5, 11, 'e']],
+                oops: [[6, 5, 'w'], [6, 8, 'w'], [7, 6, 'e'], [7, 7, 'e'], [6, 2, 'w'], [6, 11, 'w']]
+            },
+            wag: [[0, 9, '.'], [0, 10, '.'], [1, 12, 'w']],   // 뒤쪽 귀 끝이 꿈틀
+            backSwap: 'epm', backMarks: []
         }
     };
 
@@ -402,6 +561,50 @@
     CHARS.dog.one = { Enter: [['chase', 1.4, 'io', 0, 2], ['sit', .4, 'io', 0, 0, { sx: null }]], Backspace: ONE.Backspace, bow: ONE.bow };   // Enter: 꼬리 쫓아 두 바퀴
     CHARS.perkyDog.R = CHARS.dog.R;
     CHARS.perkyDog.one = CHARS.dog.one;
+
+    // 호두까기 병정: 2칸씩 딱딱 끊어 통통 행진(걸음마다 다리를 바꿔 딛는다), 끝에서 차렷·경례·빙글. happy 표정이 경례다
+    function march(from, to, pose, b) {
+        var out = [], dir = to > from ? 1 : -1;
+        for (var x = from + dir * 2; dir > 0 ? x <= to : x >= to; x += dir * 2) out.push([pose || 'trot', b || .5, 'snap', 1, 0, { sx: x, dir: dir, lean: 0 }]);
+        return out;
+    }
+    function attention(x) {   // 차렷 → 경례 → 제자리 한 바퀴(뒤로 돌아)
+        return [['step', .5, 'snap', 0, 0, { sx: x }], ['happy', 1.2, 'snap'], ['step', .4, 'snap'], ['step', .9, 'io', 0, 1]];
+    }
+    function vault(x, h, n) {   // 웅크렸다 다리 쫙 벌리고 뛰며 n 바퀴
+        return [['crouch', .35, 'snap'], ['hop', .9, 'io', h, n, { sx: x }], ['land', .35, 'snap']];
+    }
+    var SOLDIER_R = [
+        [].concat(march(0, 12), attention(12), march(12, -12), attention(-12), march(-12, 0), [['happy', 1, 'snap', 0, 0, { sx: 0 }], ['step', .5, 'snap']]),
+        [].concat(march(0, 12, 'trot', .4), [['happy', .8, 'snap']], march(12, -12, 'chase', .4), vault(-12, 4, 0), march(-12, 0, 'trot', .4), [['happy', .8, 'snap'], ['step', .4, 'snap']]),
+        [].concat(march(0, 12, 'trot', .35), vault(12, 7, 1), [['happy', .7, 'snap']], march(12, -12, 'chase', .35), vault(-12, 7, 1), [['happy', .7, 'snap']], march(-12, 0, 'trot', .35)),
+        [].concat(vault(12, 9, 1), [['happy', .6, 'back']], vault(-12, 10, 1), [['happy', .6, 'back']], vault(0, 11, 2), [['happy', .8, 'back'], ['happy', .4, 'hold']])
+    ];
+    var SOLDIER_ONE = { Enter: vault(null, 10, 1).concat([['happy', .8, 'snap'], ['sit', .4, 'io', 0, 0, { sx: null }]]), Backspace: ONE.Backspace, bow: ONE.bow };   // Enter: 높이 빙글 뛰고 경례
+    CHARS.soldier.R = SOLDIER_R;
+    CHARS.soldier.one = SOLDIER_ONE;
+
+    // 펭귄: 뒤뚱뒤뚱(걸음마다 좌우로 번갈아 기울기) 오간다. 콤보가 오르면 빨리 뒤뚱이고, 끝에서 날개를 펴고 뛴다
+    function waddle(from, to, b) {
+        var out = [], dir = to > from ? 1 : -1;
+        for (var x = from + dir * 2, i = 0; dir > 0 ? x <= to : x >= to; x += dir * 2, i++) out.push(['trot', b, 'lin', 0, 0, { sx: x, dir: dir, lean: i % 2 ? 1.6 : -1.6 }]);
+        out.push(['sit', b, 'io', 0, 0, { sx: to, lean: 0 }]);
+        return out;
+    }
+    function flap(x, h, n, dir) { return [['crouch', .3, 'snap'], ['hop', .8, 'io', h, n, { sx: x, dir: dir }], ['land', .3, 'snap']]; }   // 날개 펴고 뛰기
+    var PENG_R = [
+        [].concat(waddle(0, 12, .45), [['content', .8, 'hold', 0, 0, { dir: -1 }]], waddle(12, -12, .45), [['content', .8, 'hold', 0, 0, { dir: 1 }]],
+            waddle(-12, 0, .45), [['happy', 1, 'io'], ['sit', .4, 'snap']]),
+        [].concat(waddle(0, 12, .32), flap(12, 4, 0, -1), waddle(12, -12, .32), flap(-12, 4, 0, 1), waddle(-12, 0, .32), [['happy', .8, 'io']]),
+        [].concat(waddle(0, 12, .26), flap(12, 7, 1, -1), waddle(12, -12, .26), flap(-12, 7, 1, 1), waddle(-12, 0, .26), [['happy', .8, 'io']]),
+        [].concat(waddle(0, 12, .22), flap(12, 9, 1, -1), waddle(12, -12, .22), flap(-12, 9, 1, 1),
+            [['crouch', .3, 'snap'], ['hop', 1.1, 'io', 11, 2, { sx: 0 }], ['land', .5, 'snap'], ['happy', .8, 'back'], ['happy', .4, 'hold']])
+    ];
+    CHARS.penguin.R = PENG_R;
+    CHARS.penguin.one = { Enter: [].concat(flap(null, 10, 1), [['happy', .8, 'io'], ['sit', .4, 'io', 0, 0, { sx: null }]]), Backspace: ONE.Backspace, bow: ONE.bow };   // Enter: 날개 펴고 높이 빙글
+    // 토끼: 개구리처럼 콩콩(깡총) 오간다
+    CHARS.bunny.R = CHARS.frog.R;
+    CHARS.bunny.one = ONE;
 
     var EASE = {
         lin: function (t) { return t; },
