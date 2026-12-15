@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18.0
+
+- The combo pet now works like the number: there is one pet, and it moves to the editor group you type in instead of one pet waiting in every group. It still dozes where you left it when the combo ends, hides while a Claude Code tab covers that spot, and comes back when you type again. The Claude Code panel keeps its own pet, and the Sessions list shows the number instead of a pet.
+
 ## 1.17.0
 
 - Three new combo characters for winter: `soldier`, a wooden nutcracker toy soldier that marches in stiff steps, stands to attention, salutes and spins, with a wind-up key turning on its back (Enter: a high spinning jump and a salute); `penguin`, a little penguin in a red scarf that waddles from side to side with a little bounce on each step and flaps its wings to jump (Enter: a high flapping spin); `bunny`, a white bunny with pink ears and rosy cheeks that hops about like the frog.

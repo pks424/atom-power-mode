@@ -560,8 +560,8 @@
     var comboResetTimer = null;
     var comboWrap = null, comboNumEl = null, comboBarEl = null;
     // 캐릭터 모드: pet 은 캐릭터, comboInfoEl 은 콤보가 끝나면 숨길 숫자 줄(캐릭터는 남아 존다). 숫자 모드는 둘 다 comboWrap 전체
-    // 캐릭터는 에디터 창마다 한 마리(pets: 창별 콤보 요소 묶음)이고, 위 변수들은 지금 입력하는 창의 것을 가리킨다
-    var pet = null, comboInfoEl = null, pets = [];
+    // 캐릭터도 숫자처럼 한 벌뿐이고, 지금 입력하는 창을 따라다닌다
+    var pet = null, comboInfoEl = null;
     // 콤보 감탄사: 말투(combo.exclamationStyle) × 언어(combo.exclamationLanguage) 로 고르고, mixed 는 그 말투의 네 언어를 섞는다
     // 문구 목록은 core/exclamations.json 에 있고 확장이 window.__APM_EXCLAMATIONS 로 넘겨준다(고르기 명령과 같은 목록)
     var EXCLAMATION_SETS = window.__APM_EXCLAMATIONS || { hype: { en: ['Super!'] } };
@@ -596,7 +596,8 @@
         comboBarEl = document.createElement('div');
         comboBarEl.style.cssText = 'height:100%;width:100%;';
         barWrap.appendChild(comboBarEl);
-        if (cfg.combo.display === 'character' && window.__APM_PET) {
+        // Claude 웹뷰 중 채팅 입력칸이 없는 것(Sessions 목록)은 숫자로 둔다: 캐릭터는 콤보가 끝나도 남아 졸아서 사이드바에 남는다
+        if (cfg.combo.display === 'character' && window.__APM_PET && !(isClaude && !document.querySelector('[class*="inputContainer"]'))) {
             pet = window.__APM_PET.create(cfg.combo.character, cfg.combo.timeout > 0 ? cfg.combo.timeout : 10);
             comboWrap.style.top = '34px';
             comboWrap.style.right = '10px';
@@ -618,22 +619,12 @@
         }
         return { wrap: comboWrap, num: comboNumEl, bar: comboBarEl, info: comboInfoEl, pet: pet };
     }
-    function useComboEl(s) { comboWrap = s.wrap; comboNumEl = s.num; comboBarEl = s.bar; comboInfoEl = s.info; pet = s.pet; }
-
+    // 숫자·캐릭터 모두 한 벌이 지금 입력하는 창으로 옮겨 다닌다. 캐릭터는 콤보가 끝나도 마지막 창에 남아 존다
     function ensureComboEl(editorNode) {
         var group = host.comboParent(editorNode);
-        if (cfg.combo.display !== 'character' || !window.__APM_PET) {   // 숫자 모드: 숫자 하나가 입력하는 창을 따라다닌다
-            if (!comboWrap) makeComboEl();
-        } else {
-            // 캐릭터 모드: 에디터 창마다 한 마리. 빠른 열기·명령 팔레트처럼 어느 창에도 속하지 않는 입력칸은 지금 활성인 창의 캐릭터가 받는다
-            if (group === document.body) group = document.querySelector('.editor-group-container.active') || group;
-            pets = pets.filter(function (s) { return s.wrap.isConnected; });   // 닫힌 창의 캐릭터는 버린다
-            var s = null;
-            pets.forEach(function (p) { if (p.wrap.parentNode === group) s = p; });
-            if (!s) { s = makeComboEl(); pets.push(s); }
-            if (comboInfoEl && comboInfoEl !== s.info) comboInfoEl.style.display = 'none';   // 숫자 줄은 지금 입력하는 창에만
-            useComboEl(s);
-        }
+        if (!comboWrap) makeComboEl();
+        // 빠른 열기·명령 팔레트처럼 어느 창에도 속하지 않는 입력칸이면 캐릭터는 지금 활성인 창에 둔다(창 밖 제목줄 자리에 남아 졸지 않게)
+        if (pet && group === document.body) group = document.querySelector('.editor-group-container.active') || group;
         if (comboWrap.parentNode !== group) group.appendChild(comboWrap);
         comboWrap.style.position = group === document.body ? 'fixed' : 'absolute';
     }
@@ -650,7 +641,6 @@
         comboWrap.style.display = '';
         comboWrap.style.visibility = '';
         comboInfoEl.style.display = '';
-        petFollowFocus();   // 키 처리는 한 프레임 늦게 돈다: 그 사이 포커스가 다른 쪽으로 넘어갔으면 숫자 줄을 다시 숨긴다
         if (pet) pet.key(key, combo, cfg.combo.milestoneEffect !== 'off' && isMilestone(combo));
         comboNumEl.textContent = combo;
         comboNumEl.style.color = color;
@@ -674,44 +664,21 @@
         }
     }
 
-    // 창마다 처음부터 조는 한 마리를 둔다(편집기는 에디터 창마다, Claude 패널은 패널에 하나). 지금 입력하는 창의 캐릭터는 그대로 둔다
-    function spawnPets() {
-        var cur = pets.filter(function (s) { return s.wrap === comboWrap; })[0];
-        pets = pets.filter(function (s) { return s.wrap.isConnected; });
-        // Claude 웹뷰는 채팅 입력칸이 있는 패널에만 둔다. 같은 웹뷰 코드를 쓰는 Sessions 목록(사이드바)에는 놓지 않는다
-        var groups = isClaude ? (document.querySelector('[class*="inputContainer"]') ? [document.body] : []) : [].slice.call(document.querySelectorAll('.editor-group-container'));
-        groups.forEach(function (g) {
-            if (pets.some(function (s) { return s.wrap.parentNode === g; })) return;
-            var s = makeComboEl();
-            pets.push(s);
-            s.info.style.display = 'none';
-            s.wrap.style.position = g === document.body ? 'fixed' : 'absolute';
-            g.appendChild(s.wrap);
-            s.pet.draw();
+    // 편집기 캐릭터는 마지막으로 입력한 창에 남아 존다. 그 자리가 화면에 보이는 Claude 웹뷰와 겹치면(그 창이 Claude 탭으로 바뀌는 등) 숨긴다.
+    // 가려진 웹뷰도 자리를 그대로 갖고 visibility 만 hidden 이라 computed visibility 로 거른다. 다시 입력하면 bumpCombo 가 보이게 한다
+    function petHideOverlap() {
+        if (isClaude || !pet || !comboWrap || !comboWrap.isConnected) return;
+        var r = comboWrap.getBoundingClientRect();
+        var hit = [].slice.call(document.querySelectorAll('iframe')).some(function (f) {
+            if (!/claude-code/i.test(f.src) || getComputedStyle(f).visibility !== 'visible') return false;
+            var b = f.getBoundingClientRect();
+            return b.width > 0 && b.height > 0 && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
         });
-        if (cur) useComboEl(cur);
+        comboWrap.style.visibility = hit ? 'hidden' : '';
     }
-    // 편집기 쪽 캐릭터와 Claude 패널(별도 웹뷰)의 캐릭터는 콤보를 따로 세고 서로를 모른다.
-    // 캐릭터는 창마다 늘 보이고, 숫자 줄은 포커스가 있는 쪽에만 둔다. 편집기 쪽은 Claude 웹뷰가 보이는 자리와 겹치는 캐릭터만 숨긴다(Claude 를 에디터 탭으로 연 창)
-    function petFollowFocus() {
-        if (!cfg.combo.enabled || cfg.combo.display !== 'character' || !window.__APM_PET || !document.body) return;
-        spawnPets();
-        if (isClaude) { if (!document.hasFocus() && comboInfoEl) comboInfoEl.style.display = 'none'; return; }
-        var a = document.activeElement;
-        if (a && a.tagName === 'IFRAME' && comboInfoEl) comboInfoEl.style.display = 'none';
-        // 가려진 웹뷰도 자리를 그대로 갖고 visibility 만 hidden 이다
-        var webviews = [].slice.call(document.querySelectorAll('iframe')).filter(function (f) { return /claude-code/i.test(f.src) && getComputedStyle(f).visibility === 'visible'; })
-            .map(function (f) { return f.getBoundingClientRect(); }).filter(function (f) { return f.width > 0 && f.height > 0; });
-        pets.forEach(function (s) {
-            var r = s.wrap.getBoundingClientRect();
-            var hit = webviews.some(function (f) { return r.left < f.right && r.right > f.left && r.top < f.bottom && r.bottom > f.top; });
-            s.wrap.style.visibility = hit ? 'hidden' : '';
-        });
-    }
-    window.addEventListener('blur', function () { setTimeout(petFollowFocus, 0); });
-    window.addEventListener('focus', petFollowFocus);
-    document.addEventListener('focusin', petFollowFocus, true);
-    setTimeout(petFollowFocus, 2000);   // 시작하자마자 창마다 조는 캐릭터를 놓는다(포커스가 아직 안 왔어도)
+    window.addEventListener('blur', function () { setTimeout(petHideOverlap, 0); });
+    window.addEventListener('focus', petHideOverlap);
+    document.addEventListener('focusin', petHideOverlap, true);
 
     // ---------- 콤보 고비 연출: 50·100·200·500·1000, 그 뒤로 1000 단위 ----------
     function isMilestone(n) {
