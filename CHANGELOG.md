@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18.1
+
+- The cats' grooming is easy to tell now. Before, only a few light pixels blinked by the mouth. Now the cat (`cat` and `chubbyCat`) lifts a front paw, bows its head and licks it with a pink tongue, then washes its face with that paw from behind the ear down to the cheek. The paw has an outline so it stands out against the body, and grooming lasts a little longer so the whole wash can be seen.
+
 ## 1.18.0
 
 - The combo pet now works like the number: there is one pet, and it moves to the editor group you type in instead of one pet waiting in every group. It still dozes where you left it when the combo ends, then fades away after 5 minutes (typing brings it right back). It hides while a Claude Code tab covers that spot, and comes back when you type again. The Claude Code panel keeps its own pet, and the Sessions list shows the number instead of a pet.

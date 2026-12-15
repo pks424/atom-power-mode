@@ -6,7 +6,7 @@
     if (window.__APM_PET) return;
 
     var TAU = Math.PI * 2;
-    var CAT_PAL = { g: '#a9a9b7', d: '#7c7c8c', l: '#d6d6e0', p: '#f4a6b8', e: '#1e1e26', n: '#f08aa2', m: '#4a4a58', k: '#7c7c8c', q: '#c4c4d0' };
+    var CAT_PAL = { g: '#a9a9b7', d: '#7c7c8c', l: '#d6d6e0', p: '#f4a6b8', e: '#1e1e26', n: '#f08aa2', m: '#4a4a58', k: '#7c7c8c', q: '#c4c4d0', o: '#2e2e38' };   // o: 몸 위에 겹친 앞다리 둘레 선
 
     // 캐릭터: w 그림 폭(칸) · pal 색 · line 외곽선 색 · tail 그림에서 꼬리가 있는 쪽(1 = 오른쪽, 0 = 꼬리 없음: 보는 방향으로 뒤집지 않음)
     // jump 점프 높이 배율 · sqRows 몸을 누르거나(-) 늘일 때(+) 빼거나 복제하는 몸 행 · wag/wagT 꼬리 덧그림과 주기(초)
@@ -30,15 +30,6 @@
                 sit: [
                     '.....gggg.........',
                     '....gggggg........',
-                    '....gggggg...ggd..',
-                    '....gggggg...g....',
-                    '....gggggg....g...',
-                    '...ggkgkggg...d...',
-                    '...ggkgkggg..gg...',
-                    '...ggkgkggggg.....'],
-                groom: [
-                    '.....gggg.........',
-                    '....gqgggg........',
                     '....gggggg...ggd..',
                     '....gggggg...g....',
                     '....gggggg....g...',
@@ -76,8 +67,17 @@
             },
             fullBreath: 3,                                  // 숨쉬기: 통그림의 이 행(등)을 복제해 1칸 부푼다
             wag: [[10, 15, '.'], [9, 15, 'd']],             // 꼬리 끝이 위로 살랑
-            lick: [[[6, 4, 'q'], [6, 5, 'q'], [7, 4, 'q'], [7, 5, 'q'], [7, 6, 'n']],          // 혀 내밀고 핥기
-                [[4, 4, 'q'], [4, 5, 'q'], [5, 4, 'q'], [5, 5, 'q'], [6, 5, 'q'], [7, 5, 'q']]]  // 발을 올려 얼굴 닦기
+            // 그루밍 장면(GROOM_SEQ 순서로 넘긴다). lift: 든 앞다리를 바닥에서 지운다 · arm: 앞다리 칸 · paw: 2x2 발의 왼쪽 위
+            // dy: 고개를 숙인 행 수 · open: 눈을 뜬 채 · ov: 마지막에 덧그리는 칸(혀·눌린 귀). 좌표는 그림 전체 기준 [행, 열]
+            groom: {
+                lift: [[13, 3, '.'], [14, 3, '.'], [15, 3, '.']],
+                raise: { open: 1, arm: [[12, 3], [11, 3], [10, 2], [9, 2], [8, 2]], paw: [6, 1] },
+                lick: { dy: 1, arm: [[12, 4], [11, 4]], paw: [9, 5], ov: [[8, 6, 'n'], [8, 7, 'n']] },
+                up: { arm: [[12, 4], [11, 4]], paw: [9, 5] },
+                ear: { arm: [[12, 3], [11, 3], [10, 2], [10, 3], [9, 2], [9, 3], [8, 2], [8, 3], [7, 2], [6, 2], [5, 2], [4, 2], [3, 2]], paw: [1, 2], ov: [[0, 3, '.']] },
+                brow: { arm: [[12, 3], [11, 3], [10, 2], [10, 3], [9, 2], [9, 3], [8, 2], [8, 3], [7, 3], [6, 3], [5, 3]], paw: [3, 3] },
+                cheek: { arm: [[12, 3], [11, 3], [10, 3], [10, 4], [9, 3], [9, 4], [8, 3], [8, 4]], paw: [6, 3] }
+            }
         },
         // 통통 고양이: 아래로 갈수록 퍼지는 서양배 모양, 점 눈·볼터치·말려 올라간 줄무늬 꼬리
         chubbyCat: {
@@ -94,14 +94,6 @@
             body: {
                 sit: [
                     '.gggggggggggg.....',
-                    '.gggggggggggg..dd.',
-                    'gggggggggggggg..g.',
-                    'gggggggggggggg..d.',
-                    'gggggggggggggg.gg.',
-                    'ggggggggggggggdd..',
-                    '.ggggkgggkgggg....'],
-                groom: [
-                    '.gggqgggggggg.....',
                     '.gggggggggggg..dd.',
                     'gggggggggggggg..g.',
                     'gggggggggggggg..d.',
@@ -137,8 +129,15 @@
             },
             fullBreath: 3,
             wag: [[9, 15, '.'], [8, 16, 'd']],
-            lick: [[[6, 4, 'q'], [6, 5, 'q'], [7, 4, 'q'], [7, 5, 'q'], [6, 6, 'n'], [6, 7, 'g']],
-                [[4, 3, 'q'], [4, 4, 'q'], [5, 3, 'q'], [5, 4, 'q'], [6, 4, 'q'], [6, 5, 'q'], [7, 4, 'q'], [7, 5, 'q']]]
+            groom: {   // 그루밍 장면: 마른 고양이와 같은 뜻
+                lift: [[14, 2, '.'], [14, 3, '.'], [14, 4, '.']],
+                raise: { open: 1, arm: [[11, 1], [10, 1], [9, 1], [8, 1], [7, 1]], paw: [5, 0] },
+                lick: { dy: 1, arm: [[12, 5], [11, 5]], paw: [9, 6], ov: [[8, 6, 'n'], [8, 7, 'n']] },
+                up: { arm: [[12, 5], [11, 5]], paw: [9, 6] },
+                ear: { arm: [[12, 1], [11, 1], [10, 1], [10, 2], [9, 1], [9, 2], [8, 1], [8, 2], [7, 1], [6, 1], [5, 1], [4, 1], [3, 1]], paw: [1, 2], ov: [[0, 3, '.']] },
+                brow: { arm: [[12, 1], [11, 1], [10, 1], [10, 2], [9, 1], [9, 2], [8, 1], [8, 2], [7, 2], [6, 2], [5, 2]], paw: [3, 2] },
+                cheek: { arm: [[12, 2], [11, 2], [10, 2], [10, 3], [9, 2], [9, 3], [8, 2], [8, 3]], paw: [6, 2] }
+            }
         },
         // 강아지: 둥근 큰 머리·크림색 처진 귀·반짝 눈·빨간 목걸이. 좌우로 총총 오가고 꼬리를 붕붕, 제자리에서 꼬리 쫓아 빙글
         dog: {
@@ -498,9 +497,9 @@
     }
     var STRETCH = [['bow', 1, 'back'], ['bow', .8, 'hold'], ['sit', .5, 'io', 0, 0, { sx: null }]];   // 기지개
     var CAT_R = [   // 콤보 0~29 · 30~59 · 60~99 · 100~ 에 따라 바뀌는 안무
-        [['sit', 1.5, 'io', 0, 0, { dir: 1 }], ['groom', 3, 'hold'], ['sit', 1, 'io'], ['sit', 1.5, 'snap', 0, 0, { dir: -1 }], ['nap', 4, 'io'], ['sit', .8, 'io'], ['content', 1.2, 'hold']],
-        [].concat([['groom', 2.5, 'hold'], ['sit', .8, 'io', 0, 0, { dir: 1 }]], STRETCH, [['content', 1, 'hold'], ['sit', 1, 'snap', 0, 0, { dir: -1 }], ['content', 1, 'hold']]),
-        [].concat([['groom', 1.5, 'hold'], ['sit', .4, 'io']], STRETCH, pounce(1), [['content', 1, 'hold']]),
+        [['sit', 1.5, 'io', 0, 0, { dir: 1 }], ['groom', 5, 'hold'], ['sit', 1, 'io'], ['sit', 1.5, 'snap', 0, 0, { dir: -1 }], ['nap', 4, 'io'], ['sit', .8, 'io'], ['content', 1.2, 'hold']],
+        [].concat([['groom', 4, 'hold'], ['sit', .8, 'io', 0, 0, { dir: 1 }]], STRETCH, [['content', 1, 'hold'], ['sit', 1, 'snap', 0, 0, { dir: -1 }], ['content', 1, 'hold']]),
+        [].concat([['groom', 2.5, 'hold'], ['sit', .4, 'io']], STRETCH, pounce(1), [['content', 1, 'hold']]),
         [].concat(pounce(1), [['happy', .6, 'back']], pounce(-1), [['happy', .8, 'back'], ['happy', .4, 'hold']])
     ];
     var ONE = {   // 키에 따라 끼어드는 단발 동작(박자 0.5초 고정)
@@ -621,7 +620,7 @@
     // dir: 보는 방향(꼬리가 가는 쪽 뒤에 오게 좌우를 뒤집음) · extra: 꼬리·혀처럼 시간에 따라 덧그리는 칸
     // air: 뛰어오른 높이(칸). 머리 오른쪽 위 칸을 돌려준다(Zzz·땀방울 자리)
     function drawAnimal(cells, ch, p, spin, air, face, frame, dir, extra) {
-        var full = ch.full && ch.full[frame];   // 통그림은 머리 붙이기·표정·덧그림 없이 숨쉬기(등 1칸)만
+        var full = Array.isArray(frame) ? frame : ch.full && ch.full[frame];   // 그루밍 장면(배열)과 통그림은 머리 붙이기·표정·덧그림 없이 숨쉬기(등 1칸)만
         var rows = (full || ch.head.concat(ch.body[frame] || ch.body.sit)).map(function (r) { return r.split(''); });
         var ov = function (list) { (list || []).forEach(function (q) { if (rows[q[0]]) rows[q[0]][q[1]] = q[2]; }); };
         var c = Math.cos(spin), back = c < 0, i;
@@ -662,6 +661,33 @@
         return { x: x0 + nw - 4 + sx, y: -H + 1 - lift };
     }
 
+    // 그루밍: 앞발 들기 → 고개 숙여 핥기 ×3 → 그 발로 귀 뒤·이마·볼 쓸기 ×2. [장면, 초] 를 차례로(끝나면 처음부터)
+    var GROOM_SEQ = [['raise', .35], ['lick', .16], ['up', .16], ['lick', .16], ['up', .16], ['lick', .16], ['up', .16],
+        ['ear', .14], ['brow', .12], ['cheek', .18], ['ear', .14], ['brow', .12], ['cheek', .18]];
+    var GROOM_T = GROOM_SEQ.reduce(function (a, s) { return a + s[1]; }, 0);
+    // 그루밍 시작 후 gt 초의 장면을 한 장 그림(행 문자열)으로 만든다. 고개 숙이기·감은 눈·앞다리(둘레 선)·혀까지 그려 넣는다
+    function groomRows(ch, gt) {
+        var gm = ch.groom, t = gt % GROOM_T, i = 0;
+        while (t >= GROOM_SEQ[i][1]) t -= GROOM_SEQ[i++][1];
+        var sc = gm[GROOM_SEQ[i][0]], dy = sc.dy || 0, rows = [];
+        for (i = 0; i < dy; i++) rows.push(new Array(ch.w + 1).join('.'));
+        rows = rows.concat(ch.head, ch.body.sit.slice(dy)).map(function (r) { return r.split(''); });
+        var put = function (list, oy) { (list || []).forEach(function (q) { if (rows[q[0] + oy]) rows[q[0] + oy][q[1]] = q[2]; }); };
+        put(gm.lift, 0);
+        if (!sc.open) put(ch.face.blink, dy);
+        var p = sc.paw, limb = sc.arm.concat([[p[0], p[1]], [p[0], p[1] + 1], [p[0] + 1, p[1]], [p[0] + 1, p[1] + 1]]), on = {};
+        limb.forEach(function (q) { on[q] = 1; });
+        limb.forEach(function (q) {   // 앞다리 둘레의 몸·얼굴 칸에 선을 긋는다(빈칸 쪽은 원래 외곽선이 그린다)
+            [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+                var r = q[0] + d[0], c = q[1] + d[1];
+                if (!on[[r, c]] && rows[r] && rows[r][c] && rows[r][c] !== '.') rows[r][c] = 'o';
+            });
+        });
+        limb.forEach(function (q) { rows[q[0]][q[1]] = q[0] === p[0] && q[1] - p[1] >= 0 && q[1] - p[1] <= 1 ? 'q' : 'g'; });   // 발 윗줄만 밝게
+        put(sc.ov, 0);
+        return rows.map(function (r) { return r.join(''); });
+    }
+
     var GH = 40, S = 3;   // 무대 높이(칸), 한 칸(px)
     var HEART = ['pp.pp', 'ppppp', '.ppp.', '..p..'], HEART_C = '#f59ab0', SWEAT_C = '#7cc7ff', ZZZ_C = '#9cdcfe';
     var SWEAT_T = 0.6;   // 땀방울이 흘러내리는 시간(초)
@@ -677,7 +703,7 @@
         // t 구간 진행(0~1) · sq/sx/lean 지금 자세 값과 from 구간 시작값 · tp 목표 자세 · air/airFrom 뛴 높이
         // spin 회전각(spinFrom → spinTo) · E 태엽(치는 동안 감기고 저절로 풀린다)
         var st = { lv: 0, idx: -1, seg: null, one: false, queue: null, t: 0, sq: 0, sx: 0, lean: 0, from: {}, tp: null,
-            air: 0, airFrom: 0, spin: 0, spinFrom: 0, spinTo: 0, dir: 1, E: 0, sweat: 0 };
+            air: 0, airFrom: 0, gt: 0, spin: 0, spinFrom: 0, spinTo: 0, dir: 1, E: 0, sweat: 0 };
         var keyTimes = [], hearts = [];
 
         function px(x, y, w, h, color) {
@@ -696,7 +722,7 @@
             var tp = {}, base = AP[seg[0]], o = seg[5] || {}, k;
             for (k in base) tp[k] = base[k];
             for (k in o) tp[k] = o[k];
-            st.seg = seg; st.t = 0; st.tp = tp; st.airFrom = st.air;
+            st.seg = seg; st.t = 0; st.gt = 0; st.tp = tp; st.airFrom = st.air;
             MOVE.forEach(function (m) { st.from[m] = st[m]; });
             if (tp.dir === 1 || tp.dir === -1) st.dir = tp.dir;
             st.spinFrom = st.spin;   // 도중에 끊긴 회전도 앞쪽으로 마저 돈다
@@ -726,6 +752,7 @@
             if (st.seg) {
                 var seg = st.seg;
                 st.t = Math.min(1, st.t + dt / (seg[1] * (st.one ? 0.5 : beatDur())));
+                st.gt += dt;   // 구간 시작 후 흐른 초(그루밍 장면 고르기)
                 var e = EASE[seg[2]](st.t);
                 MOVE.forEach(function (m) {
                     var to = st.tp[m] == null ? st.from[m] : st.tp[m];
@@ -754,13 +781,13 @@
             var extra = [], p = { sq: st.sq, sx: st.sx, lean: st.lean }, frame = ap.f;
             var crouch = st.seg && st.seg[0] === 'crouch';   // 웅크려 노려볼 땐 꼬리 끝만 빠르게
             if (active && ch.wag && ap.f !== 'nap' && ap.f !== 'groom' && Math.floor(t / (crouch ? Math.min(ch.wagT, 0.15) : ch.wagT)) % 2) extra = extra.concat(ch.wag);
-            if (ap.f === 'groom' && ch.lick) extra = extra.concat(ch.lick[Math.floor(t / 0.3) % 2]);
             if (active && ch.pant && !ap.face && Math.floor(t / 0.25) % 2) extra = extra.concat(ch.pant);   // 헥헥
             if (frame === 'walk') {   // 걸음: 2칸 움직일 때마다 발을 바꿔 디딘다. 제자리 빙글은 시간으로
                 var ph = Math.floor(Math.abs(st.sx) / 2) + (st.seg && st.seg[0] === 'chase' ? Math.floor(t / 0.12) : 0);
                 frame = ph % 2 ? 'walkA' : 'walkB';
             }
             if (ap.f === 'nap') p.sq = Math.floor(t / 1.2) % 2;   // 또아리: 천천히 숨쉬기
+            if (ap.f === 'groom' && ch.groom) frame = groomRows(ch, st.gt);
             var cells = new Map();
             var head = drawAnimal(cells, ch, p, st.spin, st.air, face, frame, st.dir, extra);
             var ox = OX * S, oy = (GH - 3) * S;   // 칸 (0,0) 의 화면 위치: 바닥 그림자 자리
