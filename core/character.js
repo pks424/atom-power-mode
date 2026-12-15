@@ -7,6 +7,8 @@
 
     var TAU = Math.PI * 2;
     var CAT_PAL = { g: '#a9a9b7', d: '#7c7c8c', l: '#d6d6e0', p: '#f4a6b8', e: '#1e1e26', n: '#f08aa2', m: '#4a4a58', k: '#7c7c8c', q: '#c4c4d0', o: '#2e2e38' };   // o: 몸 위에 겹친 앞다리 둘레 선
+    // 치즈냥: s 줄무늬 · c 가슴·주둥이 크림 · d 오른쪽 그늘
+    var CHEESE_PAL = { g: '#f4a55c', d: '#e0853f', s: '#d2662a', c: '#fde6cc', p: '#f39bb0', e: '#2a2238', n: '#e8708a', m: '#2a2238', k: '#2a2238', q: '#fde6cc', o: '#2a2238' };
 
     // 캐릭터: w 그림 폭(칸) · pal 색 · line 외곽선 색 · tail 그림에서 꼬리가 있는 쪽(1 = 오른쪽, 0 = 꼬리 없음: 보는 방향으로 뒤집지 않음)
     // jump 점프 높이 배율 · sqRows 몸을 누르거나(-) 늘일 때(+) 빼거나 복제하는 몸 행 · wag/wagT 꼬리 덧그림과 주기(초)
@@ -79,36 +81,36 @@
                 cheek: { arm: [[12, 3], [11, 3], [10, 3], [10, 4], [9, 3], [9, 4], [8, 3], [8, 4]], paw: [6, 3] }
             }
         },
-        // 통통 고양이: 아래로 갈수록 퍼지는 서양배 모양, 점 눈·볼터치·말려 올라간 줄무늬 꼬리
+        // 통통 치즈냥: 몸과 한 덩어리인 넓은 머리·삼각 귀, 이마 세 줄·볼·옆구리 줄무늬, 가슴 크림 V, 고리 무늬 꼬리
         chubbyCat: {
-            w: 18, pal: CAT_PAL, line: '#2e2e38', tail: 1, jump: 1, sqRows: [2, 3], wagT: 0.7,
+            w: 18, pal: CHEESE_PAL, line: '#2a2238', tail: 1, jump: 1, sqRows: [2, 3], wagT: 0.7,
             head: [
-                '...g......g.......',
-                '...gp....pg.......',
-                '...gggggggg.......',
-                '..gggggggggg......',
-                '..gggggggggg......',
-                '..ggeggggegg......',
-                '..gpggnnggpg......',
-                '..gggggggggg......'],
+                '..g........g......',
+                '..gpg....gpg......',
+                '..ggsgssgsgg......',
+                '.gggsgssgsggd.....',
+                '.ssggggggggsd.....',
+                '.sggeggggeggd.....',
+                '.ggpggnnggpgd.....',
+                '.ggggggggggdd.....'],
             body: {
                 sit: [
-                    '.gggggggggggg.....',
-                    '.gggggggggggg..dd.',
-                    'gggggggggggggg..g.',
-                    'gggggggggggggg..d.',
-                    'gggggggggggggg.gg.',
-                    'ggggggggggggggdd..',
-                    '.ggggkgggkgggg....'],
+                    '.sggccccccggsd....',
+                    'gsgggccccgggsd.ss.',
+                    'ssggggccggggss..g.',
+                    'gggggggggggggd..s.',
+                    'ssggggggggggss.gg.',
+                    'gggggggggggggdss..',
+                    '.ggggkgggkgggd....'],
                 jump: [
-                    '.gggggggggggg.....',
-                    '.gggggggggggg..dd.',
-                    'gggggggggggggg..g.',
-                    'gggggggggggggg..d.',
-                    'gggggggggggggg.gg.',
-                    'ggggggggggggggdd..',
-                    '.gggg.ggg.gggg....',
-                    '.ggg..ggg..ggg....']
+                    '.sggccccccggsd....',
+                    'gsgggccccgggsd.ss.',
+                    'ssggggccggggss..g.',
+                    'gggggggggggggd..s.',
+                    'ssggggggggggss.gg.',
+                    'gggggggggggggdss..',
+                    '.gggg.ggg.gggd....',
+                    '.ggg..ggg..ggd....']
             },
             face: {
                 blink: [[5, 3, 'm'], [5, 4, 'm'], [5, 9, 'm'], [5, 10, 'm']],
@@ -118,23 +120,23 @@
             full: {
                 nap: [
                     '..g...g...........',
-                    '.gpg.gpg...gggg...',
-                    '.gggggggg.gggggg..',
-                    'ggggggggggggggggg.',
-                    'gmmgggmmgggggggggg',
-                    'ddggnnggggggggggg.',
-                    '.dgggggggggggggggd',
+                    '.gpg.gpg..gggggg..',
+                    '.gggssggg.gsgsgsgg',
+                    'gggggggggggsgsgsgg',
+                    'smmgggmmsggggggggd',
+                    'gggcnncgggggggggd.',
+                    '.gccccgggggggggggd',
                     '..dgddgddgddgddgd.',
                     '...ddgddgddgddg...']
             },
             fullBreath: 3,
-            wag: [[9, 15, '.'], [8, 16, 'd']],
+            wag: [[9, 15, '.'], [8, 16, 's']],
             groom: {   // 그루밍 장면: 마른 고양이와 같은 뜻
                 lift: [[14, 2, '.'], [14, 3, '.'], [14, 4, '.']],
                 raise: { open: 1, arm: [[11, 1], [10, 1], [9, 1], [8, 1], [7, 1]], paw: [5, 0] },
                 lick: { dy: 1, arm: [[12, 5], [11, 5]], paw: [9, 6], ov: [[8, 6, 'n'], [8, 7, 'n']] },
                 up: { arm: [[12, 5], [11, 5]], paw: [9, 6] },
-                ear: { arm: [[12, 1], [11, 1], [10, 1], [10, 2], [9, 1], [9, 2], [8, 1], [8, 2], [7, 1], [6, 1], [5, 1], [4, 1], [3, 1]], paw: [1, 2], ov: [[0, 3, '.']] },
+                ear: { arm: [[12, 1], [11, 1], [10, 1], [10, 2], [9, 1], [9, 2], [8, 1], [8, 2], [7, 1], [6, 1], [5, 1], [4, 1], [3, 1]], paw: [1, 2], ov: [[0, 2, '.']] },
                 brow: { arm: [[12, 1], [11, 1], [10, 1], [10, 2], [9, 1], [9, 2], [8, 1], [8, 2], [7, 2], [6, 2], [5, 2]], paw: [3, 2] },
                 cheek: { arm: [[12, 2], [11, 2], [10, 2], [10, 3], [9, 2], [9, 3], [8, 2], [8, 3]], paw: [6, 2] }
             }

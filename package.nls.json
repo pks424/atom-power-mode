@@ -20,7 +20,7 @@
     "config.combo.display.character": "Character: a pixel cat plays there while you type (grooming, naps, pounces), with a small count under it. It dozes off when the combo ends",
     "config.combo.character": "Which character to show when combo.display is character.",
     "config.combo.character.cat": "Slim cat",
-    "config.combo.character.chubbyCat": "Chubby cat",
+    "config.combo.character.chubbyCat": "Chubby ginger cat",
     "config.combo.character.dog": "Dog (round white puppy with floppy ears): trots from side to side, wags its tail and chases it",
     "config.combo.character.perkyDog": "Perky dog: an orange dog with pricked ears, plays like the dog",
     "config.combo.character.frog": "Frog: hops about and jumps high",

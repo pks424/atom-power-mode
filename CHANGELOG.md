@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18.2
+
+- `chubbyCat` is redrawn as a ginger tabby. It was a grey copy of the slim cat; now it is orange with dark tabby stripes on its forehead, cheeks, sides and tail, a cream V on its chest, wide triangle ears and a dark navy outline. Its head is as wide as its body, so it looks round. Its moves, including the new grooming, are the same.
+
 ## 1.18.1
 
 - The cats' grooming is easy to tell now. Before, only a few light pixels blinked by the mouth. Now the cat (`cat` and `chubbyCat`) lifts a front paw, bows its head and licks it with a pink tongue, then washes its face with that paw from behind the ear down to the cheek. The paw has an outline so it stands out against the body, and grooming lasts a little longer so the whole wash can be seen.

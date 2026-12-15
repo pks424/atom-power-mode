@@ -20,7 +20,7 @@
     "config.combo.display.character": "캐릭터: 치는 동안 도트 고양이가 그 자리에서 논다(그루밍·낮잠·덮치기). 콤보 수는 발밑에 작게, 콤보가 끝나면 존다",
     "config.combo.character": "combo.display 가 캐릭터일 때 보여 줄 캐릭터",
     "config.combo.character.cat": "고양이(마른)",
-    "config.combo.character.chubbyCat": "고양이(통통)",
+    "config.combo.character.chubbyCat": "고양이(통통 치즈냥)",
     "config.combo.character.dog": "강아지(동글, 처진 귀): 좌우로 총총, 꼬리 붕붕, 꼬리 쫓아 빙글",
     "config.combo.character.perkyDog": "강아지(쫑긋): 세운 귀의 주황 강아지, 노는 모습은 강아지와 같음",
     "config.combo.character.frog": "개구리: 좌우로 콩콩, 높이 뛰기",
