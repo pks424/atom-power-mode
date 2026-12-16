@@ -851,5 +851,5 @@
         return { canvas: canvas, key: key, draw: run };   // draw: 키 없이 지금 자세(처음엔 조는 모습)를 그린다
     }
 
-    window.__APM_PET = { create: create };
+    window.__APM_PET = { create: create, ids: Object.keys(CHARS) };   // ids: 랜덤(combo.character random)이 고를 목록
 })();

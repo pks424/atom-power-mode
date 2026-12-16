@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.19.0
+
+- New `random` choice for `combo.character`: you get a different character each time VS Code starts, and each time the pet comes back after it has faded away (5 minutes after a combo ends). It never picks the same one twice in a row when it comes back. The editor and the Claude Code panel pick their own, so they can differ.
+
 ## 1.18.2
 
 - `chubbyCat` is redrawn as a ginger tabby. It was a grey copy of the slim cat; now it is orange with dark tabby stripes on its forehead, cheeks, sides and tail, a cream V on its chest, wide triangle ears and a dark navy outline. Its head is as wide as its body, so it looks round. Its moves, including the new grooming, are the same.

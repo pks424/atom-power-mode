@@ -28,6 +28,7 @@
     "config.combo.character.soldier": "Toy soldier: a wooden nutcracker soldier that marches, salutes and spins; the wind-up key on its back turns",
     "config.combo.character.penguin": "Penguin: a little penguin in a red scarf that waddles from side to side and flaps its wings to jump",
     "config.combo.character.bunny": "Bunny: a white bunny with pink ears, hops about like the frog",
+    "config.combo.character.random": "Random: a different character each time VS Code starts, and each time the pet comes back after it has faded away (5 minutes after a combo ends)",
     "config.combo.timeout": "Seconds until the combo resets. 0 = never.",
     "config.combo.activationThreshold": "Only show particles/shake at or above this combo count (0 = always).",
     "config.combo.exclamations": "Show an exclamation (Super!, Radical! ...) every 10 combos.",

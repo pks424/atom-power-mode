@@ -34,7 +34,7 @@
             milestoneEffect: /^(full|subtle|off)$/.test(userCfg.combo && userCfg.combo.milestoneEffect) ? userCfg.combo.milestoneEffect : 'subtle',
             // character 면 큰 숫자 자리에 도트 캐릭터(core/character.js)를 그리고 숫자는 발밑에 작게
             display: userCfg.combo && userCfg.combo.display === 'character' ? 'character' : 'number',
-            character: /^(cat|chubbyCat|dog|perkyDog|frog|cuteFrog|soldier|penguin|bunny)$/.test(userCfg.combo && userCfg.combo.character) ? userCfg.combo.character : 'cat'
+            character: /^(cat|chubbyCat|dog|perkyDog|frog|cuteFrog|soldier|penguin|bunny|random)$/.test(userCfg.combo && userCfg.combo.character) ? userCfg.combo.character : 'cat'
         }
     };
     function num(v, d) { return typeof v === 'number' && isFinite(v) ? v : d; }
@@ -564,6 +564,14 @@
     var pet = null, comboInfoEl = null;
     // 콤보가 끝난 캐릭터는 이만큼 졸다가 흐려지며 사라진다(다시 입력하면 바로 나타남)
     var PET_LINGER_MS = 5 * 60 * 1000, petHideTimer = null;
+    // 랜덤이면 캐릭터를 만들 때마다(처음, 사라졌다 다시 나타날 때) 직전 것을 뺀 나머지에서 하나 뽑는다
+    var petId = null;
+    function pickPet() {
+        if (cfg.combo.character !== 'random') return cfg.combo.character;
+        var ids = window.__APM_PET.ids.filter(function (id) { return id !== petId; });
+        petId = ids[Math.floor(Math.random() * ids.length)];
+        return petId;
+    }
     // 콤보 감탄사: 말투(combo.exclamationStyle) × 언어(combo.exclamationLanguage) 로 고르고, mixed 는 그 말투의 네 언어를 섞는다
     // 문구 목록은 core/exclamations.json 에 있고 확장이 window.__APM_EXCLAMATIONS 로 넘겨준다(고르기 명령과 같은 목록)
     var EXCLAMATION_SETS = window.__APM_EXCLAMATIONS || { hype: { en: ['Super!'] } };
@@ -600,7 +608,7 @@
         barWrap.appendChild(comboBarEl);
         // Claude 웹뷰 중 채팅 입력칸이 없는 것(Sessions 목록)은 숫자로 둔다: 캐릭터는 콤보가 끝나도 남아 졸아서 사이드바에 남는다
         if (cfg.combo.display === 'character' && window.__APM_PET && !(isClaude && !document.querySelector('[class*="inputContainer"]'))) {
-            pet = window.__APM_PET.create(cfg.combo.character, cfg.combo.timeout > 0 ? cfg.combo.timeout : 10);
+            pet = window.__APM_PET.create(pickPet(), cfg.combo.timeout > 0 ? cfg.combo.timeout : 10);
             comboWrap.style.top = '34px';
             comboWrap.style.right = '10px';
             comboWrap.style.textAlign = 'center';
@@ -759,7 +767,9 @@
             var w = comboWrap;
             if (!w || combo) return;
             w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1000 }).onfinish = function () {
-                if (!combo) w.style.display = 'none';
+                if (combo) return;
+                w.style.display = 'none';
+                if (cfg.combo.character === 'random') { w.remove(); comboWrap = null; }   // 다음 입력 때 새 캐릭터로 다시 만든다
             };
         }, PET_LINGER_MS);
     }
