@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.19.1
+
+- With `combo.character: random`, the pet now fades away 1 minute after a combo ends instead of 5. A pause of 5 minutes is rare while you work, so the same pet could stay for hours and `random` looked broken. You still get a different one each time VS Code starts, and a pet you picked yourself still dozes for 5 minutes.
+
 ## 1.19.0
 
 - New `random` choice for `combo.character`: you get a different character each time VS Code starts, and each time the pet comes back after it has faded away (5 minutes after a combo ends). It never picks the same one twice in a row when it comes back. The editor and the Claude Code panel pick their own, so they can differ.

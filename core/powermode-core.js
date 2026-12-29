@@ -562,8 +562,8 @@
     // 캐릭터 모드: pet 은 캐릭터, comboInfoEl 은 콤보가 끝나면 숨길 숫자 줄(캐릭터는 남아 존다). 숫자 모드는 둘 다 comboWrap 전체
     // 캐릭터도 숫자처럼 한 벌뿐이고, 지금 입력하는 창을 따라다닌다
     var pet = null, comboInfoEl = null;
-    // 콤보가 끝난 캐릭터는 이만큼 졸다가 흐려지며 사라진다(다시 입력하면 바로 나타남)
-    var PET_LINGER_MS = 5 * 60 * 1000, petHideTimer = null;
+    // 콤보가 끝난 캐릭터는 이만큼 졸다가 흐려지며 사라진다(다시 입력하면 바로 나타남). 랜덤이면 짧게 졸고 자리를 넘긴다
+    var PET_LINGER_MS = (cfg.combo.character === 'random' ? 1 : 5) * 60 * 1000, petHideTimer = null;
     // 랜덤이면 캐릭터를 만들 때마다(처음, 사라졌다 다시 나타날 때) 직전 것을 뺀 나머지에서 하나 뽑는다
     var petId = null;
     function pickPet() {
