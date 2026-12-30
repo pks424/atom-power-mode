@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20.0
+
+- New combo character `rex`: a baby T. rex with orange spikes that stomps from side to side, puffs up its cheeks and breathes fire. Enter makes it hop to the middle and breathe fire right away, Backspace startles it, and a combo milestone (50, 100 ...) earns a spin and a longer blast. `random` can pick it too.
+
 ## 1.19.1
 
 - With `combo.character: random`, the pet now fades away 1 minute after a combo ends instead of 5. A pause of 5 minutes is rare while you work, so the same pet could stay for hours and `random` looked broken. You still get a different one each time VS Code starts, and a pet you picked yourself still dozes for 5 minutes.

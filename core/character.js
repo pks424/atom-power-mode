@@ -472,6 +472,81 @@
             },
             wag: [[0, 9, '.'], [0, 10, '.'], [1, 12, 'w']],   // 뒤쪽 귀 끝이 꿈틀
             backSwap: 'epm', backMarks: []
+        },
+        // 아기 티라노: 큰 머리·짧은 팔·크림색 배·주황 등 돌기. 옆모습이라 빙글 돌 때 얼굴을 지우지 않는다(backSwap 없음)
+        // breath: 'fire' 표정일 때 입(at: 행, 열) 앞에 붙는 불 그림. 작은 불 → 중간 → 큰 불 두 장을 번갈아
+        rex: {
+            w: 22, gw: 50, ox: 25, tail: 1, jump: 1, line: '#173a2c', sqRows: [3, 4], wagT: 0.35,
+            pal: { g: '#5fc46b', d: '#3f9e58', l: '#8fe08c', c: '#fff0c2', y: '#ecd592', o: '#ff9d42', e: '#1c2430', h: '#ffffff', p: '#ff9fa8', m: '#2b5f42', r: '#c7353f', t: '#ffffff', n: '#2f7d48' },
+            head: [
+                '....gllllggg..........',
+                '..gglllgggggoo........',
+                '.gggggggggggg.........',
+                '.ggggheeggggggoo......',
+                'gngggeeeggggggo.......',
+                'gggggeeegggggg........',
+                'gggggggggppgggoo......',
+                'mmmmmmmmgppgggo.......',
+                '.tcctccggggggg........'],
+            body: {
+                sit: [
+                    '..ccccgggggggo........',
+                    '.....ccgggggggo.......',
+                    '..ggggcccggggggo...dg.',
+                    '..g..ccccgggggggo..gg.',
+                    '.....ccccggggggggggg..',
+                    '.....yccccgggggggggd..',
+                    '......yccggggggggd....',
+                    '......gggg.dgggg......',
+                    '.....ggggg.ggggg......'],
+                walkA: [
+                    '..ccccgggggggo........',
+                    '.....ccgggggggo.......',
+                    '..ggggcccggggggo...dg.',
+                    '..g..ccccgggggggo..gg.',
+                    '.....ccccggggggggggg..',
+                    '.....yccccgggggggggd..',
+                    '.....gyccggggggggd....',
+                    '....gggg....dgggg.....',
+                    '...gggg.......ddd.....'],
+                walkB: [
+                    '..ccccgggggggo........',
+                    '.....ccgggggggo.......',
+                    '..ggggcccggggggo..dg..',
+                    '..g..ccccgggggggo.gg..',
+                    '.....ccccggggggggggg..',
+                    '.....yccccgggggggggd..',
+                    '......yccggggggggd....',
+                    '.......ddggggg........',
+                    '.......dggggg.........'],
+                jump: [
+                    '..ccccgggggggo........',
+                    '.g...ccgggggggo.......',
+                    '..ggggcccggggggo...dg.',
+                    '.....ccccgggggggo..gg.',
+                    '.....ccccggggggggggg..',
+                    '.....yccccggggggggd...',
+                    '....ggyccggggggggd....',
+                    '...ggg......dgggg.....',
+                    '...gg.........ggg.....']
+            },
+            face: {
+                blink: [[3, 5, 'g'], [3, 6, 'g'], [3, 7, 'g'], [4, 5, 'g'], [4, 6, 'g'], [4, 7, 'g'], [5, 5, 'e'], [5, 6, 'e'], [5, 7, 'e']],
+                happy: [[3, 5, 'g'], [3, 6, 'e'], [3, 7, 'g'], [4, 5, 'e'], [4, 6, 'g'], [4, 7, 'e'], [5, 5, 'g'], [5, 6, 'g'], [5, 7, 'g'], [8, 1, 'r'], [8, 2, 'r'], [8, 3, 'r'], [8, 4, 'r'], [8, 5, 'r'], [8, 6, 'r']],
+                oops: [[7, 0, 'g'], [7, 1, 'g'], [7, 2, 'm'], [7, 3, 'm'], [7, 4, 'g'], [7, 5, 'g'], [7, 6, 'g'], [7, 7, 'g'], [8, 1, 'g'], [8, 2, 'm'], [8, 3, 'm'], [8, 4, 'g'], [8, 5, 'c'], [8, 6, 'c']],
+                puff: [[5, 9, 'p'], [5, 10, 'p'], [6, 8, 'p'], [6, 11, 'p'], [7, 8, 'p'], [7, 11, 'p'], [8, 9, 'p'], [8, 10, 'p'], [3, 5, 'g'], [3, 6, 'g'], [3, 7, 'g'], [4, 5, 'g'], [4, 6, 'g'], [4, 7, 'g'], [5, 5, 'e'], [5, 6, 'e'], [5, 7, 'e'], [8, 1, 'c'], [8, 4, 'c']],
+                fire: [[7, 0, 't'], [7, 1, 'r'], [7, 2, 't'], [7, 3, 'r'], [7, 4, 'r'], [7, 5, 'r'], [7, 6, 'r'], [8, 0, 'r'], [8, 1, 'r'], [8, 2, 'r'], [8, 3, 'r'], [8, 4, 'r'], [8, 5, 'r'], [9, 1, 'c'], [9, 0, 'c'], [3, 5, 'g'], [3, 6, 'g'], [4, 5, 'g'], [4, 6, 'e']]
+            },
+            wag: [[11, 19, '.'], [11, 20, '.'], [12, 19, '.'], [12, 20, '.'], [13, 20, 'g'], [14, 20, 'g']],
+            backSwap: '', backMarks: [],
+            breath: {
+                at: [8, 0], pal: { r: '#f2482f', o: '#ff8a2b', y: '#ffd23f', w: '#fff6c9' },
+                art: [
+                    ['.r..', 'royy', '.roo'],
+                    ['...r....', '.rrooo..', 'rrooyyy.', 'rooyyyww', '.rrooyy.', '...rr...'],
+                    ['..r...rr......', '....rrroo.....', '.rrrrooooyy...', 'r.rrooyyyyyyy.', '.rrooyyyywwwww', 'rrrooyyyyyyww.', '..rrroooyyy...', '.r..rrrooo....', '......rr......'],
+                    ['......r.......', '.r..rrrro.....', '...rrooooyy...', '.rrrooyyyyyyy.', 'rrooyyyywwwwww', '.rrrooyyyyyww.', 'r..rrooooyy...', '....rrrroo....', '..r...r.......']]
+            }
         }
     };
 
@@ -487,6 +562,7 @@
         sit: pose({ sx: 0 }), content: pose({ face: 'blink' }),
         crouch: pose({ sq: -2 }), land: pose({ sq: -2 }), step: pose({ sq: 1 }), hop: pose({ f: 'jump', sq: 1 }),
         happy: pose({ face: 'happy', sq: 1 }), bow: pose({ face: 'blink', sq: -2 }), oops: pose({ face: 'oops', sq: 1 }),
+        puff: pose({ face: 'puff', sq: -1 }), fire: pose({ face: 'fire' }),
         trot: pose({ f: 'walk' }), chase: pose({ f: 'walk', face: 'happy' }),
         groom: pose({ f: 'groom', face: 'blink' }), nap: pose({ f: 'nap', face: 'blink' }), sleep: pose({ face: 'blink', sq: -1, sx: 0 })
     };
@@ -608,6 +684,25 @@
     CHARS.bunny.R = CHARS.frog.R;
     CHARS.bunny.one = ONE;
 
+    // 아기 티라노: 쿵쿵 오가다가 숨을 들이쉬고 불을 뿜는다. 불은 무대 안에 들어오게 가운데나 끝에서 안쪽을 보고 뿜는다
+    function stomp(from, to, b) {
+        var out = [], dir = to > from ? 1 : -1;
+        for (var x = from + dir * 2; dir > 0 ? x <= to : x >= to; x += dir * 2) out.push(['trot', b, 'io', 1, 0, { sx: x, dir: dir }]);
+        return out;
+    }
+    function breathe(x, dir, b) { return [['puff', .9, 'io', 0, 0, { sx: x, dir: dir }], ['fire', b, 'snap'], ['happy', .7, 'back']]; }
+    CHARS.rex.R = [
+        [].concat(stomp(0, 12, .45), [['sit', .6, 'snap', 0, 0, { sx: 12, dir: -1 }], ['happy', .8, 'back']], stomp(12, -12, .45), breathe(-12, 1, 1.6), stomp(-12, 0, .45)),
+        [].concat(stomp(0, 12, .34), breathe(12, -1, 1.8), stomp(12, -12, .34), breathe(-12, 1, 1.8), stomp(-12, 0, .34)),
+        [].concat(stomp(0, 12, .27), vault(12, 6, 1), breathe(12, -1, 2.2), stomp(12, -12, .27), vault(-12, 6, 1), breathe(-12, 1, 2.2), stomp(-12, 0, .27)),
+        [].concat(vault(12, 8, 1), breathe(12, -1, 2.4), vault(-12, 9, 1), breathe(-12, 1, 2.4), vault(0, 10, 2), [['happy', .8, 'back'], ['happy', .4, 'hold']])
+    ];
+    CHARS.rex.one = {   // Enter: 가운데로 콩 뛰어 불 뿜기 · 고비: 꾸벅 대신 큰 불
+        Enter: [['hop', .6, 'io', 3, 0, { sx: 0 }], ['puff', .5, 'snap'], ['fire', 2, 'snap'], ['sit', .4, 'io', 0, 0, { sx: null }]],
+        Backspace: ONE.Backspace,
+        bow: [['hop', .8, 'io', 7, 1, { sx: 0 }], ['puff', .8, 'snap'], ['fire', 3.6, 'snap'], ['happy', .8, 'back'], ['sit', .4, 'io', 0, 0, { sx: null }]]
+    };
+
     var EASE = {
         lin: function (t) { return t; },
         io: function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; },
@@ -621,7 +716,7 @@
     // p: { sq 몸 눌림(-)/늘림(+) 행 수, sx 좌우 위치, lean 기울기 } · spin: 회전각(가로를 cos 로 눌러 그리고, 뒷면은 얼굴을 지운다)
     // dir: 보는 방향(꼬리가 가는 쪽 뒤에 오게 좌우를 뒤집음) · extra: 꼬리·혀처럼 시간에 따라 덧그리는 칸
     // air: 뛰어오른 높이(칸). 머리 오른쪽 위 칸을 돌려준다(Zzz·땀방울 자리)
-    function drawAnimal(cells, ch, p, spin, air, face, frame, dir, extra) {
+    function drawAnimal(cells, ch, p, spin, air, face, frame, dir, extra, flame) {
         var full = Array.isArray(frame) ? frame : ch.full && ch.full[frame];   // 그루밍 장면(배열)과 통그림은 머리 붙이기·표정·덧그림 없이 숨쉬기(등 1칸)만
         var rows = (full || ch.head.concat(ch.body[frame] || ch.body.sit)).map(function (r) { return r.split(''); });
         var ov = function (list) { (list || []).forEach(function (q) { if (rows[q[0]]) rows[q[0]][q[1]] = q[2]; }); };
@@ -660,6 +755,13 @@
             });
         });
         add.forEach(function (k) { cells.set(k, ch.line); });
+        (c > .9 && flame || []).forEach(function (row, j) {   // 불(도는 동안에는 쉰다): 외곽선 없이 입 앞 칸에 붙인다(그림은 왼쪽을 보고 있어 왼쪽으로 뻗는다)
+            var y = -1 - (H - 1 - ch.breath.at[0]) - lift + j - Math.floor(flame.length / 2);
+            for (i = 0; i < row.length; i++) {
+                var fc = ch.breath.at[1] - row.length + i;
+                if (row[i] !== '.') cells.set((x0 + sx + (flip ? W - 1 - fc : fc)) + ',' + y, ch.breath.pal[row[i]]);
+            }
+        });
         return { x: x0 + nw - 4 + sx, y: -H + 1 - lift };
     }
 
@@ -688,6 +790,11 @@
         limb.forEach(function (q) { rows[q[0]][q[1]] = q[0] === p[0] && q[1] - p[1] >= 0 && q[1] - p[1] <= 1 ? 'q' : 'g'; });   // 발 윗줄만 밝게
         put(sc.ov, 0);
         return rows.map(function (r) { return r.join(''); });
+    }
+
+    // 불 뿜는 구간의 진행(0~1)에 맞는 불 그림: 커졌다가 일렁이고 끝에서 사그라든다
+    function flameArt(ch, p, t) {
+        return ch.breath.art[p < .06 || p > .94 ? 0 : p < .14 || p > .86 ? 1 : 2 + Math.floor(t / 0.09) % 2];
     }
 
     var GH = 40, S = 3;   // 무대 높이(칸), 한 칸(px)
@@ -791,7 +898,7 @@
             if (ap.f === 'nap') p.sq = Math.floor(t / 1.2) % 2;   // 또아리: 천천히 숨쉬기
             if (ap.f === 'groom' && ch.groom) frame = groomRows(ch, st.gt);
             var cells = new Map();
-            var head = drawAnimal(cells, ch, p, st.spin, st.air, face, frame, st.dir, extra);
+            var head = drawAnimal(cells, ch, p, st.spin, st.air, face, frame, st.dir, extra, ap.face === 'fire' ? flameArt(ch, st.t, t) : null);
             var ox = OX * S, oy = (GH - 3) * S;   // 칸 (0,0) 의 화면 위치: 바닥 그림자 자리
             g.clearRect(0, 0, canvas.width, canvas.height);
             g.globalAlpha = active ? 1 : 0.55;
